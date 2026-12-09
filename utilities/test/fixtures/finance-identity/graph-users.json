@@ -1,0 +1,19 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName,mail,userPrincipalName,accountEnabled)",
+  "value": [
+    {
+      "id": "6e7b768e-07e2-4810-8459-485f84f8f204",
+      "displayName": "Maya Okafor",
+      "mail": "maya@example.org",
+      "userPrincipalName": "maya@example.org",
+      "accountEnabled": true
+    },
+    {
+      "id": "87d349ed-44d7-43e1-9a83-5f2406dee5bd",
+      "displayName": "Lena Brooks",
+      "mail": "lena@example.org",
+      "userPrincipalName": "lena@example.org",
+      "accountEnabled": true
+    }
+  ]
+}

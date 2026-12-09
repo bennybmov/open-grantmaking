@@ -1,0 +1,46 @@
+{
+  "source": "crm-starter-airtable",
+  "description": "An example Airtable grants base (19 tables). Copy it and change the table and field names to match your base. Engagement Roles, Review Log and Milestones need their own pass once these load.",
+  "reader": { "type": "airtable", "base": "appYOURBASEID000", "connection": "airtable" },
+  "dateFormat": "ISO",
+  "defaults": { "country": "US", "budgetCategory": "general_operating" },
+  "organizations": {
+    "table": "Organizations",
+    "fields": {
+      "name": "Name", "legal_name": "Legal Name", "ein": "EIN", "website": "Website", "city": "HQ City", "state_or_region": "HQ State/Region", "country": "Country",
+      "type": { "column": "Type", "default": "nonprofit", "values": { "Nonprofit": "nonprofit", "University": "university", "Government": "government", "Company": "company", "Foundation": "foundation", "Media": "other", "Other": "other" } }
+    }
+  },
+  "contacts": {
+    "table": "Contacts", "role": "primary_contact",
+    "fields": { "name": "Name", "email": "Email", "title": "Title / Role", "organization": { "link": "Organizations" } }
+  },
+  "engagements": {
+    "table": "Giving Engagements",
+    "fields": {
+      "project_title": "Project Title", "purpose": "Use Case", "organization": { "link": "Organization" },
+      "program": { "link": "Strategic Areas", "lookup": { "table": "Strategic Areas", "field": "Name" } },
+      "stage": { "column": "Stage", "values": { "Exploration": "idea", "Proposal Invited": "invited", "Proposal Review - Foundation": "under_review",
+                 "Proposal Review - SMEs": "under_review", "Proposal Board Decision": "decision_pending", "Approved / Finalizing": "approved",
+                 "Active Award": "active", "Paused": "paused", "Declined": "declined", "Complete": "complete" } },
+      "stage_date": { "column": "Last Stage Change", "type": "date" },
+      "grant_type": { "column": "Grant Type", "values": { "General Operating": "general_operating", "Program": "project", "Capital": "capital", "Endowment": "endowment" } },
+      "awarded_amount": { "column": "Funding Amount", "type": "money" }, "approved_date": { "column": "Confirmed Date", "type": "date" },
+      "start_date": { "column": "Start Date", "type": "date" }, "end_date": { "column": "End Date", "type": "date" }
+    }
+  },
+  "disbursements": [
+    { "table": "Payments",
+      "fields": { "name": "Name", "engagement": { "link": "Giving Engagement" }, "amount": { "column": "Amount", "type": "money" },
+                  "status": { "column": "Status", "values": { "Scheduled": "planned", "Approved": "approved", "Paid": "paid", "Canceled": "canceled", "Failed": "failed" } },
+                  "scheduled_date": { "column": "Scheduled Date", "type": "date" }, "paid_date": { "column": "Paid Date", "type": "date" } } }
+  ],
+  "reports": [
+    { "table": "Reports",
+      "fields": { "name": "Name", "engagement": { "link": "Giving Engagement" },
+                  "type": { "column": "Report Type", "values": { "Monthly": "interim", "Quarterly": "interim", "Annual": "annual", "Final": "final", "Ad Hoc": "interim" } },
+                  "status": { "column": "Status", "values": { "Draft": "upcoming", "Submitted": "received", "In Review": "received", "Changes Requested": "changes_requested", "Accepted": "accepted", "Superseded": "waived", "Withdrawn": "waived" } },
+                  "period_start_date": { "column": "Reporting Period Start", "type": "date" }, "period_end_date": { "column": "Reporting Period End", "type": "date" },
+                  "due_date": { "column": "Due Date", "type": "date" }, "accepted_date": { "column": "Accepted At", "type": "date" } } }
+  ]
+}

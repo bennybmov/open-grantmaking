@@ -1,0 +1,22 @@
+[
+  {
+    "id": "00u1a2b3c4maya",
+    "status": "ACTIVE",
+    "profile": {
+      "firstName": "Maya",
+      "lastName": "Okafor",
+      "email": "maya@example.org",
+      "login": "maya@example.org"
+    }
+  },
+  {
+    "id": "00u1a2b3c4lena",
+    "status": "SUSPENDED",
+    "profile": {
+      "firstName": "Lena",
+      "lastName": "Brooks",
+      "email": "lena@example.org",
+      "login": "lena@example.org"
+    }
+  }
+]

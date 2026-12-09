@@ -1,0 +1,23 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('b!d-1')/items('sp-root')/children",
+  "value": [
+    {
+      "id": "01GCTFOLDER",
+      "name": "EXF-00104 Green Corridor Trust",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/EXF-00104%20Green%20Corridor%20Trust",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "folder": {
+        "childCount": 2
+      }
+    },
+    {
+      "id": "01BOARDFOLDER",
+      "name": "Board",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/Board",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "folder": {
+        "childCount": 2
+      }
+    }
+  ]
+}

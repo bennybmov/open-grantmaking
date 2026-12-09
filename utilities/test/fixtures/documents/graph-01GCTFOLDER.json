@@ -1,0 +1,30 @@
+{
+  "value": [
+    {
+      "id": "01GCTFIN",
+      "name": "GCT Financial Statements 2025.pdf",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/GCT%20Financial%20Statements%202025.pdf",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "file": {
+        "mimeType": "application/pdf",
+        "hashes": {
+          "quickXorHash": "cGxhY2Vob2xkZXI=",
+          "sha256Hash": "1111AAAA2222BBBB3333CCCC4444DDDD5555EEEE6666FFFF7777AAAA8888BBBB"
+        }
+      }
+    },
+    {
+      "id": "01GCTED",
+      "name": "Equivalency determination.pdf",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/Equivalency%20determination.pdf",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "file": {
+        "mimeType": "application/pdf",
+        "hashes": {
+          "quickXorHash": "cGxhY2Vob2xkZXI=",
+          "sha256Hash": "2222BBBB3333CCCC4444DDDD5555EEEE6666FFFF7777AAAA8888BBBB9999CCCC"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "@odata.deltaLink": "https://graph.microsoft.com/v1.0/drives/b!d-1/items/sp-root-delta/delta?token=MzslMjM0OyUyMzE7Mzs3",
+  "value": [
+    {
+      "id": "01GRANTS",
+      "name": "Grants",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/Grants",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "folder": {
+        "childCount": 2
+      },
+      "parentReference": {
+        "driveId": "b!d-1",
+        "path": "/drive/root:"
+      }
+    },
+    {
+      "id": "01CRAFOLDER",
+      "name": "EXF-00106 Coastal Resilience Alliance",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/EXF-00106%20Coastal%20Resilience%20Alliance",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "folder": {
+        "childCount": 2
+      },
+      "parentReference": {
+        "driveId": "b!d-1",
+        "path": "/drive/root:/Grants"
+      }
+    },
+    {
+      "id": "01CRABUDGET",
+      "name": "CRA budget 2026.xlsx",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/CRA%20budget%202026.xlsx",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "file": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "hashes": {
+          "quickXorHash": "cGxhY2Vob2xkZXI=",
+          "sha256Hash": "4444DDDD5555EEEE6666FFFF7777AAAA8888BBBB9999CCCC0000DDDD1111EEEE"
+        }
+      },
+      "parentReference": {
+        "driveId": "b!d-1",
+        "path": "/drive/root:/Grants/EXF-00106%20Coastal%20Resilience%20Alliance"
+      }
+    },
+    {
+      "id": "01OLDFILE",
+      "name": "Old draft.docx",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/Old%20draft.docx",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "file": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "hashes": {
+          "quickXorHash": "cGxhY2Vob2xkZXI=",
+          "sha256Hash": "5555"
+        }
+      },
+      "parentReference": {
+        "driveId": "b!d-1",
+        "path": "/drive/root:/Grants/EXF-00106%20Coastal%20Resilience%20Alliance"
+      },
+      "deleted": {
+        "state": "deleted"
+      }
+    }
+  ]
+}

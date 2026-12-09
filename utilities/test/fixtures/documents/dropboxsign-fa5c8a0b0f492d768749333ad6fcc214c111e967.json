@@ -1,0 +1,17 @@
+{
+  "signature_request": {
+    "signature_request_id": "fa5c8a0b0f492d768749333ad6fcc214c111e967",
+    "is_complete": false,
+    "is_declined": true,
+    "test_mode": true,
+    "signatures": [
+      {
+        "signature_id": "78caf2a1d01cd39cea2bc1cbb340dac3",
+        "signer_email_address": "luis@mesasolar.example",
+        "status_code": "declined",
+        "signed_at": null,
+        "decline_reason": "Our board asked to change the reporting dates first."
+      }
+    ]
+  }
+}

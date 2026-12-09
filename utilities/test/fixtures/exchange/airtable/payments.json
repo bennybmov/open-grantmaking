@@ -1,0 +1,46 @@
+{
+ "pages": [
+  {
+   "records": [
+    {
+     "id": "recP1",
+     "fields": {
+      "Name": "Food boxes payment 1",
+      "Giving Engagement": [
+       "recE1"
+      ],
+      "Amount": 20000,
+      "Status": "Paid",
+      "Scheduled Date": "2026-02-05",
+      "Paid Date": "2026-02-06"
+     }
+    },
+    {
+     "id": "recP2",
+     "fields": {
+      "Name": "Food boxes payment 2",
+      "Giving Engagement": [
+       "recE1"
+      ],
+      "Amount": 20000,
+      "Status": "Scheduled",
+      "Scheduled Date": "2026-08-05"
+     }
+    },
+    {
+     "id": "recP3",
+     "fields": {
+      "Name": "Roof payment",
+      "Giving Engagement": [
+       "recE2"
+      ],
+      "Amount": 30000,
+      "Status": "Paid",
+      "Scheduled Date": "2024-10-05",
+      "Paid Date": "2024-10-07"
+     }
+    }
+   ]
+  }
+ ]
+}

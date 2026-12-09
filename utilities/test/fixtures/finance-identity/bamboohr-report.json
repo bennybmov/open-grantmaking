@@ -1,0 +1,78 @@
+{
+  "title": "CRM staff sync",
+  "fields": [],
+  "employees": [
+    {
+      "id": "101",
+      "firstName": "Maya",
+      "lastName": "Okafor",
+      "workEmail": "maya@example.org",
+      "jobTitle": "President",
+      "department": "Leadership",
+      "supervisorEId": null,
+      "hireDate": "2020-01-06",
+      "terminationDate": "0000-00-00",
+      "status": "Active"
+    },
+    {
+      "id": "102",
+      "firstName": "Sam",
+      "lastName": "Ortiz",
+      "workEmail": "sam@example.org",
+      "jobTitle": "Program Director, Health",
+      "department": "Program",
+      "supervisorEId": "101",
+      "hireDate": "2020-01-06",
+      "terminationDate": "0000-00-00",
+      "status": "Active"
+    },
+    {
+      "id": "103",
+      "firstName": "Priya",
+      "lastName": "Nair",
+      "workEmail": "priya@example.org",
+      "jobTitle": "Program Officer, Climate",
+      "department": "Program",
+      "supervisorEId": "102",
+      "hireDate": "2020-01-06",
+      "terminationDate": "0000-00-00",
+      "status": "Active"
+    },
+    {
+      "id": "142",
+      "firstName": "Lena",
+      "lastName": "Brooks",
+      "workEmail": "lena@example.org",
+      "jobTitle": "Grants Manager",
+      "department": "Operations",
+      "supervisorEId": "101",
+      "hireDate": "2020-01-06",
+      "terminationDate": "0000-00-00",
+      "status": "Active"
+    },
+    {
+      "id": "105",
+      "firstName": "Tom",
+      "lastName": "Reyes",
+      "workEmail": "tom@example.org",
+      "jobTitle": "Finance Director",
+      "department": "Finance",
+      "supervisorEId": "101",
+      "hireDate": "2020-01-06",
+      "terminationDate": "2026-10-31",
+      "status": "Inactive"
+    },
+    {
+      "id": "107",
+      "firstName": "Jordan",
+      "lastName": "Kim",
+      "workEmail": "jordan.kim@example.org",
+      "jobTitle": "Program Associate",
+      "department": "Program",
+      "supervisorEId": "102",
+      "hireDate": "2026-11-16",
+      "terminationDate": "0000-00-00",
+      "status": "Active"
+    }
+  ]
+}

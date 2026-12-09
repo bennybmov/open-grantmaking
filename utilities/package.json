@@ -1,0 +1,14 @@
+{
+  "name": "crm-utilities",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Connections and utilities for the grantmaking database: profiles, checks, duplicates, schedules, messages, findings.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "crm": "node src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "pg": "^8.23.1" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/pg": "^8.15.0", "typescript": "^5.9.0" }
+}

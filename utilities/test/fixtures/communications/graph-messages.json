@@ -1,0 +1,239 @@
+{
+ "sam@example.org": {
+  "value": [
+   {
+    "id": "AAMkm1",
+    "internetMessageId": "<m1@mail.example>",
+    "conversationId": "AAQkt-news",
+    "sentDateTime": "2026-11-24T14:00:00Z",
+    "receivedDateTime": "2026-11-24T14:00:00Z",
+    "subject": "This week in philanthropy",
+    "from": {
+     "emailAddress": {
+      "name": "Philanthropy Digest",
+      "address": "news@philanthropy-digest.example"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "address": "sam@example.org"
+      }
+     }
+    ],
+    "ccRecipients": [],
+    "body": {
+     "contentType": "text",
+     "content": "Top stories this week..."
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m1",
+    "internetMessageHeaders": [
+     {
+      "name": "List-Unsubscribe",
+      "value": "<mailto:unsub@philanthropy-digest.example>"
+     },
+     {
+      "name": "Precedence",
+      "value": "bulk"
+     }
+    ]
+   },
+   {
+    "id": "AAMkm2",
+    "internetMessageId": "<m2@mail.example>",
+    "conversationId": "AAQkt-internal",
+    "sentDateTime": "2026-11-24T15:00:00Z",
+    "receivedDateTime": "2026-11-24T15:00:00Z",
+    "subject": "Board agenda",
+    "from": {
+     "emailAddress": {
+      "name": "Maya Okafor",
+      "address": "maya@example.org"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "name": "Sam Ortiz",
+       "address": "sam@example.org"
+      }
+     }
+    ],
+    "ccRecipients": [],
+    "body": {
+     "contentType": "text",
+     "content": "Can you add the Riverbend update?"
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m2",
+    "internetMessageHeaders": []
+   },
+   {
+    "id": "AAMkm3",
+    "internetMessageId": "<m3@mail.example>",
+    "conversationId": "AAQkt-dana",
+    "sentDateTime": "2026-11-25T16:30:00Z",
+    "receivedDateTime": "2026-11-25T16:30:00Z",
+    "subject": "Buena Vista opening date",
+    "from": {
+     "emailAddress": {
+      "name": "Dana Lee",
+      "address": "dana.lee@riverbendhealth.example"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "name": "Sam Ortiz",
+       "address": "sam@example.org"
+      }
+     }
+    ],
+    "ccRecipients": [],
+    "body": {
+     "contentType": "text",
+     "content": "Hi Sam,\n\nGood news: the exam tables arrive 12 January and we can open the Buena Vista clinic on 2 February.\nCould you let the board know?\n\nBest,\nDana Lee\nExecutive Director and Chief Executive\nRiverbend Health Clinic\n(719) 555-0142\nlinkedin.com/in/dana-lee-rhc\n"
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m3",
+    "internetMessageHeaders": []
+   },
+   {
+    "id": "AAMkm4",
+    "internetMessageId": "<m4@mail.example>",
+    "conversationId": "AAQkt-dana",
+    "sentDateTime": "2026-11-25T18:05:00Z",
+    "receivedDateTime": "2026-11-25T18:05:00Z",
+    "subject": "Re: Buena Vista opening date",
+    "from": {
+     "emailAddress": {
+      "name": "Sam Ortiz",
+      "address": "sam@example.org"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "name": "Dana Lee",
+       "address": "dana.lee@riverbendhealth.example"
+      }
+     }
+    ],
+    "ccRecipients": [
+     {
+      "emailAddress": {
+       "name": "Maya Okafor",
+       "address": "maya@example.org"
+      }
+     }
+    ],
+    "body": {
+     "contentType": "text",
+     "content": "Dana, that's great news. I'll share it with the board on Monday.\n\nSam\n\nOn Wed, Nov 25, 2026 Dana Lee <dana.lee@riverbendhealth.example> wrote:\n> Good news: the exam tables arrive 12 January\n"
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m4",
+    "internetMessageHeaders": []
+   },
+   {
+    "id": "AAMkm6",
+    "internetMessageId": "<m6@mail.example>",
+    "conversationId": "AAQkt-newrhc",
+    "sentDateTime": "2026-11-27T11:00:00Z",
+    "receivedDateTime": "2026-11-27T11:00:00Z",
+    "subject": "Introduction: new clinic manager",
+    "from": {
+     "emailAddress": {
+      "name": "Jordan Park",
+      "address": "jordan.park@riverbendhealth.example"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "name": "Sam Ortiz",
+       "address": "sam@example.org"
+      }
+     }
+    ],
+    "ccRecipients": [],
+    "body": {
+     "contentType": "text",
+     "content": "Hi Sam, I am the new clinic manager in Buena Vista and will send the monthly visit counts.\n\nThanks,\nJordan Park\nClinic Manager\n719-555-0177"
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m6",
+    "internetMessageHeaders": []
+   },
+   {
+    "id": "AAMkm7",
+    "internetMessageId": "<m7@mail.example>",
+    "conversationId": "AAQkt-docusign",
+    "sentDateTime": "2026-11-27T12:00:00Z",
+    "receivedDateTime": "2026-11-27T12:00:00Z",
+    "subject": "Completed: grant agreement",
+    "from": {
+     "emailAddress": {
+      "name": "DocuSign",
+      "address": "no-reply@docusign.example"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "address": "sam@example.org"
+      }
+     }
+    ],
+    "ccRecipients": [],
+    "body": {
+     "contentType": "text",
+     "content": "Your envelope is complete."
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m7",
+    "internetMessageHeaders": [
+     {
+      "name": "Auto-Submitted",
+      "value": "auto-generated"
+     }
+    ]
+   }
+  ]
+ },
+ "priya@example.org": {
+  "value": [
+   {
+    "id": "AAMkm5",
+    "internetMessageId": "<m5@mail.example>",
+    "conversationId": "AAQkt-casey",
+    "sentDateTime": "2026-11-26T09:12:00Z",
+    "receivedDateTime": "2026-11-26T09:12:00Z",
+    "subject": "Community wind and your climate call",
+    "from": {
+     "emailAddress": {
+      "name": "Casey Morgan",
+      "address": "casey.morgan@windfarmers.example"
+     }
+    },
+    "toRecipients": [
+     {
+      "emailAddress": {
+       "name": "Priya Nair",
+       "address": "priya@example.org"
+      }
+     }
+    ],
+    "ccRecipients": [],
+    "body": {
+     "contentType": "text",
+     "content": "Hello Priya, we run a cooperative of grain farmers and would like to ask whether community wind fits your 2027 climate call. Casey"
+    },
+    "hasAttachments": false,
+    "webLink": "https://outlook.office.com/mail/m5",
+    "internetMessageHeaders": []
+   }
+  ]
+ }
+}

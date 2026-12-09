@@ -1,0 +1,54 @@
+[
+  {
+    "id": "r-maya",
+    "employeeNumber": "E-0001",
+    "firstName": "Maya",
+    "lastName": "Okafor",
+    "workEmail": "maya@example.org",
+    "title": "President",
+    "department": "Leadership",
+    "manager": null,
+    "startDate": "2020-01-06",
+    "endDate": null,
+    "roleState": "ACTIVE"
+  },
+  {
+    "id": "r-sam",
+    "employeeNumber": "E-0002",
+    "firstName": "Sam",
+    "lastName": "Ortiz",
+    "workEmail": "sam@example.org",
+    "title": "Program Director, Health",
+    "department": "Program",
+    "manager": "r-maya",
+    "startDate": "2020-01-06",
+    "endDate": null,
+    "roleState": "ACTIVE"
+  },
+  {
+    "id": "r-jordan",
+    "employeeNumber": "E-0007",
+    "firstName": "Jordan",
+    "lastName": "Kim",
+    "workEmail": "jordan.kim@example.org",
+    "title": "Program Associate",
+    "department": "Program",
+    "manager": "r-sam",
+    "startDate": "2026-11-16",
+    "endDate": null,
+    "roleState": "ACTIVE"
+  },
+  {
+    "id": "r-tom",
+    "employeeNumber": "E-0005",
+    "firstName": "Tom",
+    "lastName": "Reyes",
+    "workEmail": "tom@example.org",
+    "title": "Finance Director",
+    "department": "Finance",
+    "manager": "r-maya",
+    "startDate": "2020-01-06",
+    "endDate": "2026-10-31",
+    "roleState": "TERMINATED"
+  }
+]

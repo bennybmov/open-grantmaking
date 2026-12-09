@@ -1,0 +1,17 @@
+{
+  "value": [
+    {
+      "id": "01BOARDMIN",
+      "name": "Board minutes.docx",
+      "webUrl": "https://examplefoundation.sharepoint.com/sites/Grants/Shared%20Documents/Board%20minutes.docx",
+      "lastModifiedDateTime": "2026-09-14T11:05:33Z",
+      "file": {
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "hashes": {
+          "quickXorHash": "cGxhY2Vob2xkZXI=",
+          "sha256Hash": "3333CCCC4444DDDD5555EEEE6666FFFF7777AAAA8888BBBB9999CCCC0000DDDD"
+        }
+      }
+    }
+  ]
+}

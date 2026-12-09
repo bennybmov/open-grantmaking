@@ -1,0 +1,47 @@
+{
+ "pages": [
+  {
+   "records": [
+    {
+     "id": "recE1",
+     "fields": {
+      "Project Title": "Winter food boxes",
+      "Use Case": "Food boxes for homebound seniors",
+      "Organization": [
+       "recO1"
+      ],
+      "Strategic Areas": [
+       "recS1"
+      ],
+      "Stage": "Active Award",
+      "Last Stage Change": "2026-02-01",
+      "Grant Type": "General Operating",
+      "Funding Amount": 40000,
+      "Confirmed Date": "2026-01-20",
+      "Start Date": "2026-02-01",
+      "End Date": "2027-01-31"
+     }
+    },
+    {
+     "id": "recE2",
+     "fields": {
+      "Project Title": "Clinic roof",
+      "Organization": [
+       "recO2"
+      ],
+      "Strategic Areas": [
+       "recS1"
+      ],
+      "Stage": "Complete",
+      "Last Stage Change": "2025-10-30",
+      "Grant Type": "Capital",
+      "Funding Amount": 30000,
+      "Confirmed Date": "2024-09-01",
+      "Start Date": "2024-10-01",
+      "End Date": "2025-09-30"
+     }
+    }
+   ]
+  }
+ ]
+}

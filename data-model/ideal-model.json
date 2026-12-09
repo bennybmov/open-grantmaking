@@ -1,0 +1,3343 @@
+{
+  "version": "1.6",
+  "date": "2026-12-08",
+  "status": "Specification. The built database is still v1.3.",
+  "principle": "The fewest objects and fields that run the work. Every fact has one owner; everything implied by links is derived. A funder's individuality lives in configuration, never in schema.",
+  "groups": {
+    "center": "The funding opportunity",
+    "identity": "Who",
+    "strategy": "Strategy",
+    "money": "Money in",
+    "deciding": "Deciding",
+    "committing": "Committing and paying",
+    "accountability": "Accountability",
+    "evidence": "Memory and evidence",
+    "system": "Access"
+  },
+  "objects": [
+    {
+      "name": "Engagements",
+      "group": "center",
+      "row": "One funding opportunity, from first idea to close",
+      "example": "GR-00142: Riverbend Health Clinic, rural clinic expansion, $300,000 over three years",
+      "createdBy": "Strategic Area staff, or application intake when an application arrives. Never created by passive capture.",
+      "lifecycle": "Stage: Idea → Invited → Under Review → Decision Pending → Approved → Active → Complete, with Paused, Declined and Withdrawn. Funders rename and add stages; each maps to a fixed anchor so reports keep working.",
+      "why": "The single record the whole system turns around. A request, an application and an award are stages of one Engagement, not separate objects.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text",
+          "description": "Derived display name: grant code, project title, recipient."
+        },
+        {
+          "name": "Grant Code",
+          "type": "text",
+          "description": "Immutable human identifier, such as GR-00142. Assigned once, never reused."
+        },
+        {
+          "name": "Project Title",
+          "type": "text"
+        },
+        {
+          "name": "Purpose",
+          "type": "longtext",
+          "description": "What the money is for, in the funder's words."
+        },
+        {
+          "name": "Stage",
+          "type": "select",
+          "choices": [
+            "Idea",
+            "Invited",
+            "Under Review",
+            "Decision Pending",
+            "Approved",
+            "Active",
+            "Paused",
+            "Declined",
+            "Withdrawn",
+            "Complete"
+          ]
+        },
+        {
+          "name": "Organization",
+          "type": "link",
+          "linkTo": "Organizations",
+          "description": "The recipient organization. Exactly one of Organization or Recipient Contact."
+        },
+        {
+          "name": "Recipient Contact",
+          "type": "link",
+          "linkTo": "Contacts",
+          "description": "The recipient person, for fellowships, prizes and scholarships."
+        },
+        {
+          "name": "Strategic Area",
+          "type": "link",
+          "linkTo": "Strategic Areas",
+          "description": "The one strategic area the grant is filed under."
+        },
+        {
+          "name": "Initiative",
+          "type": "link",
+          "linkTo": "Strategic Areas",
+          "description": "Set when the grant serves a strategic initiative."
+        },
+        {
+          "name": "Application Program",
+          "type": "link",
+          "linkTo": "Application Programs",
+          "description": "Set when the grant came through an open call."
+        },
+        {
+          "name": "Grant Type",
+          "type": "select",
+          "choices": [
+            "General Operating",
+            "Project",
+            "Capital",
+            "Capacity Building",
+            "Endowment"
+          ],
+          "description": "What the money buys. Maps to Candid support-strategy codes for export; never coded twice."
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "Invited",
+            "Application Program",
+            "Referral",
+            "Inbound",
+            "Renewal",
+            "Employee Match",
+            "Website"
+          ],
+          "description": "How the opportunity reached the funder. Who referred it is a Role."
+        },
+        {
+          "name": "Compliance Basis",
+          "type": "select",
+          "choices": [
+            "Expenditure Responsibility",
+            "Equivalency Determination"
+          ],
+          "description": "Blank means an ordinary grant to a US public charity."
+        },
+        {
+          "name": "Publicity",
+          "type": "select",
+          "choices": [
+            "Announced",
+            "Quiet",
+            "Confidential"
+          ]
+        },
+        {
+          "name": "Currency",
+          "type": "term",
+          "scheme": "iso_4217",
+          "description": "The award's currency. Blank means the base currency. Disbursements in another currency carry the amount in it."
+        },
+        {
+          "name": "Start Date",
+          "type": "date"
+        },
+        {
+          "name": "End Date",
+          "type": "date"
+        },
+        {
+          "name": "Close Reason",
+          "type": "select",
+          "choices": [
+            "Completed",
+            "Not Aligned",
+            "Budget",
+            "Timing",
+            "Capacity",
+            "Eligibility",
+            "Withdrawn by Applicant",
+            "Canceled"
+          ]
+        },
+        {
+          "name": "Reporting Cadence",
+          "type": "select",
+          "choices": [
+            "None",
+            "Quarterly",
+            "Semiannual",
+            "Annual",
+            "Final Only",
+            "Custom"
+          ]
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Requested Amount: sum of Budget Lines requested",
+        "Committed Amount: sum of Disbursements not Canceled, Failed or Voided",
+        "Paid Amount: sum of Disbursements Paid",
+        "Submitted Date: the application's Form Response",
+        "Approved Date, rationale and conditions: the approving Review",
+        "Closed Date, days in stage and stage history: the audit log",
+        "Next step: the earliest open Task",
+        "Instrument (fellowship, PRI, employee match): from the recipient, the Disbursement types and the Source",
+        "Owners, PIs, advisors, referrers, signatories: from Roles",
+        "Next Report Due: earliest open Report"
+      ],
+      "rules": [
+        "Exactly one of Organization or Recipient Contact.",
+        "Grant Code never changes once assigned.",
+        "Every engagement has at least one Budget Line; a simple grant has one General Operating line.",
+        "When an Application Program is set, Strategic Area is the program's strategic area.",
+        "Stage moves only along configured transitions, and only when their checks pass.",
+        "The Engagement is the funding opportunity from idea to close; request, application and award are its stages.",
+        "Stage is its only lifecycle field; stage history comes from the audit log.",
+        "The award amount is the sum of its Disbursements; nothing restates it."
+      ],
+      "components": [
+        4,
+        6,
+        9,
+        13,
+        27
+      ]
+    },
+    {
+      "name": "Organizations",
+      "group": "identity",
+      "row": "One legal entity",
+      "example": "Riverbend Health Clinic, a 501(c)(3) public charity, EIN 00-1234567",
+      "createdBy": "Staff, application intake, email capture (only on a person's accept), or import. Enrichment fills blanks.",
+      "lifecycle": "None. An organization's relationship to the funder (applicant, grantee, past grantee) is derived from its Engagements.",
+      "why": "Who the funder deals with. Identity only: no stages, no amounts, no award state.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Legal Name",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Nonprofit",
+            "Foundation",
+            "University",
+            "School",
+            "Hospital",
+            "Government",
+            "Company",
+            "Fiscally Sponsored Project",
+            "Religious Institution",
+            "Other"
+          ],
+          "description": "Broad kind of entity, in the funder's words. Maps to Candid organization-type codes for export; never coded twice."
+        },
+        {
+          "name": "Is Own Entity",
+          "type": "boolean",
+          "description": "Ticked for the funder's own entities: the foundation, its donor-advised fund, its LLC."
+        },
+        {
+          "name": "IRS Subsection",
+          "type": "term",
+          "scheme": "irs_subsection_classification",
+          "description": "Filled by the 990 utility."
+        },
+        {
+          "name": "IRS Foundation Code",
+          "type": "term",
+          "scheme": "irs_foundation",
+          "description": "Public charity basis or private foundation type. Drives the compliance basis."
+        },
+        {
+          "name": "IRS NTEE Code",
+          "type": "term",
+          "scheme": "ntee",
+          "description": "The code the IRS assigned."
+        },
+        {
+          "name": "Ruling Year",
+          "type": "number"
+        },
+        {
+          "name": "Mission",
+          "type": "longtext"
+        },
+        {
+          "name": "Website",
+          "type": "url"
+        },
+        {
+          "name": "Domains",
+          "type": "list",
+          "description": "Email and web domains; the match key for captured email."
+        },
+        {
+          "name": "City",
+          "type": "text"
+        },
+        {
+          "name": "State or Region",
+          "type": "text"
+        },
+        {
+          "name": "Country",
+          "type": "term",
+          "scheme": "geography"
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Tax Status: from the IRS codes and the revocation list for US organizations; from an Equivalency Determination review for foreign ones",
+        "Last verified and last screened: latest charity and sanctions Findings",
+        "Relationship (Applicant, Grantee, Past Grantee, Declined, None): from Engagements",
+        "Total committed and paid: from Engagements",
+        "EIN and other registrations: from Identifiers",
+        "Latest revenue and assets: from Filings",
+        "Staff, board and contacts: from Roles"
+      ],
+      "rules": [
+        "Matched on identifier first (EIN, charity number), then domain, then normalized name.",
+        "No lifecycle field: the relationship to the funder is derived from Engagements and Roles."
+      ],
+      "components": [
+        1,
+        10
+      ]
+    },
+    {
+      "name": "Contacts",
+      "group": "identity",
+      "row": "One person, staff included",
+      "example": "Dana Lee, executive director of Riverbend Health Clinic",
+      "createdBy": "Staff, application intake, the portal, the HR sync for staff, email capture (only on a person's accept), or import.",
+      "lifecycle": "None. What a person is doing with the funder is derived from their Roles.",
+      "why": "Every person, inside and outside the funder. Staff are contacts with Is Staff ticked, so the same picker works everywhere.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "First Name",
+          "type": "text"
+        },
+        {
+          "name": "Last Name",
+          "type": "text"
+        },
+        {
+          "name": "Email",
+          "type": "email",
+          "description": "The upsert key."
+        },
+        {
+          "name": "Other Emails",
+          "type": "list"
+        },
+        {
+          "name": "Phone",
+          "type": "phone"
+        },
+        {
+          "name": "LinkedIn",
+          "type": "url"
+        },
+        {
+          "name": "Personas",
+          "type": "list",
+          "description": "What they do in the world: researcher, executive director, peer funder, journalist. Independent of their role with the funder."
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "Manual",
+            "Application",
+            "Portal",
+            "Email Capture",
+            "Import",
+            "Website",
+            "HR System",
+            "Identity Provider"
+          ]
+        },
+        {
+          "name": "Bio",
+          "type": "longtext"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Is Staff, title and employer: from the person's active Employee Role; staff are employees of an own entity",
+        "Teams for routing: from User Access Roles",
+        "Relationship to the funder (Staff, Grantee, Applicant, Advisor, Referrer, Other): from Roles and Reviews",
+        "Last Activity Date: from Activities"
+      ],
+      "rules": [
+        "Email is unique when set.",
+        "No lifecycle field: the relationship to the funder is derived from Roles and Activities."
+      ],
+      "components": [
+        1,
+        8
+      ]
+    },
+    {
+      "name": "Strategic Areas",
+      "group": "strategy",
+      "row": "One strategic area, focus area or initiative",
+      "example": "Health Access, with the Rural Clinics initiative under it",
+      "createdBy": "Leadership and strategic area directors.",
+      "lifecycle": "Status: Planned, Active, Closed.",
+      "why": "What the funder is trying to achieve. Every Engagement is filed under exactly one strategic area.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Strategic Area",
+            "Focus Area",
+            "Initiative"
+          ]
+        },
+        {
+          "name": "Parent Area",
+          "type": "link",
+          "linkTo": "Strategic Areas"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Planned",
+            "Active",
+            "Closed"
+          ]
+        },
+        {
+          "name": "Owner",
+          "type": "link",
+          "linkTo": "Contacts",
+          "description": "The staff lead."
+        },
+        {
+          "name": "Thesis",
+          "type": "longtext",
+          "description": "What the strategic area is trying to put into the world."
+        },
+        {
+          "name": "Start Date",
+          "type": "date"
+        },
+        {
+          "name": "End Date",
+          "type": "date"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Portfolio totals: from Engagements and Budgets"
+      ],
+      "rules": [],
+      "components": [
+        3,
+        19
+      ]
+    },
+    {
+      "name": "Application Programs",
+      "group": "strategy",
+      "row": "One application program: an open call for applications under one strategic area",
+      "example": "Rural Clinics 2027 Open Call: opens 1 February, closes 31 March, awards $25,000 to $100,000",
+      "createdBy": "Strategic Area operations.",
+      "lifecycle": "Status: Planned, Open, Closed, Decided.",
+      "why": "The call applicants respond to, with its own dates, award range, form and review process.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Strategic Area",
+          "type": "link",
+          "linkTo": "Strategic Areas"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Planned",
+            "Open",
+            "Closed",
+            "Decided"
+          ]
+        },
+        {
+          "name": "Opens Date",
+          "type": "date"
+        },
+        {
+          "name": "Closes Date",
+          "type": "date"
+        },
+        {
+          "name": "Decision Date",
+          "type": "date"
+        },
+        {
+          "name": "Minimum Award Amount",
+          "type": "money"
+        },
+        {
+          "name": "Maximum Award Amount",
+          "type": "money"
+        },
+        {
+          "name": "Application Form",
+          "type": "text",
+          "description": "Key of the published form applicants complete."
+        },
+        {
+          "name": "Review Process",
+          "type": "text",
+          "description": "Key of the configured review stages."
+        },
+        {
+          "name": "Application Link",
+          "type": "url"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Applications received, in review, approved, declined: from Engagements"
+      ],
+      "rules": [],
+      "components": [
+        15,
+        9,
+        16
+      ]
+    },
+    {
+      "name": "Funding Sources",
+      "group": "money",
+      "row": "One pool of money coming in",
+      "example": "Restricted gift from the Hale Family for rural health, $500,000, received March 2027",
+      "createdBy": "Finance.",
+      "lifecycle": "Status: Pending, Available, Fully Allocated, Closed.",
+      "why": "Answers how much of a restricted gift, endowment draw or pooled fund has been budgeted, committed and paid.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Endowment Draw",
+            "Annual Appropriation",
+            "Restricted Gift",
+            "Pooled Fund",
+            "Partner Contribution"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Pending",
+            "Available",
+            "Fully Allocated",
+            "Closed"
+          ]
+        },
+        {
+          "name": "Provider",
+          "type": "link",
+          "linkTo": "Organizations",
+          "description": "Who the money comes from."
+        },
+        {
+          "name": "Holding Entity",
+          "type": "link",
+          "linkTo": "Organizations",
+          "description": "Which of the funder's own entities holds it."
+        },
+        {
+          "name": "Amount",
+          "type": "money"
+        },
+        {
+          "name": "Received Date",
+          "type": "date"
+        },
+        {
+          "name": "Restrictions",
+          "type": "longtext",
+          "description": "Purpose, place or time restrictions the provider set."
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Budgeted, committed and paid against it: from Budgets and allocations"
+      ],
+      "rules": [],
+      "components": [
+        21
+      ]
+    },
+    {
+      "name": "Budgets",
+      "group": "money",
+      "row": "One strategic area's budget for one fiscal year from one funding source",
+      "example": "Health Access FY2027, $1,200,000, from the endowment draw",
+      "createdBy": "Finance and leadership.",
+      "lifecycle": "Status: Draft, Approved, Superseded.",
+      "why": "The funder's own money by strategic area and year, so commitments and payments can be checked against it.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Strategic Area",
+          "type": "link",
+          "linkTo": "Strategic Areas"
+        },
+        {
+          "name": "Fiscal Year",
+          "type": "number"
+        },
+        {
+          "name": "Funding Source",
+          "type": "link",
+          "linkTo": "Funding Sources"
+        },
+        {
+          "name": "Budget Amount",
+          "type": "money"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Draft",
+            "Approved",
+            "Superseded"
+          ]
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Committed (commitment basis), pipeline, remaining: from Grant Budget Allocations",
+        "Paid and scheduled (payment basis): from Payment Budget Allocations",
+        "Paying entity: the Funding Source's holding entity"
+      ],
+      "rules": [
+        "One budget per strategic area, fiscal year, funding source and entity."
+      ],
+      "components": [
+        21
+      ]
+    },
+    {
+      "name": "Form Responses",
+      "group": "deciding",
+      "row": "One completed form: an inquiry, application, budget form or report form",
+      "example": "Riverbend's full application to the Rural Clinics 2027 call, submitted 20 March",
+      "createdBy": "Applicants and grantees in the portal, or staff on their behalf.",
+      "lifecycle": "Status: Draft, Submitted, Returned, Accepted, Withdrawn. Submitted versions are never edited; a return creates a new version.",
+      "why": "Keeps each funder's own questions and the applicant's answers exactly as submitted, without a column for every question.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Report",
+          "type": "link",
+          "linkTo": "Reports",
+          "description": "Set when the form is a report form."
+        },
+        {
+          "name": "Purpose",
+          "type": "select",
+          "choices": [
+            "Letter of Inquiry",
+            "Eligibility",
+            "Application",
+            "Budget",
+            "Report"
+          ]
+        },
+        {
+          "name": "Form Key",
+          "type": "text"
+        },
+        {
+          "name": "Form Version",
+          "type": "number"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Draft",
+            "Submitted",
+            "Withdrawn"
+          ],
+          "description": "The submitter's state. Staff acceptance lives on the Report or the Engagement stage."
+        },
+        {
+          "name": "Submitted By",
+          "type": "link",
+          "linkTo": "Contacts"
+        },
+        {
+          "name": "Submitted Date",
+          "type": "date"
+        },
+        {
+          "name": "Answers",
+          "type": "json",
+          "description": "Keyed by the published form's question keys and validated against it."
+        },
+        {
+          "name": "Previous Version",
+          "type": "link",
+          "linkTo": "Form Responses"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [],
+      "rules": [
+        "A submitted response is immutable; a correction is a new version."
+      ],
+      "components": [
+        9,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "Reviews",
+      "group": "deciding",
+      "row": "One judgment on one engagement: an eligibility screen, a diligence check, an expert review or an approval",
+      "example": "Dr. Amir Patel's expert review of GR-00142, recommended at $250,000, submitted 4 April",
+      "createdBy": "Strategic Area staff assign them; reviewers, staff and approvers complete them. Diligence utilities attach evidence; a person records the outcome.",
+      "lifecycle": "Outstanding until Completed Date is set. Outcome records the result, Recused included.",
+      "why": "Every input to a decision and the decision itself, each with who, when and on what authority.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Reviewer",
+          "type": "link",
+          "linkTo": "Contacts"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Eligibility Screen",
+            "Diligence Check",
+            "Expert Review",
+            "Approval"
+          ]
+        },
+        {
+          "name": "Step",
+          "type": "select",
+          "choices": [
+            "Tax Status",
+            "Sanctions",
+            "Equivalency Determination",
+            "Financial",
+            "Legal",
+            "Program Lead",
+            "Executive",
+            "Board"
+          ],
+          "description": "What is being checked or who is approving. Funders add steps."
+        },
+        {
+          "name": "Round",
+          "type": "number",
+          "description": "Review round, for funders that review in rounds."
+        },
+        {
+          "name": "Requested Date",
+          "type": "date"
+        },
+        {
+          "name": "Due Date",
+          "type": "date"
+        },
+        {
+          "name": "Completed Date",
+          "type": "date"
+        },
+        {
+          "name": "Outcome",
+          "type": "select",
+          "choices": [
+            "Eligible",
+            "Not Eligible",
+            "Clear",
+            "Issue Found",
+            "Recommend",
+            "Recommend with Changes",
+            "Do Not Recommend",
+            "Approved",
+            "Approved with Conditions",
+            "Declined",
+            "Deferred",
+            "Recused"
+          ]
+        },
+        {
+          "name": "Recommended Amount",
+          "type": "money"
+        },
+        {
+          "name": "Conditions",
+          "type": "longtext"
+        },
+        {
+          "name": "Summary",
+          "type": "longtext"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Total Score: from Review Scores",
+        "Outstanding: Completed Date blank",
+        "Docket: the docket meeting Activity linked to it",
+        "Evidence: linked Documents and Findings"
+      ],
+      "rules": [],
+      "components": [
+        5,
+        10,
+        13,
+        16,
+        18
+      ]
+    },
+    {
+      "name": "Review Scores",
+      "group": "deciding",
+      "row": "One review's score on one rubric criterion",
+      "example": "Patel's review of GR-00142: Feasibility, 4 of 5",
+      "createdBy": "Reviewers, through the review form.",
+      "lifecycle": "None. Changing a submitted score means a new review.",
+      "why": "Rubric scores at the grain they are given, so a rubric change is new list values, never a schema change.",
+      "fields": [
+        {
+          "name": "Review",
+          "type": "link",
+          "linkTo": "Reviews"
+        },
+        {
+          "name": "Criterion",
+          "type": "select",
+          "choices": [
+            "Fit",
+            "Feasibility",
+            "Team",
+            "Impact",
+            "Budget"
+          ],
+          "description": "The funder's rubric criteria."
+        },
+        {
+          "name": "Score",
+          "type": "number"
+        },
+        {
+          "name": "Max Score",
+          "type": "number",
+          "description": "The scale at the time, so old scores stay readable."
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "derived": [],
+      "rules": [],
+      "components": [
+        16
+      ]
+    },
+    {
+      "name": "Agreements",
+      "group": "committing",
+      "row": "One legal document, an amendment included",
+      "example": "GR-00142 grant agreement, executed 15 May 2027; Amendment 1 extending the end date to June 2030",
+      "createdBy": "Grants operations, or the e-signature connector.",
+      "lifecycle": "Status: Drafting, Sent, Executed, Expired, Terminated. Superseded is derived from the Supersedes chain.",
+      "why": "The terms-bearing document. Executed agreements are never edited; history is the Supersedes chain.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Grant Agreement",
+            "Amendment",
+            "NDA",
+            "MOU",
+            "Other"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Drafting",
+            "Sent",
+            "Executed",
+            "Expired",
+            "Terminated"
+          ]
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Organization",
+          "type": "link",
+          "linkTo": "Organizations",
+          "description": "Set only for an organization-level agreement, such as an NDA, with no Engagement."
+        },
+        {
+          "name": "Our Entity",
+          "type": "link",
+          "linkTo": "Organizations"
+        },
+        {
+          "name": "Effective Date",
+          "type": "date"
+        },
+        {
+          "name": "Expiration Date",
+          "type": "date"
+        },
+        {
+          "name": "Executed Date",
+          "type": "date"
+        },
+        {
+          "name": "Supersedes",
+          "type": "link",
+          "linkTo": "Agreements"
+        },
+        {
+          "name": "Amendment Type",
+          "type": "select",
+          "choices": [
+            "Amount",
+            "Timeline",
+            "Scope",
+            "Administrative"
+          ],
+          "description": "Set only on an amendment. The change itself lands on the Engagement's terms and Disbursements; the audit log keeps before and after."
+        },
+        {
+          "name": "Key Terms",
+          "type": "longtext"
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "Manual",
+            "E-Signature",
+            "Import"
+          ]
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Superseded: another Agreement supersedes it",
+        "Signatories: from Roles",
+        "The signed file: from Documents"
+      ],
+      "rules": [
+        "Exactly one of Engagement or Organization.",
+        "An executed agreement is immutable; an amendment is a new Agreement that supersedes it."
+      ],
+      "components": [
+        11,
+        13
+      ]
+    },
+    {
+      "name": "Disbursements",
+      "group": "committing",
+      "row": "One payment or in-kind delivery, scheduled or made",
+      "example": "GR-00142 installment 1: $100,000 by ACH, scheduled 1 June 2027, paid 3 June",
+      "createdBy": "The schedule utility when an Engagement is approved; finance; the accounting connector updates paid status.",
+      "lifecycle": "Status: Planned, Due, Pending Approval, Approved, Processing, Paid, On Hold, Returned, Failed, Canceled, Voided.",
+      "why": "The commitment, installment by installment. The award amount is the sum of these, never typed on the Engagement.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Cash",
+            "Goods",
+            "Services",
+            "Use of Facilities",
+            "Loan",
+            "Repayment"
+          ],
+          "description": "A refund or loan repayment is its own row with a negative amount. In-kind delivery is the row reaching Paid."
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Planned",
+            "Due",
+            "Pending Approval",
+            "Approved",
+            "Processing",
+            "Paid",
+            "On Hold",
+            "Returned",
+            "Failed",
+            "Canceled",
+            "Voided"
+          ]
+        },
+        {
+          "name": "Amount",
+          "type": "money",
+          "description": "In the base currency. What it costs the funder."
+        },
+        {
+          "name": "Original Amount",
+          "type": "money",
+          "description": "The amount in the Engagement's currency, when it is not the base currency."
+        },
+        {
+          "name": "Payee",
+          "type": "link",
+          "linkTo": "Organizations",
+          "description": "Blank means the recipient, or the fiscal sponsor when there is one."
+        },
+        {
+          "name": "Payee Contact",
+          "type": "link",
+          "linkTo": "Contacts",
+          "description": "When an individual is paid directly."
+        },
+        {
+          "name": "Payer",
+          "type": "link",
+          "linkTo": "Organizations",
+          "description": "Which own entity pays."
+        },
+        {
+          "name": "Scheduled Date",
+          "type": "date"
+        },
+        {
+          "name": "Paid Date",
+          "type": "date"
+        },
+        {
+          "name": "Method",
+          "type": "select",
+          "choices": [
+            "ACH",
+            "Wire",
+            "Check",
+            "Donor-Advised Fund",
+            "Other"
+          ]
+        },
+        {
+          "name": "External Reference",
+          "type": "text",
+          "description": "The accounting system's payment ID; the upsert key."
+        },
+        {
+          "name": "Estimated Value",
+          "type": "money",
+          "description": "For in-kind: fair value to the recipient, reported apart from Amount."
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "derived": [],
+      "rules": [
+        "Cannot move to Approved or Paid while a Report or Milestone that releases it is not accepted.",
+        "Payment Budget Allocations cannot exceed the Amount."
+      ],
+      "components": [
+        6,
+        7,
+        23
+      ]
+    },
+    {
+      "name": "Budget Lines",
+      "group": "committing",
+      "row": "One category of one grant's project budget for one period",
+      "example": "GR-00142 Year 1 Personnel: requested $120,000, approved $110,000",
+      "createdBy": "Applicants in the budget form; strategic area staff set the approved amount.",
+      "lifecycle": "None. A revised budget supersedes lines through an amendment.",
+      "why": "The applicant's project budget as structured rows, so budget-versus-actual works across every grant. Actuals are reported as Results against a line.",
+      "fields": [
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Category",
+          "type": "term",
+          "scheme": "budget_category",
+          "description": "Personnel, Fringe, Travel, Equipment, Supplies, Contractual, Subawards, Participant Support, Construction, Other Direct, Indirect, General Operating."
+        },
+        {
+          "name": "Period Start Date",
+          "type": "date"
+        },
+        {
+          "name": "Period End Date",
+          "type": "date"
+        },
+        {
+          "name": "Requested Amount",
+          "type": "money"
+        },
+        {
+          "name": "Approved Amount",
+          "type": "money"
+        },
+        {
+          "name": "Cost Share Amount",
+          "type": "money",
+          "description": "Match from the grantee or others."
+        },
+        {
+          "name": "Justification",
+          "type": "longtext"
+        },
+        {
+          "name": "Supersedes",
+          "type": "link",
+          "linkTo": "Budget Lines"
+        }
+      ],
+      "derived": [
+        "Actual to date and variance: from Results with Type = Expenditure"
+      ],
+      "rules": [
+        "The approved plan; Results hold what was reported against it."
+      ],
+      "components": [
+        9,
+        12
+      ]
+    },
+    {
+      "name": "Reports",
+      "group": "accountability",
+      "row": "One report owed for one period",
+      "example": "GR-00142 Year 1 interim report, period June 2027 to May 2028, due 30 June 2028",
+      "createdBy": "The schedule utility when an Engagement becomes Active; grantees submit through the portal.",
+      "lifecycle": "Status: Upcoming, Received, Changes Requested, Accepted, Waived. Each submission is a Form Response; a resubmission is a new version there.",
+      "why": "The period's expected report, created as a schedule so due and overdue are always real records.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Interim",
+            "Annual",
+            "Final",
+            "Financial",
+            "Document"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Upcoming",
+            "Received",
+            "Changes Requested",
+            "Accepted",
+            "Waived"
+          ],
+          "description": "Staff's state of the obligation."
+        },
+        {
+          "name": "Period Start Date",
+          "type": "date"
+        },
+        {
+          "name": "Period End Date",
+          "type": "date"
+        },
+        {
+          "name": "Due Date",
+          "type": "date"
+        },
+        {
+          "name": "Releases Disbursement",
+          "type": "link",
+          "linkTo": "Disbursements",
+          "description": "The payment waiting on this report."
+        },
+        {
+          "name": "Staff Review Note",
+          "type": "longtext"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Submitted date, submitter and versions: from its Form Responses",
+        "Accepted date and by whom: the audit log",
+        "Days overdue: from Due Date and Status"
+      ],
+      "rules": [
+        "One report per engagement, type and period.",
+        "Created as a schedule when a grant becomes Active; a submitted version never changes."
+      ],
+      "components": [
+        12
+      ]
+    },
+    {
+      "name": "Milestones",
+      "group": "accountability",
+      "row": "One commitment in the approved baseline: a deliverable, outcome or indicator target",
+      "example": "GR-00142 M2: open the second clinic by March 2029; indicator: 4,000 patient visits a year",
+      "createdBy": "Strategic Area staff with the grantee, at approval or by amendment.",
+      "lifecycle": "Status: Active, Canceled. Superseded is derived from the Supersedes link; progress is the latest accepted Result.",
+      "why": "What the grantee agreed to accomplish, locked at approval. Changes create a new milestone that supersedes the old one.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Strategic Area",
+          "type": "link",
+          "linkTo": "Strategic Areas",
+          "description": "Set instead of Engagement for an initiative-level indicator."
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Deliverable",
+            "Outcome",
+            "Indicator"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Active",
+            "Canceled"
+          ]
+        },
+        {
+          "name": "Description",
+          "type": "longtext"
+        },
+        {
+          "name": "Completion Criteria",
+          "type": "longtext"
+        },
+        {
+          "name": "Target Date",
+          "type": "date"
+        },
+        {
+          "name": "Indicator",
+          "type": "term",
+          "scheme": "indicator",
+          "description": "A standard indicator, such as an SDG indicator, when one applies."
+        },
+        {
+          "name": "Baseline Value",
+          "type": "number"
+        },
+        {
+          "name": "Target Value",
+          "type": "number"
+        },
+        {
+          "name": "Unit",
+          "type": "text"
+        },
+        {
+          "name": "Direction",
+          "type": "select",
+          "choices": [
+            "Increase",
+            "Decrease",
+            "Maintain"
+          ]
+        },
+        {
+          "name": "Releases Disbursement",
+          "type": "link",
+          "linkTo": "Disbursements"
+        },
+        {
+          "name": "Supersedes",
+          "type": "link",
+          "linkTo": "Milestones"
+        },
+        {
+          "name": "Sort Order",
+          "type": "number"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "Current progress, achieved or not: latest accepted Result"
+      ],
+      "rules": [
+        "The approved plan; Results hold what was reported against it."
+      ],
+      "components": [
+        12,
+        20
+      ]
+    },
+    {
+      "name": "Results",
+      "group": "accountability",
+      "row": "One reported fact at one point in time",
+      "example": "GR-00142 Year 1: Milestone M1 complete; 2,850 patient visits; $104,300 spent on Personnel",
+      "createdBy": "Grantees in a report, or staff.",
+      "lifecycle": "Verification: Provisional, Verified, Rejected. A Result counts once its Report is accepted.",
+      "why": "Everything a grantee reports, at the grain it is reported: milestone progress, indicator readings, outputs and spending against budget lines.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Milestone Progress",
+            "Indicator Reading",
+            "Output",
+            "Expenditure"
+          ]
+        },
+        {
+          "name": "Report",
+          "type": "link",
+          "linkTo": "Reports"
+        },
+        {
+          "name": "Milestone",
+          "type": "link",
+          "linkTo": "Milestones"
+        },
+        {
+          "name": "Budget Line",
+          "type": "link",
+          "linkTo": "Budget Lines"
+        },
+        {
+          "name": "As Of Date",
+          "type": "date"
+        },
+        {
+          "name": "Progress",
+          "type": "select",
+          "choices": [
+            "Not Started",
+            "On Track",
+            "At Risk",
+            "Delayed",
+            "Complete"
+          ]
+        },
+        {
+          "name": "Percent Complete",
+          "type": "percent"
+        },
+        {
+          "name": "Forecast Date",
+          "type": "date"
+        },
+        {
+          "name": "Value",
+          "type": "number"
+        },
+        {
+          "name": "Unit",
+          "type": "text"
+        },
+        {
+          "name": "Output Type",
+          "type": "select",
+          "choices": [
+            "Publication",
+            "Dataset",
+            "Code",
+            "Media",
+            "Curriculum",
+            "Event",
+            "Other"
+          ]
+        },
+        {
+          "name": "Link",
+          "type": "url"
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "Grantee Report",
+            "Staff",
+            "Import"
+          ]
+        },
+        {
+          "name": "Verification",
+          "type": "select",
+          "choices": [
+            "Provisional",
+            "Verified",
+            "Rejected"
+          ]
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "derived": [
+        "Engagement and period: from its Report or Milestone"
+      ],
+      "rules": [
+        "Complete means 100 percent and Not Started means 0."
+      ],
+      "components": [
+        12,
+        20
+      ]
+    },
+    {
+      "name": "Activities",
+      "group": "evidence",
+      "row": "One interaction, message, task or insight with a relationship, by a person or sent by the system for them",
+      "example": "Call with Dana Lee about the second clinic site, 12 September 2028; automated reminder to Dana that the Year 1 report is due, delivered 16 June 2028",
+      "createdBy": "Staff; email and calendar capture; automated messages from Message Templates; portal messages from staff and grantees; a docket meeting is an Activity.",
+      "lifecycle": "Exactly one of Activity Date (done or sent) or Due Date (owed or scheduled). Tasks carry To Do, In Progress, On Hold, Done; messages carry Scheduled, Sent, Delivered, Bounced, Failed.",
+      "why": "The funder's memory of every interaction and message with a relationship, whoever or whatever sent it. Never a log of record state: stage changes, payments and submissions live on their own records.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text",
+          "description": "For a message, its subject."
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Email",
+            "Call",
+            "Meeting",
+            "Site Visit",
+            "Note",
+            "Task",
+            "Docket",
+            "Message"
+          ]
+        },
+        {
+          "name": "Activity Date",
+          "type": "date",
+          "description": "When it happened or was sent."
+        },
+        {
+          "name": "Due Date",
+          "type": "date",
+          "description": "When it is owed or scheduled to send."
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "To Do",
+            "In Progress",
+            "On Hold",
+            "Done",
+            "Scheduled",
+            "Sent",
+            "Delivered",
+            "Bounced",
+            "Failed"
+          ],
+          "description": "Task values for tasks; delivery values for messages; blank for other interactions."
+        },
+        {
+          "name": "Channel",
+          "type": "select",
+          "choices": [
+            "Email",
+            "Portal",
+            "SMS",
+            "Slack",
+            "Teams"
+          ],
+          "description": "For messages only."
+        },
+        {
+          "name": "Template",
+          "type": "text",
+          "description": "Key of the Message Template an automated message came from."
+        },
+        {
+          "name": "Assigned To",
+          "type": "link",
+          "linkTo": "Contacts",
+          "description": "For tasks."
+        },
+        {
+          "name": "Summary",
+          "type": "longtext",
+          "description": "Notes, or a message's body."
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "Manual",
+            "Email Capture",
+            "Calendar Capture",
+            "Automation",
+            "Portal",
+            "Website"
+          ],
+          "description": "How it arrived. An automated message has Source Automation; a portal message has Source Portal."
+        },
+        {
+          "name": "External Link",
+          "type": "url"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "One machine key: email thread ID, calendar event ID or sending service's message ID."
+        }
+      ],
+      "derived": [],
+      "rules": [
+        "One of Activity Date or Due Date, never both, never neither.",
+        "One email thread is one Activity.",
+        "An automated message renders from a published template; changing the template never rewrites messages already sent.",
+        "A reply to an automated message is captured as its own Activity.",
+        "An interaction, message, task or insight with a relationship, by a person or sent by the system for them; never a record of a state change."
+      ],
+      "components": [
+        2,
+        7,
+        12,
+        14,
+        18,
+        20
+      ]
+    },
+    {
+      "name": "Documents",
+      "group": "evidence",
+      "row": "One file held in the funder's own storage",
+      "example": "Riverbend FY2027 audited financial statements, received 2 February 2028",
+      "createdBy": "Staff, the portal, email capture and the e-signature connector. Files stay in Drive or SharePoint.",
+      "lifecycle": "Status: Received, Accepted, Rejected, Expired. Superseded is derived from the Previous Version chain.",
+      "why": "Where every file is, what it is, and whether it is still valid. The database holds the link, never the file.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "choices": [
+            "Proposal",
+            "Budget",
+            "Agreement",
+            "Report",
+            "Financial Statement",
+            "Audit",
+            "Form 990",
+            "Determination Letter",
+            "Insurance Certificate",
+            "Board List",
+            "Policy",
+            "Other"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Received",
+            "Accepted",
+            "Rejected",
+            "Expired"
+          ]
+        },
+        {
+          "name": "Link",
+          "type": "url"
+        },
+        {
+          "name": "File Hash",
+          "type": "text",
+          "description": "Detects the same file arriving twice."
+        },
+        {
+          "name": "Document Date",
+          "type": "date"
+        },
+        {
+          "name": "Expiration Date",
+          "type": "date"
+        },
+        {
+          "name": "Previous Version",
+          "type": "link",
+          "linkTo": "Documents"
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "Manual",
+            "Portal",
+            "Email Capture",
+            "E-Signature",
+            "Import",
+            "Storage",
+            "Generated"
+          ]
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [],
+      "rules": [],
+      "components": [
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "Findings",
+      "group": "evidence",
+      "row": "One thing a utility found about an organization or person: a profile, a check result, a possible duplicate or a suggested code",
+      "example": "ProPublica profile of EIN 00-1234567, fetched 4 March 2028, proposing NTEE E32 and foundation code 15",
+      "createdBy": "Utilities only: 990 pull, tax status, sanctions, enrichment, email capture, dedupe.",
+      "lifecycle": "Status: Pending, Accepted, Partially Accepted, Dismissed, Informational.",
+      "why": "The review queue and the evidence trail. Nothing outside writes straight into a record; a utility records what it found here and proposes changes, and a person accepts.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Source",
+          "type": "select",
+          "choices": [
+            "ProPublica",
+            "IRS Pub 78",
+            "IRS Auto-Revocation",
+            "OFAC",
+            "Website",
+            "Email Signature",
+            "Email Capture",
+            "AI Research",
+            "Duplicate Check",
+            "Import",
+            "Identity Provider",
+            "HR System",
+            "Document Storage"
+          ]
+        },
+        {
+          "name": "Kind",
+          "type": "select",
+          "choices": [
+            "Registry Entry",
+            "Exemption Status",
+            "Sanctions Screen",
+            "Profile",
+            "Unknown Sender",
+            "Duplicate Candidate",
+            "Classification Suggestion",
+            "New User",
+            "New Organization",
+            "Import Problem"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Pending",
+            "Accepted",
+            "Partially Accepted",
+            "Dismissed",
+            "Informational"
+          ]
+        },
+        {
+          "name": "Organization",
+          "type": "link",
+          "linkTo": "Organizations"
+        },
+        {
+          "name": "Contact",
+          "type": "link",
+          "linkTo": "Contacts"
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements"
+        },
+        {
+          "name": "Fetched Date",
+          "type": "date"
+        },
+        {
+          "name": "Match Confidence",
+          "type": "percent"
+        },
+        {
+          "name": "Summary",
+          "type": "longtext"
+        },
+        {
+          "name": "Proposed Changes",
+          "type": "json"
+        },
+        {
+          "name": "Payload",
+          "type": "json",
+          "description": "The raw response, kept as evidence."
+        },
+        {
+          "name": "Reviewed By",
+          "type": "link",
+          "linkTo": "Contacts"
+        },
+        {
+          "name": "Reviewed Date",
+          "type": "date"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [],
+      "rules": [
+        "Accepting applies the proposed changes with the person as the actor in the audit log."
+      ],
+      "components": [
+        10,
+        26
+      ]
+    },
+    {
+      "name": "Filings",
+      "group": "evidence",
+      "row": "One organization's tax return for one period",
+      "example": "Riverbend Health Clinic Form 990 for 2026: revenue $4.2M, expenses $3.9M, net assets $1.8M",
+      "createdBy": "The 990 utility; staff for returns not yet e-filed.",
+      "lifecycle": "None. A new filing for the same period supersedes by replacement.",
+      "why": "Year-by-year financial health for diligence and context.",
+      "fields": [
+        {
+          "name": "Organization",
+          "type": "link",
+          "linkTo": "Organizations"
+        },
+        {
+          "name": "Form Type",
+          "type": "select",
+          "choices": [
+            "990",
+            "990-EZ",
+            "990-PF",
+            "990-N"
+          ]
+        },
+        {
+          "name": "Tax Year",
+          "type": "number"
+        },
+        {
+          "name": "Tax Period End Date",
+          "type": "date"
+        },
+        {
+          "name": "Total Revenue Amount",
+          "type": "money"
+        },
+        {
+          "name": "Contributions Amount",
+          "type": "money"
+        },
+        {
+          "name": "Total Expenses Amount",
+          "type": "money"
+        },
+        {
+          "name": "Grants Paid Amount",
+          "type": "money"
+        },
+        {
+          "name": "Total Assets Amount",
+          "type": "money"
+        },
+        {
+          "name": "Net Assets Amount",
+          "type": "money"
+        },
+        {
+          "name": "Finding",
+          "type": "link",
+          "linkTo": "Findings"
+        },
+        {
+          "name": "External Key",
+          "type": "text",
+          "description": "The one machine key an import or connector upserts on, namespaced type:scope:detail. Never shown to users."
+        }
+      ],
+      "derived": [
+        "The return's PDF: from Documents"
+      ],
+      "rules": [
+        "One filing per organization, form type and tax period."
+      ],
+      "components": [
+        1,
+        10
+      ]
+    },
+    {
+      "name": "Users",
+      "group": "system",
+      "row": "One sign-in identity: a person or a service account",
+      "example": "dana.lee@riverbendhealth.org, a grantee user tied to Contact Dana Lee; svc-organization-profiles, the service account the profiles utility acts as",
+      "createdBy": "Sign-In on first login, an admin's invitation, or HR Sync for staff. Service accounts are created when a connection is switched on.",
+      "lifecycle": "Status: Invited, Active, Suspended, Deactivated. Deactivating never deletes the Contact.",
+      "why": "A Contact is who someone is in the funder's world; a User is how they get in. Access, the audit trail and notifications all hang on the User.",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Contact",
+          "type": "link",
+          "linkTo": "Contacts",
+          "description": "Exactly one for a person; none for a service account."
+        },
+        {
+          "name": "Kind",
+          "type": "select",
+          "choices": [
+            "Person",
+            "Service Account"
+          ]
+        },
+        {
+          "name": "Sign-In Subject",
+          "type": "text",
+          "description": "The identity provider's stable ID for this person; the upsert key."
+        },
+        {
+          "name": "Identity Provider",
+          "type": "select",
+          "choices": [
+            "Google",
+            "Microsoft Entra ID",
+            "Okta",
+            "Email Link"
+          ]
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "choices": [
+            "Invited",
+            "Active",
+            "Suspended",
+            "Deactivated"
+          ]
+        },
+        {
+          "name": "Last Sign-In Date",
+          "type": "date"
+        }
+      ],
+      "derived": [
+        "Everything a user changed: from the audit log",
+        "What a user can see: from User Access Roles",
+        "Sign-in email and name: from the Contact"
+      ],
+      "rules": [
+        "A person has at most one active User per Contact.",
+        "Every audit log entry names the User who acted, person or service account.",
+        "When HR or the identity provider says someone has left, the User is deactivated the same day."
+      ],
+      "components": [
+        8,
+        14,
+        17,
+        26
+      ]
+    }
+  ],
+  "junctions": [
+    {
+      "name": "Roles",
+      "row": "One person's role at one organization or on one engagement, for one period",
+      "example": "Dana Lee, Primary Contact on GR-00142; Dr. Patel, Reviewer on GR-00142; Sam Ortiz, Relationship Owner",
+      "joins": [
+        "Contacts",
+        [
+          "Organizations",
+          "Engagements"
+        ]
+      ],
+      "fields": [
+        {
+          "name": "Role",
+          "type": "select",
+          "choices": [
+            "Employee",
+            "Board Member",
+            "Primary Contact",
+            "Signatory",
+            "Finance Contact",
+            "Principal Investigator",
+            "Project Contact",
+            "Co-Applicant",
+            "Relationship Owner",
+            "Advisor",
+            "Referrer",
+            "Matched Employee",
+            "Conflict of Interest"
+          ]
+        },
+        {
+          "name": "Title",
+          "type": "text"
+        },
+        {
+          "name": "Is Primary",
+          "type": "boolean"
+        },
+        {
+          "name": "Start Date",
+          "type": "date"
+        },
+        {
+          "name": "End Date",
+          "type": "date"
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "rules": [
+        "Exactly one of Organization or Engagement.",
+        "The only place a person is tied to an organization or an engagement."
+      ]
+    },
+    {
+      "name": "Engagement Parties",
+      "row": "One more organization's part in one engagement",
+      "example": "Mountain Fund as Co-Funder of GR-00142 with $100,000; Tides as Fiscal Sponsor of GR-00150",
+      "joins": [
+        "Engagements",
+        "Organizations"
+      ],
+      "fields": [
+        {
+          "name": "Party Role",
+          "type": "select",
+          "choices": [
+            "Fiscal Sponsor",
+            "Co-Funder",
+            "Implementing Partner",
+            "Intermediary",
+            "In-Kind Supplier"
+          ]
+        },
+        {
+          "name": "Amount",
+          "type": "money",
+          "description": "A co-funder's contribution."
+        },
+        {
+          "name": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "rules": [
+        "The recipient is on the Engagement itself, never here."
+      ]
+    },
+    {
+      "name": "Engagement Relationships",
+      "row": "One link between two engagements",
+      "example": "GR-00198 is a Renewal Of GR-00142",
+      "joins": [
+        "Engagements",
+        "Engagements"
+      ],
+      "fields": [
+        {
+          "name": "Relationship",
+          "type": "select",
+          "choices": [
+            "Renewal Of",
+            "Phase Of",
+            "Related To"
+          ]
+        }
+      ],
+      "rules": [
+        "Never to itself."
+      ]
+    },
+    {
+      "name": "Organization Relationships",
+      "row": "One link between two organizations",
+      "example": "Tides Fiscally Sponsors the Valley Youth Project",
+      "joins": [
+        "Organizations",
+        "Organizations"
+      ],
+      "fields": [
+        {
+          "name": "Relationship",
+          "type": "select",
+          "choices": [
+            "Parent Of",
+            "Fiscally Sponsors",
+            "Chapter Of",
+            "Member Of",
+            "Merged Into"
+          ]
+        },
+        {
+          "name": "Start Date",
+          "type": "date"
+        },
+        {
+          "name": "End Date",
+          "type": "date"
+        }
+      ],
+      "rules": [
+        "Never to itself."
+      ]
+    },
+    {
+      "name": "Contact Relationships",
+      "row": "One link between two people",
+      "example": "Dana Lee was Introduced By trustee Maria Chen",
+      "joins": [
+        "Contacts",
+        "Contacts"
+      ],
+      "fields": [
+        {
+          "name": "Relationship",
+          "type": "select",
+          "choices": [
+            "Introduced By",
+            "Reports To",
+            "Household Member"
+          ]
+        }
+      ],
+      "rules": [
+        "Never to itself."
+      ]
+    },
+    {
+      "name": "Grant Budget Allocations",
+      "row": "One share of one grant's commitment charged to one budget",
+      "example": "GR-00142: $300,000 charged to Health Access FY2027",
+      "joins": [
+        "Engagements",
+        "Budgets"
+      ],
+      "fields": [
+        {
+          "name": "Amount",
+          "type": "money"
+        }
+      ],
+      "rules": [
+        "Commitment basis: a multi-year grant counts in full in its approval year."
+      ]
+    },
+    {
+      "name": "Payment Budget Allocations",
+      "row": "One share of one payment charged to one budget",
+      "example": "GR-00142 installment 2: $100,000 charged to Health Access FY2028",
+      "joins": [
+        "Disbursements",
+        "Budgets"
+      ],
+      "fields": [
+        {
+          "name": "Amount",
+          "type": "money"
+        }
+      ],
+      "rules": [
+        "Payment basis: counts in the year paid.",
+        "Cannot exceed the payment.",
+        "Only to a budget of a strategic area the grant was committed to."
+      ]
+    },
+    {
+      "name": "Classifications",
+      "row": "One code from one code set applied to one organization, engagement or strategic area",
+      "example": "GR-00142: PCS subject SE020000 Health care access (primary); population PG090000 People living in rural areas; place US-CO",
+      "joins": [
+        [
+          "Organizations",
+          "Engagements",
+          "Strategic Areas"
+        ],
+        "Taxonomy Terms"
+      ],
+      "fields": [
+        {
+          "name": "Scheme",
+          "type": "text"
+        },
+        {
+          "name": "Code",
+          "type": "text"
+        },
+        {
+          "name": "Is Primary",
+          "type": "boolean"
+        },
+        {
+          "name": "Share Percent",
+          "type": "percent"
+        },
+        {
+          "name": "Source",
+          "type": "text"
+        }
+      ],
+      "rules": [
+        "Exactly one of organization, engagement or strategic area.",
+        "An engagement with no codes in a scheme reports its recipient's codes."
+      ]
+    },
+    {
+      "name": "Identifiers",
+      "row": "One registry identifier for one organization, person or engagement",
+      "example": "Riverbend: US-EIN 001234567; Dr. Patel: ORCID 0000-0002-1825-0097; GR-00150: federal FAIN",
+      "joins": [
+        [
+          "Organizations",
+          "Contacts",
+          "Engagements"
+        ],
+        "Identifier Schemes"
+      ],
+      "fields": [
+        {
+          "name": "Scheme",
+          "type": "text"
+        },
+        {
+          "name": "Value",
+          "type": "text"
+        },
+        {
+          "name": "Is Primary",
+          "type": "boolean"
+        },
+        {
+          "name": "Verified Date",
+          "type": "date"
+        }
+      ],
+      "rules": [
+        "A scheme and value belong to one record only."
+      ]
+    },
+    {
+      "name": "Activity Links",
+      "row": "One person or record an activity involves or is about",
+      "example": "The Year 1 reminder links recipient Dana Lee, GR-00142 and the Year 1 report",
+      "joins": [
+        "Activities",
+        [
+          "Contacts",
+          "Organizations",
+          "Engagements",
+          "Reports",
+          "Disbursements",
+          "Reviews",
+          "Agreements"
+        ]
+      ],
+      "fields": [
+        {
+          "name": "Party Role",
+          "type": "select",
+          "choices": [
+            "Attendee",
+            "Sender",
+            "Recipient",
+            "About"
+          ],
+          "description": "For a contact: how they took part."
+        }
+      ],
+      "rules": []
+    },
+    {
+      "name": "Document Links",
+      "row": "One record a document belongs to",
+      "example": "The FY2027 audit links Riverbend Health Clinic and every open Riverbend grant",
+      "joins": [
+        "Documents",
+        [
+          "Organizations",
+          "Contacts",
+          "Engagements",
+          "Agreements",
+          "Reports",
+          "Reviews",
+          "Filings",
+          "Disbursements"
+        ]
+      ],
+      "fields": [],
+      "rules": []
+    },
+    {
+      "name": "User Access Roles",
+      "row": "One access role held by one user, optionally limited to one strategic area, application program or engagement",
+      "example": "Dr. Patel holds Reviewer for the Rural Clinics 2027 round only; Dana Lee holds Grantee for GR-00142",
+      "joins": [
+        "Users",
+        "Access Roles"
+      ],
+      "fields": [
+        {
+          "name": "Access Role",
+          "type": "text",
+          "description": "Code of the access role in configuration: Admin, Program Staff, Finance, Reviewer, Approver, Grantee, Advisor."
+        },
+        {
+          "name": "Strategic Area",
+          "type": "link",
+          "linkTo": "Strategic Areas",
+          "description": "Limits the role to one strategic area."
+        },
+        {
+          "name": "Application Program",
+          "type": "link",
+          "linkTo": "Application Programs",
+          "description": "Limits the role to one round."
+        },
+        {
+          "name": "Engagement",
+          "type": "link",
+          "linkTo": "Engagements",
+          "description": "Limits the role to one grant."
+        },
+        {
+          "name": "Start Date",
+          "type": "date"
+        },
+        {
+          "name": "End Date",
+          "type": "date"
+        }
+      ],
+      "rules": [
+        "At most one of Strategic Area, Application Program or Engagement; none means the role applies everywhere."
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "name": "Taxonomy Terms",
+      "row": "One code in one code set: Candid PCS, NTEE, IRS codes, places, SDGs, currencies, budget categories"
+    },
+    {
+      "name": "Identifier Schemes",
+      "row": "One identifier registry, using org-id.guide codes: US-EIN, US-SAM, GB-CHC, CA-CRA_ACR, XI-ROR, ORCID"
+    }
+  ],
+  "configuration": [
+    [
+      "Lists",
+      "Every dropdown, stage and status: stable code, the funder's label, order, anchor"
+    ],
+    [
+      "Settings",
+      "Fiscal year start, base currency, grant code prefix, match rules, components on"
+    ],
+    [
+      "Words",
+      "The funder's names for things: Grant or Award, Grantee or Partner"
+    ],
+    [
+      "Field Definitions",
+      "The funder's own fields on any object, typed and validated"
+    ],
+    [
+      "Transitions",
+      "Which stage or status can move to which, who can move it, and which checks must pass"
+    ],
+    [
+      "Forms",
+      "Inquiry, application, budget, report and review forms, versioned and frozen once published"
+    ],
+    [
+      "Message Templates and Triggers",
+      "Which event sends which message to whom, on which channel, with which words: application received, report due, payment sent, decision, review assigned"
+    ],
+    [
+      "Review Processes",
+      "Per application program: review stages, rubric, reviewer count, blind level"
+    ],
+    [
+      "Access Roles",
+      "Named permission sets: which objects and fields each role can read or change, and whether only its own records"
+    ],
+    [
+      "Finance Mappings",
+      "How strategic areas, budgets, funding sources and grant types map to the accounting system's ledger accounts, funds, departments and classes"
+    ],
+    [
+      "Connections",
+      "Which connections are on and their settings, never secrets; each acts as its own service account User"
+    ],
+    [
+      "Audit Log",
+      "Every change with old value, new value and the User who made it"
+    ]
+  ],
+  "jobs": [
+    [
+      "Find",
+      "Log a referral from a trustee",
+      "Organizations, Contacts, Engagements (Idea), Roles (Referrer), Activities"
+    ],
+    [
+      "Find",
+      "Research a prospective grantee",
+      "Organizations, Identifiers, Filings, Findings, Classifications"
+    ],
+    [
+      "Find",
+      "Find a warm introduction to a prospect",
+      "Contacts, Contact Relationships (Introduced By), Roles"
+    ],
+    [
+      "Find",
+      "Record a fiscal sponsorship or a merger",
+      "Organizations, Organization Relationships (Fiscally Sponsors, Merged Into)"
+    ],
+    [
+      "Find",
+      "See who funds organizations like this one",
+      "Findings (peer funder lines), Organizations, Classifications"
+    ],
+    [
+      "Find",
+      "Capture an email from a grantee",
+      "Activities, Activity Links; Findings for an unknown sender"
+    ],
+    [
+      "Apply",
+      "Run an open call",
+      "Strategic Areas, Application Programs, Forms, Engagements (one per applicant)"
+    ],
+    [
+      "Apply",
+      "Receive an inquiry, then a full application",
+      "Form Responses (Letter of Inquiry, Application), Engagements, Contacts, Roles"
+    ],
+    [
+      "Apply",
+      "Confirm an application was received",
+      "Activities (Message, Automation), Activity Links (Recipient), Form Responses"
+    ],
+    [
+      "Apply",
+      "Receive an applicant's project budget",
+      "Form Responses (Budget), Budget Lines"
+    ],
+    [
+      "Apply",
+      "Fund through a fiscal sponsor",
+      "Engagements (Organization = the project), Engagement Parties (Fiscal Sponsor), Disbursements (Payee = sponsor)"
+    ],
+    [
+      "Decide",
+      "Screen eligibility",
+      "Reviews (Eligibility Screen)"
+    ],
+    [
+      "Decide",
+      "Check tax status and sanctions",
+      "Findings (charity and sanctions checks), Reviews (Diligence Check)"
+    ],
+    [
+      "Decide",
+      "Score with a rubric, with a recusal",
+      "Reviews (Expert Review), Review Scores, Roles (Conflict of Interest)"
+    ],
+    [
+      "Decide",
+      "Notify a reviewer of an assignment",
+      "Activities (Message, Automation), Activity Links (Recipient, Review)"
+    ],
+    [
+      "Decide",
+      "Ask an approver to sign off",
+      "Activities (Message, Slack or Teams), Reviews (Approval)"
+    ],
+    [
+      "Decide",
+      "Decide a slate at a board meeting",
+      "Activities (Docket), Activity Links (Reviews), Reviews (Approval), Engagements (Stage)"
+    ],
+    [
+      "Decide",
+      "Record why a grant was declined",
+      "Reviews (Approval, Declined, Summary), Engagements (Stage, Close Reason)"
+    ],
+    [
+      "Commit",
+      "Approve a three-year grant",
+      "Reviews (Approval), Engagements (Stage Approved), Disbursements (three installments), Grant Budget Allocations"
+    ],
+    [
+      "Commit",
+      "Sign the grant agreement",
+      "Agreements, Roles (Signatory), Documents, Document Links"
+    ],
+    [
+      "Commit",
+      "Co-fund with another foundation",
+      "Engagement Parties (Co-Funder, Amount), Engagement Relationships (Co-Funded Alongside)"
+    ],
+    [
+      "Commit",
+      "Award a fellowship to a person",
+      "Engagements (Recipient Contact), Disbursements (Payee Contact)"
+    ],
+    [
+      "Commit",
+      "Match an employee's gift",
+      "Engagements (Source Employee Match), Roles (Matched Employee), Disbursements"
+    ],
+    [
+      "Commit",
+      "Give donated equipment",
+      "Disbursements (Type Goods, Amount, Estimated Value, Paid on delivery)"
+    ],
+    [
+      "Commit",
+      "Make a program-related investment",
+      "Disbursements (Loan out, Repayment rows back), Engagements"
+    ],
+    [
+      "Pay",
+      "Release a payment once the report is in",
+      "Reports (Releases Disbursement), Disbursements, Payment Budget Allocations"
+    ],
+    [
+      "Pay",
+      "Pay a grantee in euros",
+      "Engagements (Currency), Disbursements (Amount, Original Amount)"
+    ],
+    [
+      "Pay",
+      "Sync paid status from accounting",
+      "Disbursements (Status, Paid Date, External Reference)"
+    ],
+    [
+      "Pay",
+      "Tell a grantee a payment is on its way",
+      "Activities (Message, Automation), Activity Links (Recipient, Disbursement)"
+    ],
+    [
+      "Monitor",
+      "Schedule reports for a new grant",
+      "Reports (Upcoming, one per period)"
+    ],
+    [
+      "Monitor",
+      "Remind a grantee a report is due",
+      "Activities (Message, Automation), Activity Links (Recipient, Report)"
+    ],
+    [
+      "Monitor",
+      "Message a grantee in the portal",
+      "Activities (Message, Portal), Activity Links (Sender, Recipient)"
+    ],
+    [
+      "Monitor",
+      "Receive a report with progress and spending",
+      "Reports (Received), Form Responses (Report), Results (Milestone Progress, Indicator Reading, Expenditure), Documents"
+    ],
+    [
+      "Monitor",
+      "See budget versus actual",
+      "Budget Lines, Results (Expenditure)"
+    ],
+    [
+      "Monitor",
+      "Track an insurance certificate expiring",
+      "Documents (Expiration Date)"
+    ],
+    [
+      "Change",
+      "Extend a grant by a year",
+      "Agreements (Amendment, Timeline), Engagements (End Date)"
+    ],
+    [
+      "Change",
+      "Add $50,000 to a grant",
+      "Agreements (Amendment, Amount), Disbursements (new installment), Budget Lines, Grant Budget Allocations"
+    ],
+    [
+      "Change",
+      "Revise a milestone",
+      "Milestones (new, Supersedes the old)"
+    ],
+    [
+      "Close",
+      "Close a grant with lessons",
+      "Reports (Final, Accepted), Engagements (Stage Complete), Activities (Note)"
+    ],
+    [
+      "Close",
+      "Renew a grant",
+      "Engagements (new), Engagement Relationships (Renewal Of)"
+    ],
+    [
+      "Learn",
+      "Report giving by subject, population and place",
+      "Classifications, Engagements, Disbursements"
+    ],
+    [
+      "Learn",
+      "See a restricted gift's balance",
+      "Funding Sources, Budgets, Grant Budget Allocations, Payment Budget Allocations"
+    ],
+    [
+      "Learn",
+      "Publish to 360Giving and Candid",
+      "Engagements, Organizations, Identifiers, Classifications, Disbursements"
+    ],
+    [
+      "Learn",
+      "Track an initiative's indicator",
+      "Milestones (Strategic Area, Indicator), Results (Indicator Reading)"
+    ],
+    [
+      "Run",
+      "Onboard a new staff member from HR",
+      "Contacts, Roles (Employee at the own entity), Identifiers (HR employee ID), Contact Relationships (Reports To), Users"
+    ],
+    [
+      "Run",
+      "Post approved payments to the ledger",
+      "Disbursements, Finance Mappings, Identifiers (accounting vendor ID)"
+    ],
+    [
+      "Run",
+      "Invite a grantee to the portal",
+      "Users (Invited), User Access Roles (Grantee, Engagement), Activities (Message, Automation)"
+    ],
+    [
+      "Run",
+      "Give a reviewer access to one round only",
+      "Users, User Access Roles (Reviewer, Application Program)"
+    ],
+    [
+      "Run",
+      "Switch off access when someone leaves",
+      "Users (Deactivated), Contacts (kept as history)"
+    ],
+    [
+      "Run",
+      "See who changed a grant's amount",
+      "Users, Audit Log"
+    ]
+  ],
+  "notModeled": [
+    [
+      "A separate Messages object",
+      "Messages are Activities: an automated notice or portal message is an interaction with a relationship like any email or call."
+    ],
+    [
+      "Stored summaries",
+      "Approved, submitted and closed dates, tax status, last verified, staff and title, requested and committed amounts and next steps are all derived from the records that own them."
+    ],
+    [
+      "File links on objects",
+      "Every file is a Document linked to the records it belongs to."
+    ],
+    [
+      "Applicant snapshots",
+      "The audit log holds every earlier value; a copy of the organization at submission would be a second owner."
+    ],
+    [
+      "Leads or Cases",
+      "An Engagement at Idea is the lead; an open Task is the case."
+    ],
+    [
+      "Stage history table",
+      "Derived from the audit log."
+    ],
+    [
+      "Award amount on the Engagement",
+      "The sum of its Disbursements, so it can never disagree with them."
+    ],
+    [
+      "Progress on a Milestone",
+      "The latest accepted Result."
+    ],
+    [
+      "Marketing and mass communications",
+      "Lists, newsletters, campaigns and marketing consent live in the organization's marketing system. Grant communications (automated notices, reminders, portal messages, captured email) are in scope as Messages and Activities."
+    ],
+    [
+      "Files in the database",
+      "Files stay in the funder's storage; Documents hold the link."
+    ],
+    [
+      "Client-specific operations",
+      "Compute allocations and usage, vendor pricebooks and similar belong to a client add-on, not the core."
+    ]
+  ],
+  "principles": [
+    [
+      "Objects are real things",
+      "Every object is something a person in the work would recognize: an organization, a person, a grant, a payment, a report, a review."
+    ],
+    [
+      "The value stream is the center",
+      "The Engagement carries the work from first idea to closed grant. Everything else describes who it involves, what funds it and what it produced."
+    ],
+    [
+      "One home per meaning",
+      "Each fact is stored once, with one owner. Totals, status and insight come from connecting objects, never from copying them."
+    ],
+    [
+      "Relationships are records",
+      "Who is connected to what, in which role and since when is its own row, so any record can relate to many others."
+    ],
+    [
+      "Same core, custom suit",
+      "Every funder shares the core. Words, lists, fields, forms, stages and rules are configuration, never schema."
+    ],
+    [
+      "The field's own language",
+      "Classifications and identifiers use shared code sets (Candid PCS, NTEE, IRS, ISO, org-id) so data travels between funders and systems."
+    ],
+    [
+      "The record remembers",
+      "Every change is audited with who made it. What was signed or submitted never changes; a change is a new version."
+    ],
+    [
+      "Machines propose, people decide",
+      "Outside data and automation land as evidence and proposals. Judgment, stages and money move only when a person acts."
+    ],
+    [
+      "Controls live in the data",
+      "Approvals, payment gates and signed terms are enforced by the model itself, so every screen, utility and AI obeys them."
+    ]
+  ],
+  "valueStreams": [
+    {
+      "name": "Grantmaking",
+      "from": "Idea",
+      "to": "Reality",
+      "who": "Program staff, approvers, grantees",
+      "center": "Engagements",
+      "steps": [
+        [
+          "Idea",
+          "Engagement at Idea, from a referral, inquiry, renewal or staff"
+        ],
+        [
+          "Invited",
+          "Engagement at Invited; the applicant gets a form"
+        ],
+        [
+          "Under review",
+          "Form Responses submitted; Reviews for eligibility, diligence and experts"
+        ],
+        [
+          "Decision",
+          "Engagement at Decision Pending; an Approval Review records who decided"
+        ],
+        [
+          "Approved",
+          "Budget Lines approved, Grant Budget Allocations committed, Agreement signed"
+        ],
+        [
+          "Active",
+          "Disbursements and Reports scheduled; Milestones tracked"
+        ],
+        [
+          "Complete",
+          "Results reported, closeout summary, history in the audit log"
+        ]
+      ]
+    },
+    {
+      "name": "Report submission",
+      "from": "Due",
+      "to": "Submitted and accepted",
+      "who": "Grantees, program staff",
+      "center": "Reports",
+      "steps": [
+        [
+          "Scheduled",
+          "Reports created from the grant's terms when it becomes Active"
+        ],
+        [
+          "Due",
+          "Reminder Activities before and after the due date"
+        ],
+        [
+          "Submitted",
+          "Report Form Response locked; Report at Received; Results recorded"
+        ],
+        [
+          "Reviewed",
+          "Staff accept it or request changes; a resubmission is a new version"
+        ],
+        [
+          "Accepted",
+          "Report at Accepted; any payment it releases is unblocked"
+        ]
+      ]
+    },
+    {
+      "name": "Payment release",
+      "from": "Scheduled",
+      "to": "Paid",
+      "who": "Finance, grants operations",
+      "center": "Disbursements",
+      "steps": [
+        [
+          "Scheduled",
+          "Disbursements planned from the grant's terms"
+        ],
+        [
+          "Due",
+          "Due date reached; any releasing Report or Milestone must be accepted"
+        ],
+        [
+          "Approved",
+          "Disbursement at Approved; Payment Budget Allocations charged to budgets"
+        ],
+        [
+          "Sent",
+          "Processing through the accounting or payment connection"
+        ],
+        [
+          "Paid",
+          "Paid date and reference written back from accounting"
+        ]
+      ]
+    },
+    {
+      "name": "Grantee application",
+      "from": "Knows about a program",
+      "to": "Submitted",
+      "who": "Applicants",
+      "center": "Form Responses",
+      "steps": [
+        [
+          "Knows about it",
+          "Application Program at Open, with dates, award range and guidelines"
+        ],
+        [
+          "Eligible",
+          "Eligibility Form Response, screened automatically or by staff"
+        ],
+        [
+          "Signed in",
+          "User for the applicant, tied to their Contact and Organization"
+        ],
+        [
+          "Drafting",
+          "Form Responses at Draft, with collaborators added through Roles"
+        ],
+        [
+          "Submitted",
+          "Form Response at Submitted and locked; Engagement at Under Review; confirmation Activity sent"
+        ]
+      ]
+    },
+    {
+      "name": "Program strategizing",
+      "from": "Idea",
+      "to": "Defined program area",
+      "who": "Leadership, program leads, finance",
+      "center": "Strategic Areas",
+      "steps": [
+        [
+          "Idea",
+          "Activities and notes on a Strategic Area at Planned"
+        ],
+        [
+          "Thesis",
+          "Strategic Area thesis, owner, type and parent area"
+        ],
+        [
+          "Budget",
+          "Budgets by fiscal year, drawn from Funding Sources"
+        ],
+        [
+          "Design",
+          "Application Programs, forms, review process and indicators"
+        ],
+        [
+          "Defined",
+          "Strategic Area at Active; Application Program at Open"
+        ]
+      ]
+    }
+  ],
+  "userGroups": [
+    {
+      "name": "Funder team",
+      "contributes": "Judgment",
+      "text": "The only full users. They decide stages, rationale, ownership, approvals and money; everything below judgment is captured or derived for them."
+    },
+    {
+      "name": "Applicants and grantees",
+      "contributes": "Evidence",
+      "text": "They meet the system only through the portal and contribute evidence: applications, budgets, reports and milestone updates. Never stage moves, never money."
+    },
+    {
+      "name": "Reviewers, advisors and referrers",
+      "contributes": "Sourcing and counsel",
+      "text": "The network that opens the funder's doors. Their scores, counsel and referrals are credited whether or not they ever sign in."
+    },
+    {
+      "name": "Machines",
+      "contributes": "Proposals",
+      "text": "AI and connections read and act only under an identified principal and the application's permissions. They propose; people accept."
+    }
+  ],
+  "userTypes": [
+    {
+      "name": "Program and operations staff",
+      "group": "Funder team",
+      "who": "Program officers and directors, grants managers and coordinators",
+      "work": "Manage relationships, pipeline, applications, awards, reports and follow-ups",
+      "boundary": "Actions depend on assigned staff permissions",
+      "surface": "Staff workspace",
+      "accessRoles": [
+        "Program Staff",
+        "Grants Operations"
+      ],
+      "stories": [
+        {
+          "want": "turn an inquiry, referral or forwarded thread into an organization and an Idea-stage grant in one step",
+          "soThat": "intake costs one deliberate act instead of an evening of data entry",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "email threads with a grantee filed to the grant automatically",
+          "soThat": "meeting prep is reading a timeline, not rebuilding one",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "stalled grants and overdue work surfaced to me",
+          "soThat": "nothing I own goes quiet because I was busy",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "each stage move gated by visible checks and recorded with who moved it and why",
+          "soThat": "the reasoning behind any grant, made, paused or declined, is still on the record a year from now",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "a submitted report shown beside the milestones and budget agreed at award",
+          "soThat": "accepting it is a comparison, not an archaeology project",
+          "stream": "Report submission"
+        },
+        {
+          "want": "the payment and report schedule built from the grant's terms when it is approved",
+          "soThat": "obligations on both sides exist from day one instead of from memory",
+          "stream": "Payment release"
+        },
+        {
+          "want": "to take a program idea from a thesis to a budgeted strategic area with an open call, form and review process",
+          "soThat": "everything about a new program lives on one record when it opens",
+          "stream": "Program strategizing"
+        },
+        {
+          "want": "the full history of who referred whom, what was promised, and what changed and why kept in the system",
+          "soThat": "turnover costs the funder nothing it can't recover",
+          "stream": "Grantmaking"
+        }
+      ]
+    },
+    {
+      "name": "Finance and strategy staff",
+      "group": "Funder team",
+      "who": "Finance directors, controllers and strategy leads",
+      "work": "Maintain budgets, commitment allocations, payment records and strategy reporting",
+      "boundary": "Financial editing is distinct from program editing",
+      "surface": "Staff workspace",
+      "accessRoles": [
+        "Finance"
+      ],
+      "stories": [
+        {
+          "want": "budgets set by strategic area and year, with committed, scheduled and paid against each",
+          "soThat": "I see how much is left to commit without assembling it from spreadsheets",
+          "stream": "Program strategizing"
+        },
+        {
+          "want": "a payment held until the report it depends on is accepted",
+          "soThat": "money never goes out ahead of the evidence it was promised against",
+          "stream": "Payment release"
+        },
+        {
+          "want": "approved payments posted to the ledger with the right accounts, funds and classes",
+          "soThat": "no one rekeys a grant into accounting",
+          "stream": "Payment release"
+        },
+        {
+          "want": "paid status synced back from the accounting system",
+          "soThat": "the grant record and the ledger never disagree",
+          "stream": "Payment release"
+        }
+      ]
+    },
+    {
+      "name": "Decision maker",
+      "group": "Funder team",
+      "who": "Executive directors, presidents, board and committee members with approval authority",
+      "work": "Review a decision packet and record an authorized decision",
+      "boundary": "A review recommendation does not itself approve an award",
+      "surface": "Decisions",
+      "accessRoles": [
+        "Approver"
+      ],
+      "stories": [
+        {
+          "want": "the request, reviews, budget and recommendation in one packet",
+          "soThat": "I decide from the record itself",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "to record my decision, amount and conditions myself",
+          "soThat": "who decided, and why, is on the record",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "to take a slate of grants in one sitting",
+          "soThat": "a board docket takes one meeting",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "the portfolio shown against our strategic areas and budgets",
+          "soThat": "I can see whether our giving matches our strategy",
+          "stream": "Program strategizing"
+        }
+      ]
+    },
+    {
+      "name": "Administrator",
+      "group": "Funder team",
+      "who": "The person who sets up and runs the funder's instance, working with Claude Code or Codex",
+      "work": "Configure words, lists, stages, forms, messages, access, connections and deployment",
+      "boundary": "Administrative access is explicit; being listed as a contact grants no access",
+      "surface": "Staff workspace, Admin",
+      "accessRoles": [
+        "Admin"
+      ],
+      "stories": [
+        {
+          "want": "to set up our instance and bring in our data by running the recipes in my AI tool",
+          "soThat": "setup and migration don't need a consultant",
+          "stream": "Running the system"
+        },
+        {
+          "want": "to change our words, lists, stages, forms and messages without a developer",
+          "soThat": "the system works the way we do",
+          "stream": "Running the system"
+        },
+        {
+          "want": "to give a reviewer access to one round only, and switch access off when someone leaves",
+          "soThat": "access always matches the work",
+          "stream": "Running the system"
+        },
+        {
+          "want": "to switch on connections to our Google or Microsoft, accounting and e-signature tools, with secrets kept out of the database",
+          "soThat": "our tools work together without exposing credentials",
+          "stream": "Running the system"
+        },
+        {
+          "want": "every change recorded with who made it",
+          "soThat": "I can answer who changed a grant's amount, and when",
+          "stream": "Running the system"
+        }
+      ]
+    },
+    {
+      "name": "Applicant",
+      "group": "Applicants and grantees",
+      "who": "A person applying for their organization, or for themselves for a fellowship",
+      "work": "Submit and revise an application",
+      "boundary": "Only their own application; no internal notes or reviews",
+      "surface": "Portal",
+      "accessRoles": [
+        "Grantee"
+      ],
+      "stories": [
+        {
+          "want": "to see open programs, their deadlines and who is eligible before I start",
+          "soThat": "I don't spend time on a program I can't win",
+          "stream": "Grantee application"
+        },
+        {
+          "want": "a form that asks only what applies to my request",
+          "soThat": "the application fits what I'm asking for",
+          "stream": "Grantee application"
+        },
+        {
+          "want": "to save a draft and come back to it",
+          "soThat": "I can finish it with my colleagues over several sittings",
+          "stream": "Grantee application"
+        },
+        {
+          "want": "confirmation the moment I submit",
+          "soThat": "I know it arrived",
+          "stream": "Grantee application"
+        },
+        {
+          "want": "to see where my application stands",
+          "soThat": "I'm not emailing to ask",
+          "stream": "Grantee application"
+        }
+      ]
+    },
+    {
+      "name": "Grantee representative",
+      "group": "Applicants and grantees",
+      "who": "An invited person at a grantee organization: a director, principal investigator or project lead",
+      "work": "Read their award and submit reports and delivery evidence",
+      "boundary": "Only authorized awards and fields; cannot change approved commitments",
+      "surface": "Portal",
+      "accessRoles": [
+        "Grantee"
+      ],
+      "stories": [
+        {
+          "want": "to sign in with a link sent to my email",
+          "soThat": "there is no password to manage or lose",
+          "stream": "Report submission"
+        },
+        {
+          "want": "every report on my grant, past, open and expected, each with its due date, in one place",
+          "soThat": "I'm never surprised by a deadline or unsure what is owed",
+          "stream": "Report submission"
+        },
+        {
+          "want": "to open the report that is due rather than create one",
+          "soThat": "I never guess at scope or duplicate a submission",
+          "stream": "Report submission"
+        },
+        {
+          "want": "to report against the milestones as they were agreed",
+          "soThat": "my update starts from shared truth, not a negotiation about what was promised",
+          "stream": "Report submission"
+        },
+        {
+          "want": "accepted submissions locked, with corrections as new versions",
+          "soThat": "what I reported, and when, is protected for me as much as for the funder",
+          "stream": "Report submission"
+        },
+        {
+          "want": "to see my payment schedule and hear when a payment is on its way",
+          "soThat": "I can plan my cash",
+          "stream": "Payment release"
+        },
+        {
+          "want": "to message the funder from the grant",
+          "soThat": "the conversation stays with the grant",
+          "stream": "Report submission"
+        }
+      ]
+    },
+    {
+      "name": "Proposal reviewer",
+      "group": "Reviewers, advisors and referrers",
+      "who": "Staff, peers or outside experts asked to assess a proposal",
+      "work": "Read an assigned proposal and submit a review",
+      "boundary": "Assignment, confidentiality acceptance and conflict disposition govern access",
+      "surface": "Reviews",
+      "accessRoles": [
+        "Reviewer"
+      ],
+      "stories": [
+        {
+          "want": "to hear the moment I'm assigned, with the deadline",
+          "soThat": "I can plan the review",
+          "stream": "Grantee application"
+        },
+        {
+          "want": "to see only the proposals assigned to me, after I declare any conflict",
+          "soThat": "my access is clean and defensible",
+          "stream": "Grantee application"
+        },
+        {
+          "want": "to score against the program's rubric, or recuse",
+          "soThat": "my judgment is comparable with the other reviewers'",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "my reviews kept as scored records",
+          "soThat": "my contribution is remembered when I'm asked again",
+          "stream": "Grantmaking"
+        }
+      ]
+    },
+    {
+      "name": "Ongoing advisor",
+      "group": "Reviewers, advisors and referrers",
+      "who": "A trustee, donor advisor or expert who stays close to grants already in flight",
+      "work": "Follow approved progress and give counsel",
+      "boundary": "Separate from proposal review; no automatic access to grantee narratives or money",
+      "surface": "Advisors",
+      "accessRoles": [
+        "Advisor"
+      ],
+      "stories": [
+        {
+          "want": "to be invited to a specific grant",
+          "soThat": "my access is always an explicit act, never a side effect of a link in the database",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "to see milestone status, the reporting calendar and whether reports were accepted for the grants I support",
+          "soThat": "I can stay useful without emailing for updates",
+          "stream": "Report submission"
+        },
+        {
+          "want": "my counsel logged as activities on the grant",
+          "soThat": "the relationship is kept up, not rediscovered when I'm needed",
+          "stream": "Grantmaking"
+        }
+      ]
+    },
+    {
+      "name": "Referrer",
+      "group": "Reviewers, advisors and referrers",
+      "who": "Anyone who sends the funder an opportunity: trustees, peers, past grantees",
+      "work": "Credited for sourcing; usually never signs in",
+      "boundary": "No access unless invited as an advisor",
+      "surface": "None",
+      "accessRoles": [],
+      "stories": [
+        {
+          "want": "the opportunities I send credited to me automatically",
+          "soThat": "my sourcing record exists without my filing anything",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "to hear how an opportunity I sent turned out",
+          "soThat": "I keep sending good ones",
+          "stream": "Grantmaking"
+        }
+      ]
+    },
+    {
+      "name": "AI or integration client",
+      "group": "Machines",
+      "who": "Claude working for a signed-in person, and each switched-on connection",
+      "work": "Read or perform explicitly allowed actions",
+      "boundary": "Acts under an identified principal; never bypasses the application's permissions, never creates organizations or moves stages or money on its own",
+      "surface": "Every surface, through the person's permissions",
+      "accessRoles": [
+        "The person's own role",
+        "Service Account, one per connection"
+      ],
+      "stories": [
+        {
+          "want": "to answer questions and update records for the person I work for, within their permissions, with every change audited",
+          "soThat": "nobody needs a technical intermediary",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "to bring outside data in as findings for a person to accept",
+          "soThat": "machines propose and people decide",
+          "stream": "Grantmaking"
+        },
+        {
+          "want": "to act as my own service-account user",
+          "soThat": "every write I make is traceable to me",
+          "stream": "Running the system"
+        }
+      ]
+    }
+  ]
+}

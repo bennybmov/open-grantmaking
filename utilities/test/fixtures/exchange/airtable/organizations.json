@@ -1,0 +1,35 @@
+{
+ "pages": [
+  {
+   "records": [
+    {
+     "id": "recO1",
+     "fields": {
+      "Name": "Upper Valley Food Hub",
+      "EIN": "00-7773333",
+      "Website": "https://uvfoodhub.example",
+      "HQ City": "Lebanon",
+      "HQ State/Region": "NH",
+      "Country": "US",
+      "Type": "Nonprofit"
+     }
+    }
+   ],
+   "offset": "itrPage2"
+  },
+  {
+   "records": [
+    {
+     "id": "recO2",
+     "fields": {
+      "Name": "North Country Clinic",
+      "EIN": "00-7774444",
+      "HQ City": "Littleton",
+      "HQ State/Region": "NH",
+      "Type": "Nonprofit"
+     }
+    }
+   ]
+  }
+ ]
+}

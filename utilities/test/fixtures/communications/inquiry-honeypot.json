@@ -1,0 +1,6 @@
+{
+ "name": "Real Name",
+ "email": "bot@spam.example",
+ "message": "Hello, this is a perfectly long message from a bot.",
+ "company_url_confirm": "http://spam.example"
+}

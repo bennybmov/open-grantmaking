@@ -1,0 +1,351 @@
+{
+ "sam@example.org": [
+  {
+   "id": "m1",
+   "threadId": "t-news",
+   "internalDate": "1795528800000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"Philanthropy Digest\" <news@philanthropy-digest.example>"
+     },
+     {
+      "name": "To",
+      "value": "sam@example.org"
+     },
+     {
+      "name": "Subject",
+      "value": "This week in philanthropy"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m1@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-24T14:00:00Z"
+     },
+     {
+      "name": "List-Unsubscribe",
+      "value": "<mailto:unsub@philanthropy-digest.example>"
+     },
+     {
+      "name": "Precedence",
+      "value": "bulk"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "VG9wIHN0b3JpZXMgdGhpcyB3ZWVrLi4u"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-VG9wIHN0b3JpZXMgdGhpcyB3ZWVrLi4uPC9wPg"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "m2",
+   "threadId": "t-internal",
+   "internalDate": "1795532400000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"Maya Okafor\" <maya@example.org>"
+     },
+     {
+      "name": "To",
+      "value": "\"Sam Ortiz\" <sam@example.org>"
+     },
+     {
+      "name": "Subject",
+      "value": "Board agenda"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m2@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-24T15:00:00Z"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "Q2FuIHlvdSBhZGQgdGhlIFJpdmVyYmVuZCB1cGRhdGU_"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-Q2FuIHlvdSBhZGQgdGhlIFJpdmVyYmVuZCB1cGRhdGU_PC9wPg"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "m3",
+   "threadId": "t-dana",
+   "internalDate": "1795624200000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"Dana Lee\" <dana.lee@riverbendhealth.example>"
+     },
+     {
+      "name": "To",
+      "value": "\"Sam Ortiz\" <sam@example.org>"
+     },
+     {
+      "name": "Subject",
+      "value": "Buena Vista opening date"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m3@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-25T16:30:00Z"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "SGkgU2FtLAoKR29vZCBuZXdzOiB0aGUgZXhhbSB0YWJsZXMgYXJyaXZlIDEyIEphbnVhcnkgYW5kIHdlIGNhbiBvcGVuIHRoZSBCdWVuYSBWaXN0YSBjbGluaWMgb24gMiBGZWJydWFyeS4KQ291bGQgeW91IGxldCB0aGUgYm9hcmQga25vdz8KCkJlc3QsCkRhbmEgTGVlCkV4ZWN1dGl2ZSBEaXJlY3RvciBhbmQgQ2hpZWYgRXhlY3V0aXZlClJpdmVyYmVuZCBIZWFsdGggQ2xpbmljCig3MTkpIDU1NS0wMTQyCmxpbmtlZGluLmNvbS9pbi9kYW5hLWxlZS1yaGMK"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-SGkgU2FtLDxicj48YnI-R29vZCBuZXdzOiB0aGUgZXhhbSB0YWJsZXMgYXJyaXZlIDEyIEphbnVhcnkgYW5kIHdlIGNhbiBvcGVuIHRoZSBCdWVuYSBWaXN0YSBjbGluaWMgb24gMiBGZWJydWFyeS48YnI-Q291bGQgeW91IGxldCB0aGUgYm9hcmQga25vdz88YnI-PGJyPkJlc3QsPGJyPkRhbmEgTGVlPGJyPkV4ZWN1dGl2ZSBEaXJlY3RvciBhbmQgQ2hpZWYgRXhlY3V0aXZlPGJyPlJpdmVyYmVuZCBIZWFsdGggQ2xpbmljPGJyPig3MTkpIDU1NS0wMTQyPGJyPmxpbmtlZGluLmNvbS9pbi9kYW5hLWxlZS1yaGM8YnI-PC9wPg"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "m4",
+   "threadId": "t-dana",
+   "internalDate": "1795629900000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"Sam Ortiz\" <sam@example.org>"
+     },
+     {
+      "name": "To",
+      "value": "\"Dana Lee\" <dana.lee@riverbendhealth.example>"
+     },
+     {
+      "name": "Subject",
+      "value": "Re: Buena Vista opening date"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m4@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-25T18:05:00Z"
+     },
+     {
+      "name": "Cc",
+      "value": "\"Maya Okafor\" <maya@example.org>"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "RGFuYSwgdGhhdCdzIGdyZWF0IG5ld3MuIEknbGwgc2hhcmUgaXQgd2l0aCB0aGUgYm9hcmQgb24gTW9uZGF5LgoKU2FtCgpPbiBXZWQsIE5vdiAyNSwgMjAyNiBEYW5hIExlZSA8ZGFuYS5sZWVAcml2ZXJiZW5kaGVhbHRoLmV4YW1wbGU-IHdyb3RlOgo-IEdvb2QgbmV3czogdGhlIGV4YW0gdGFibGVzIGFycml2ZSAxMiBKYW51YXJ5Cg"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-RGFuYSwgdGhhdCdzIGdyZWF0IG5ld3MuIEknbGwgc2hhcmUgaXQgd2l0aCB0aGUgYm9hcmQgb24gTW9uZGF5Ljxicj48YnI-U2FtPGJyPjxicj5PbiBXZWQsIE5vdiAyNSwgMjAyNiBEYW5hIExlZSA8ZGFuYS5sZWVAcml2ZXJiZW5kaGVhbHRoLmV4YW1wbGU-IHdyb3RlOjxicj4-IEdvb2QgbmV3czogdGhlIGV4YW0gdGFibGVzIGFycml2ZSAxMiBKYW51YXJ5PGJyPjwvcD4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "m6",
+   "threadId": "t-newrhc",
+   "internalDate": "1795777200000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"Jordan Park\" <jordan.park@riverbendhealth.example>"
+     },
+     {
+      "name": "To",
+      "value": "\"Sam Ortiz\" <sam@example.org>"
+     },
+     {
+      "name": "Subject",
+      "value": "Introduction: new clinic manager"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m6@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-27T11:00:00Z"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "SGkgU2FtLCBJIGFtIHRoZSBuZXcgY2xpbmljIG1hbmFnZXIgaW4gQnVlbmEgVmlzdGEgYW5kIHdpbGwgc2VuZCB0aGUgbW9udGhseSB2aXNpdCBjb3VudHMuCgpUaGFua3MsCkpvcmRhbiBQYXJrCkNsaW5pYyBNYW5hZ2VyCjcxOS01NTUtMDE3Nw"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-SGkgU2FtLCBJIGFtIHRoZSBuZXcgY2xpbmljIG1hbmFnZXIgaW4gQnVlbmEgVmlzdGEgYW5kIHdpbGwgc2VuZCB0aGUgbW9udGhseSB2aXNpdCBjb3VudHMuPGJyPjxicj5UaGFua3MsPGJyPkpvcmRhbiBQYXJrPGJyPkNsaW5pYyBNYW5hZ2VyPGJyPjcxOS01NTUtMDE3NzwvcD4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "m7",
+   "threadId": "t-docusign",
+   "internalDate": "1795780800000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"DocuSign\" <no-reply@docusign.example>"
+     },
+     {
+      "name": "To",
+      "value": "sam@example.org"
+     },
+     {
+      "name": "Subject",
+      "value": "Completed: grant agreement"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m7@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-27T12:00:00Z"
+     },
+     {
+      "name": "Auto-Submitted",
+      "value": "auto-generated"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "WW91ciBlbnZlbG9wZSBpcyBjb21wbGV0ZS4"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-WW91ciBlbnZlbG9wZSBpcyBjb21wbGV0ZS48L3A-"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "priya@example.org": [
+  {
+   "id": "m5",
+   "threadId": "t-casey",
+   "internalDate": "1795684320000",
+   "labelIds": [
+    "INBOX"
+   ],
+   "payload": {
+    "mimeType": "multipart/alternative",
+    "headers": [
+     {
+      "name": "From",
+      "value": "\"Casey Morgan\" <casey.morgan@windfarmers.example>"
+     },
+     {
+      "name": "To",
+      "value": "\"Priya Nair\" <priya@example.org>"
+     },
+     {
+      "name": "Subject",
+      "value": "Community wind and your climate call"
+     },
+     {
+      "name": "Message-ID",
+      "value": "<m5@mail.example>"
+     },
+     {
+      "name": "Date",
+      "value": "2026-11-26T09:12:00Z"
+     }
+    ],
+    "parts": [
+     {
+      "mimeType": "text/plain",
+      "body": {
+       "data": "SGVsbG8gUHJpeWEsIHdlIHJ1biBhIGNvb3BlcmF0aXZlIG9mIGdyYWluIGZhcm1lcnMgYW5kIHdvdWxkIGxpa2UgdG8gYXNrIHdoZXRoZXIgY29tbXVuaXR5IHdpbmQgZml0cyB5b3VyIDIwMjcgY2xpbWF0ZSBjYWxsLiBDYXNleQ"
+      }
+     },
+     {
+      "mimeType": "text/html",
+      "body": {
+       "data": "PHA-SGVsbG8gUHJpeWEsIHdlIHJ1biBhIGNvb3BlcmF0aXZlIG9mIGdyYWluIGZhcm1lcnMgYW5kIHdvdWxkIGxpa2UgdG8gYXNrIHdoZXRoZXIgY29tbXVuaXR5IHdpbmQgZml0cyB5b3VyIDIwMjcgY2xpbWF0ZSBjYWxsLiBDYXNleTwvcD4"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

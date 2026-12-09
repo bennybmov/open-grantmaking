@@ -1,0 +1,16 @@
+{
+  "login": {
+    "sessionId": "fixture-session"
+  },
+  "paymentIds": [
+    "009PAY00000001"
+  ],
+  "payments": {
+    "009PAY00000001": {
+      "id": "009PAY00000001",
+      "status": "FAILED",
+      "processDate": "2026-12-02",
+      "failureReason": "Receiving account closed (R02)"
+    }
+  }
+}

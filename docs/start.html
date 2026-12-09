@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Grantmaking: Start</title><meta name="description" content="Set up Open Grantmaking in three steps: your tools, the code, your data."><style>:root{--cds-colour-ink: #1a1f24;--cds-colour-ink-secondary: #545b64;--cds-colour-white: #ffffff;--cds-colour-surface: #f5f7f9;--cds-colour-line: #d9dde2;--cds-colour-line-strong: #6b737c;--cds-colour-brand: #1b5fae;--cds-colour-brand-hover: #144a88;--cds-colour-brand-tint: #e8f0fa;--cds-colour-link: #1b5fae;--cds-colour-link-hover: #0f3866;--cds-colour-link-visited: #1b5fae;--cds-colour-focus: #ffcc33;--cds-colour-focus-text: #1a1f24;--cds-colour-success: #1e7a46;--cds-colour-success-hover: #165c35;--cds-colour-success-tint: #e6f4ec;--cds-colour-error: #c0392b;--cds-colour-error-hover: #962d22;--cds-colour-error-tint: #fbeaea;--cds-colour-warning: #7a5a00;--cds-colour-warning-accent: #e0a800;--cds-colour-warning-tint: #fff4d1;--cds-colour-neutral: #5c6670;--cds-colour-neutral-tint: #eef0f2;--cds-font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--cds-font-size-s: 0.875rem;--cds-font-size-m: 1rem;--cds-font-size-l: 1.25rem;--cds-font-size-xl: 1.75rem;--cds-line-height: 1.4;--cds-line-height-s: 20px;--cds-line-height-m: 24px;--cds-line-height-l: 28px;--cds-line-height-xl: 36px;--cds-font-weight-regular: 400;--cds-font-weight-bold: 700;--cds-baseline: 8px;--cds-space-1: 4px;--cds-space-2: 8px;--cds-space-3: 16px;--cds-space-4: 24px;--cds-space-5: 32px;--cds-space-6: 48px;--cds-page-width: 1240px;--cds-columns: 12;--cds-gutter: 24px;--cds-cell-padding-y: 8px;--cds-cell-padding-x: 16px;--cds-cell-font-size: var(--cds-font-size-s);--cds-cell-line-height: var(--cds-line-height-s);--cds-radius: 6px;--cds-radius-pill: 999px;--cds-line-width: 1px;--cds-line-width-strong: 2px;--cds-control-height: 40px;--cds-tap-target: 44px;--cds-motion-fast: 120ms;--cds-motion: 200ms;--cds-easing: cubic-bezier(0.2,0,0,1)}
+:root{--bg:var(--cds-colour-white);--surface:var(--cds-colour-surface);--ink:var(--cds-colour-ink);--ink-2:var(--cds-colour-ink-secondary);--line:var(--cds-colour-line);
+  --brand:var(--cds-colour-brand);--brand-tint:var(--cds-colour-brand-tint);--brand-ink:var(--cds-colour-white);--head:var(--cds-colour-white);--head-ink:var(--cds-colour-ink);
+  --focus:var(--cds-colour-focus);--font:var(--cds-font-family);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:var(--cds-radius)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+a{color:var(--brand)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header.top{background:var(--head);color:var(--head-ink);padding:var(--cds-space-5) 0 var(--cds-space-4);border-bottom:var(--cds-line-width) solid var(--line)}
+header.top .org{display:inline-block;margin-bottom:var(--cds-space-3);padding:2px var(--cds-space-2);border-radius:var(--r);background:var(--brand);color:var(--brand-ink);font-size:var(--cds-font-size-s);font-weight:700;letter-spacing:.04em}
+header.top h1{margin:0 0 6px;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1}
+header.top p{margin:0;font-size:clamp(1.05rem,2vw,1.3rem);max-width:46ch;color:var(--ink-2)}
+header.top nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px}
+header.top nav a{color:var(--cds-colour-link);font-weight:700}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.45rem;margin:0 0 12px} h3{font-size:1.1rem;margin:0 0 6px}
+.big{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.4;margin:0;max-width:60ch}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:var(--cds-line-width) solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card p{margin:0;color:var(--ink-2)}
+.chevs{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.chev{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 26px 8px 32px;background:var(--cds-colour-neutral-tint);color:var(--ink);font-weight:700;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+.chevs li:first-child .chev{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:18px}
+.chevs li:last-child .chev{background:var(--brand);color:var(--brand-ink)}
+.chevs li:last-child .result{color:inherit;text-decoration:underline}
+.chev small{font-weight:400;font-size:13px;opacity:.85}
+.stream{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;margin-bottom:10px}
+.stream .nm{font-weight:700}.stream .nm span{display:block;font-weight:400;color:var(--ink-2);font-size:14px}
+.stream .chev{min-height:42px;font-size:14px}
+.steps .chev{min-height:84px;font-size:1.1rem}
+.steps .chevs li:last-child .result{color:inherit;text-decoration:underline}
+.chev small{font-size:14px}
+.result{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--brand)}
+.core{display:grid;grid-template-columns:210px 1fr 210px;gap:12px;align-items:stretch}
+.core .card h3{margin-bottom:8px}.core ul{margin:0;padding-left:1.1em;color:var(--ink-2)}
+.core .middle{border:2px solid var(--brand);background:var(--bg)}
+.principles{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+.principles div{font-size:14px;color:var(--ink-2)} .principles strong{display:block;color:var(--ink);font-size:15px}
+.panel{border:var(--cds-line-width) solid var(--line);border-radius:var(--r);padding:20px;margin-top:16px}
+.panel h3{font-size:1.25rem}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px;margin:10px 0 16px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+label span{font-weight:400;color:var(--ink-2)}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--cds-colour-line-strong);border-radius:var(--r);background:var(--bg);color:var(--ink)}
+textarea{min-height:64px}
+fieldset{border:0;padding:0;margin:0 0 8px} legend{font-weight:700;font-size:1.05rem;margin-bottom:4px;padding:0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.check input{width:auto;margin-top:5px}
+.prompt{position:relative;margin-top:10px}
+.prompt pre{white-space:pre-wrap;background:var(--surface);border:var(--cds-line-width) solid var(--line);border-radius:var(--r);padding:16px;font:13px/1.55 var(--mono);margin:0;max-height:420px;overflow:auto}
+.btn{font:inherit;font-weight:700;border:0;border-radius:var(--r);padding:10px 16px;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.copy{position:absolute;top:8px;right:8px;padding:6px 12px;font-size:14px}
+code{font:13px var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px}
+pre.cmd{background:var(--surface);padding:12px 14px;border-radius:var(--r);font:13px var(--mono);overflow-x:auto;margin:8px 0}
+.box{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box li{background:var(--surface);border:var(--cds-line-width) solid var(--line);border-radius:var(--r);padding:12px 14px;color:var(--ink-2)} .box strong{display:block;color:var(--ink)}
+footer{padding:24px 0 40px;color:var(--ink-2);font-size:14px}
+@media (max-width:760px){.stream{grid-template-columns:1fr}.core{grid-template-columns:1fr}.chevs{grid-auto-flow:row}
+  .chev,.chevs li:first-child .chev{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),50% 100%,0 calc(100% - 10px));padding:10px 14px 18px}}
+</style></head><body><header class="top"><div class="wrap"><span class="org">Open source</span><h1>Open Grantmaking</h1><p>Set up your grants management system and move off your current one, in three steps.</p>
+<nav><a href="index.html">What this is</a><a href="../blueprint/grantmaking-blueprint.html">Blueprint</a><a href="https://github.com/bennybmov/open-grantmaking">Code</a></nav></div></header><main class="wrap">
+<section><h2>One core, your suit</h2><div class="core">
+<div class="card"><h3>You bring your specifics</h3><ul><li>Mission and strategic areas</li><li>Process: stages, reviews, approvals</li><li>Your words for things</li><li>Your forms and messages</li></ul></div>
+<div class="card middle"><h3>The core: five value streams</h3><div class="stream"><div class="nm">Grantmaking<span>Idea to Reality</span></div><ol class="chevs"><li><span class="chev">Idea</span></li><li><span class="chev">Invited</span></li><li><span class="chev">Under review</span></li><li><span class="chev">Decision</span></li><li><span class="chev">Approved</span></li><li><span class="chev">Active</span></li><li><span class="chev">Complete</span></li></ol></div><div class="stream"><div class="nm">Report submission<span>Due to Submitted and accepted</span></div><ol class="chevs"><li><span class="chev">Scheduled</span></li><li><span class="chev">Due</span></li><li><span class="chev">Submitted</span></li><li><span class="chev">Reviewed</span></li><li><span class="chev">Accepted</span></li></ol></div><div class="stream"><div class="nm">Payment release<span>Scheduled to Paid</span></div><ol class="chevs"><li><span class="chev">Scheduled</span></li><li><span class="chev">Due</span></li><li><span class="chev">Approved</span></li><li><span class="chev">Sent</span></li><li><span class="chev">Paid</span></li></ol></div><div class="stream"><div class="nm">Grantee application<span>Knows about a program to Submitted</span></div><ol class="chevs"><li><span class="chev">Knows about it</span></li><li><span class="chev">Eligible</span></li><li><span class="chev">Signed in</span></li><li><span class="chev">Drafting</span></li><li><span class="chev">Submitted</span></li></ol></div><div class="stream"><div class="nm">Program strategizing<span>Idea to Defined program area</span></div><ol class="chevs"><li><span class="chev">Idea</span></li><li><span class="chev">Thesis</span></li><li><span class="chev">Budget</span></li><li><span class="chev">Design</span></li><li><span class="chev">Defined</span></li></ol></div></div>
+<div class="card"><h3>You bring your tools</h3><ul><li>Google or Microsoft</li><li>Accounting and payments</li><li>E-signature and storage</li><li>HR and sign-in</li></ul></div></div>
+<div class="principles"><div><strong>The value stream is the center</strong>The Engagement carries the work from first idea to closed grant. Everything else describes who it involves, what funds it and what it produced.</div><div><strong>One home per meaning</strong>Each fact is stored once, with one owner. Totals, status and insight come from connecting objects, never from copying them.</div><div><strong>Same core, custom suit</strong>Every funder shares the core. Words, lists, fields, forms, stages and rules are configuration, never schema.</div><div><strong>Machines propose, people decide</strong>Outside data and automation land as evidence and proposals. Judgment, stages and money move only when a person acts.</div></div></section>
+<section><h2>Three steps</h2><ol class="chevs steps"><li><a href=#step-1 class="chev" style="text-decoration:none;color:inherit">1. Your current stuff<small>Tell us your tools and set up an AI building tool</small><span class="result">Your recipe prompts</span></a></li><li><a href=#step-2 class="chev" style="text-decoration:none;color:inherit">2. Pull down and run<small>Get the code, open it, paste recipe 1</small><span class="result">Your interface and database</span></a></li><li><a href=#step-3 class="chev" style="text-decoration:none;color:inherit">3. Send in your data<small>Export from your current system, paste recipe 2</small><span class="result">Your working setup</span></a></li></ol>
+
+<div class="panel" id="step-1"><h3>1. Your current stuff</h3>
+<form id="intake" autocomplete="off">
+<fieldset><legend>Your AI building tool</legend>
+<div class="row"><div><label for="ai">Which one you&rsquo;ll use</label><select id="ai"><option>Claude Code</option><option>Codex</option></select></div></div>
+<div class="check"><input type="checkbox" id="has-ai"><label for="has-ai" style="font-weight:400">It&rsquo;s installed on my computer. <span>Claude Code comes with the <a href="https://claude.ai/download">Claude desktop app</a>; Codex comes with the <a href="https://developers.openai.com/codex/app">Codex app</a>.</span></label></div></fieldset>
+<fieldset><legend>About you</legend><div class="row">
+<div><label for="funder_name">Organization name</label><input id="funder_name" placeholder="Acme Foundation"></div>
+<div><label for="fy_month">Fiscal year starts</label><select id="fy_month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+<div><label for="how_we_fund">How you fund</label><select id="how_we_fund"><option>open calls with scored review and board approval</option><option>invitation only, trust-based</option><option>both open calls and invited grants</option><option>donor-advised or committee-led</option></select></div></div>
+<div class="row"><div><label for="areas">Strategic areas <span>one per line</span></label><textarea id="areas" placeholder="Education&#10;Climate"></textarea></div>
+<div><label for="people">Staff and board <span>name, email, role; one per line</span></label><textarea id="people" placeholder="Ana Ruiz, ana@acme.org, executive director and approver"></textarea></div>
+<div><label for="words">Your words <span>optional</span></label><textarea id="words" placeholder="We call grantees partners and reports check-ins"></textarea></div></div>
+<div class="row"><div><label for="process">Your process <span>stages, reviews, who approves, how you pay and report</span></label><textarea id="process" placeholder="Letter of inquiry, then invited proposal, two reviewers, board approves over $50,000, annual reports release the next payment"></textarea></div></div></fieldset>
+<fieldset><legend>Your tools</legend><div class="row">
+<div><label for="suite">Office suite</label><select id="suite"><option>Google Workspace</option><option>Microsoft 365</option></select></div>
+<div><label for="accounting">Accounting</label><select id="accounting"><option>QuickBooks Online</option><option>Xero</option><option>Sage Intacct</option><option>NetSuite</option><option>Other</option><option>None</option></select></div>
+<div><label for="payments">Payments</label><select id="payments"><option>BILL</option><option>Bank payment file</option><option>Checks from accounting</option><option>Other</option></select></div>
+<div><label for="esign">E-signature</label><select id="esign"><option>DocuSign</option><option>Dropbox Sign</option><option>Adobe Acrobat Sign</option><option>None</option></select></div>
+<div><label for="hr">HR</label><select id="hr"><option>None</option><option>BambooHR</option><option>Rippling</option><option>Gusto</option><option>Workday</option><option>ADP</option><option>Other</option></select></div>
+<div><label for="current_system">Current grants system</label><select id="current_system"><option>Salesforce</option><option>Fluxx</option><option>Submittable</option><option>Blackbaud Grantmaking</option><option>SmartSimple</option><option>Airtable</option><option>Spreadsheets</option><option>Other</option></select></div></div></fieldset>
+</form>
+<h3 style="margin-top:8px">Your recipe prompts</h3>
+<p style="margin:0;color:var(--ink-2)">They update as you type. Your answers stay in this browser.</p>
+<div class="prompt"><button type="button" class="btn copy" data-copy="p1">Copy</button><pre id="p1"></pre></div>
+<div class="prompt"><button type="button" class="btn copy" data-copy="p2">Copy</button><pre id="p2"></pre></div></div>
+
+<div class="panel" id="step-2"><h3>2. Pull down and run</h3>
+<p>Get the code into a folder on your computer:</p><pre class="cmd">git clone https://github.com/bennybmov/open-grantmaking.git</pre>
+<p>Or <a href="https://github.com/bennybmov/open-grantmaking/archive/refs/heads/main.zip">download it as a zip</a> and unzip it. Open the folder in <span class="ai-name">Claude Code</span> and paste recipe 1 (the first prompt above). It installs what&rsquo;s missing, shows you the sample instance, then builds yours.</p>
+<p class="result">Result: your interface and database, in your words, with your strategic areas, people and tools.</p></div>
+
+<div class="panel" id="step-3"><h3>3. Send in your data</h3>
+<p id="export-hint"></p><p>Put the export files in the <code>imports</code> folder (they never leave your computer), then paste recipe 2 in the same session. It maps your fields, shows you a dry run, imports on your go-ahead and checks the totals against your current system.</p>
+<p class="result">Result: a working setup with your organizations, people, grants, payments and reports.</p></div>
+</section></main><footer><div class="wrap">Open Grantmaking · MIT license · model v1.6 · <a href="https://github.com/bennybmov/open-grantmaking">github.com/bennybmov/open-grantmaking</a></div></footer><script>
+var P1="Set up Open Grantmaking for {{funder_name}} on this computer. Read AGENTS.md first and follow its rules.\n\n1. Check for PostgreSQL 16, Node 24 and Python 3. Install anything missing and tell me what you installed.\n2. Run database/build.sh and confirm both sample funders end with ALL CHECKS PASSED. Start the app (cd app, npm install, npm run dev) and give me the link so I can see a working instance first.\n3. Make it ours. Copy database/funders/template.py to database/funders/{{key}}.py and fill it in:\n   - Name: {{funder_name}}. Fiscal year starts in {{fy_month}}. Grant code prefix: {{prefix}}.\n   - How we fund: {{how_we_fund}}.\n   - Our words: {{words}}.\n   - Strategic areas: {{areas}}.\n   - People and their roles: {{people}}.\n   Run database/build-funder.sh {{key}}, then set GRANTMAKING_FUNDERS in app/.env.local so the app serves {{funder_name}}.\n4. Set up our process as configuration, never by changing the schema: {{process}}. Use the stage transitions, review processes, forms and message templates the sample funders show.\n5. Connect our tools: {{tools}}. For each one, add its connection to database/funders/{{key}}.py, tell me exactly which secret to create and how, and run it with FIXTURES before it touches a live account. Ask me before the first live run.\n6. Sign in as me and walk one grant from Idea to Active. Tell me what works, what you checked and anything you could not finish.", P2="Bring {{funder_name}}'s records in from {{current_system}}. Read AGENTS.md first and follow its rules.\n\n1. List the files in imports/. If anything we need is missing, tell me exactly what to export from {{current_system}}: {{export_hint}}\n2. Write utilities/mappings/{{key}}.json, starting from utilities/mappings/generic-csv.json. Map organizations, contacts, grants, payments and reports. Map our statuses to stages and our programs to our strategic areas.\n3. Do a dry run against grantmaking_{{key}} (cd utilities; DATABASE_URL=postgres:///grantmaking_{{key}} node src/cli.ts import run --mapping mappings/{{key}}.json --file <export>). Show me the counts and every row that would wait in Findings.\n4. When I say go, run it again with --apply. Date each record's history from its own dates.\n5. Run duplicates scan, profiles pull and checks run, then show me the Findings to review in the app.\n6. Check the totals against {{current_system}}: number of grants and amounts committed and paid, by year. Show me any difference and why.", HINTS={"Salesforce": "Export accounts, contacts, opportunities or funding awards, disbursements and requirements as CSV, from Setup > Data Export or a report per object.", "Fluxx": "Export organizations, users, requests or grants, payments and reports as CSV or Excel from each Fluxx list view.", "Submittable": "Export submissions with their form answers, plus payments, as CSV.", "Blackbaud Grantmaking": "Export organizations, contacts, grants, payments and requirements as CSV or Excel.", "SmartSimple": "Export organizations, contacts, applications or grants, payments and reports as CSV or Excel.", "Airtable": "Create a read-only Airtable personal access token for the base; the import reads the base directly, so you can skip the export.", "Spreadsheets": "Use the spreadsheets themselves, saved as CSV or Excel.", "Other": "Export organizations, contacts, grants, payments and reports as CSV or Excel."}, SUPPORTED={"accounting": ["QuickBooks Online", "Xero"], "payments": ["BILL", "Bank payment file"], "esign": ["DocuSign", "Dropbox Sign"], "hr": ["BambooHR", "Rippling"]}, KEY='og-intake';
+var ids=['ai','funder_name','fy_month','how_we_fund','areas','people','words','process','suite','accounting','payments','esign','hr','current_system'];
+function $(i){return document.getElementById(i)}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(function(i){if(saved[i]!=null)$(i).value=saved[i]});if(saved.has_ai)$('has-ai').checked=true}catch(e){}
+function lines(v){return v.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
+function tool(kind,name){if(name==='None')return null;var ok=(SUPPORTED[kind]||[]).indexOf(name)>-1;return name+(ok||!SUPPORTED[kind]?'':' (no connector yet: build one on the same contract as the existing ones, or use its CSV export)')}
+function fill(){
+  var v={};ids.forEach(function(i){v[i]=$(i).value});
+  var name=v.funder_name.trim()||'our foundation', key=(v.funder_name.toLowerCase().replace(/\b(the|foundation|fund|trust|inc)\b/g,'').replace(/[^a-z0-9]+/g,'')||'ourfund').slice(0,20);
+  var prefix=(v.funder_name.match(/\b[A-Za-z]/g)||['G','R']).join('').toUpperCase().slice(0,4)||'GR';
+  var g=v.suite==='Google Workspace';
+  var tools=[(g?'sign-in with Google Workspace, email and calendar capture from Gmail, documents in Google Drive':'sign-in with Microsoft Entra ID, email and calendar capture from Microsoft 365, documents in SharePoint or OneDrive'),
+    tool('accounting',v.accounting)&&'accounting in '+tool('accounting',v.accounting), 'payments through '+tool('payments',v.payments),
+    tool('esign',v.esign)&&'e-signature with '+tool('esign',v.esign), tool('hr',v.hr)&&'HR from '+tool('hr',v.hr),
+    'public data from ProPublica, the IRS and OFAC (no account needed)'].filter(Boolean).join('; ');
+  var map={funder_name:name,key:key,fy_month:$('fy_month').selectedOptions[0].text,prefix:prefix,how_we_fund:v.how_we_fund,
+    words:v.words.trim()||'the defaults (Organization, Grant, Report)', areas:lines(v.areas).join('; ')||'ask me', people:lines(v.people).join('; ')||'ask me',
+    process:v.process.trim()||'ask me, then propose one based on the sample funder closest to how we fund', tools:tools, current_system:v.current_system, export_hint:HINTS[v.current_system]};
+  function sub(t){return t.replace(/{{(\w+)}}/g,function(_,k){return map[k]!=null?map[k]:''})}
+  $('p1').textContent=sub(P1);$('p2').textContent=sub(P2);
+  $('export-hint').textContent='From '+v.current_system+': '+HINTS[v.current_system];
+  document.querySelectorAll('.ai-name').forEach(function(e){e.textContent=v.ai});
+  try{v.has_ai=$('has-ai').checked;localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+}
+document.getElementById('intake').addEventListener('input',fill);document.getElementById('intake').addEventListener('change',fill);fill();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var t=$(b.getAttribute('data-copy')).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){
+    var r=document.createRange();r.selectNodeContents($(b.getAttribute('data-copy')));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press copy'})})});
+</script></body></html>

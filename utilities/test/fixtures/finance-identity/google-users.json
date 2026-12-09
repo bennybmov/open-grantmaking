@@ -1,0 +1,63 @@
+{
+  "kind": "admin#directory#users",
+  "users": [
+    {
+      "id": "104100000000000000001",
+      "primaryEmail": "maya@example.org",
+      "name": {
+        "fullName": "Maya Okafor"
+      },
+      "suspended": false,
+      "archived": false
+    },
+    {
+      "id": "104100000000000000002",
+      "primaryEmail": "sam@example.org",
+      "name": {
+        "fullName": "Sam Ortiz"
+      },
+      "suspended": true,
+      "archived": false
+    },
+    {
+      "id": "104100000000000000004",
+      "primaryEmail": "lena@example.org",
+      "name": {
+        "fullName": "Lena Brooks"
+      },
+      "suspended": false
+    },
+    {
+      "id": "104100000000000000005",
+      "primaryEmail": "tom@example.org",
+      "name": {
+        "fullName": "Tom Reyes"
+      },
+      "suspended": false
+    },
+    {
+      "id": "104100000000000000006",
+      "primaryEmail": "maria.chen@example.org",
+      "name": {
+        "fullName": "Maria Chen"
+      },
+      "suspended": false
+    },
+    {
+      "id": "104100000000000000007",
+      "primaryEmail": "jordan.kim@example.org",
+      "name": {
+        "fullName": "Jordan Kim"
+      },
+      "suspended": false
+    },
+    {
+      "id": "104100000000000000099",
+      "primaryEmail": "patel@patel-review.example",
+      "name": {
+        "fullName": "Amir Patel"
+      },
+      "suspended": false
+    }
+  ]
+}
