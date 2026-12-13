@@ -4,7 +4,7 @@ An open source, full grantmaking system. One shared core every funder runs on, a
 
 Grantmakers spend tens to hundreds of thousands of dollars a year on subscriptions to Salesforce, Fluxx and similar systems, then often as much again on consultants to fit them to their work. All of it serves one job: running the core grantmaking processes, with room to work your own way and one consistent base of data to learn from. Open Grantmaking does that job for the cost of hosting.
 
-**[Start here](https://bennybmov.github.io/open-grantmaking/docs/start.html)** · [What this is](https://bennybmov.github.io/open-grantmaking/docs/) · [Blueprint](https://bennybmov.github.io/open-grantmaking/blueprint/grantmaking-blueprint.html)
+**[Start here](https://copaceticsolutions.org/projects/open-source-grantmaking/)** · [What this is](https://bennybmov.github.io/open-grantmaking/docs/) · [Blueprint](https://bennybmov.github.io/open-grantmaking/blueprint/grantmaking-blueprint.html)
 
 ## Built around five core processes
 
@@ -18,7 +18,7 @@ Grantmakers spend tens to hundreds of thousands of dollars a year on subscriptio
 
 ## Three steps
 
-1. **Your current stuff.** Answer a few questions about your organization and tools on the [start page](https://bennybmov.github.io/open-grantmaking/docs/start.html), and install Claude Code or Codex. You get your recipe prompts.
+1. **Your current stuff.** Enter your work email in the [setup walkthrough](https://copaceticsolutions.org/projects/open-source-grantmaking/). It finds your foundation in IRS records, asks about your tools, checks you have an AI coding tool and gives you your recipe prompts.
 2. **Pull down and run.** Clone this repository, open it in Claude Code or Codex and paste recipe 1. You get your interface and database.
 3. **Send in your data.** Put exports from your current system in `imports/` and paste recipe 2. You get a working setup.
 

@@ -1,6 +1,6 @@
 # Recipes
 
-Two prompts take a funder from nothing to a working setup. The start page (`docs/start.html`) asks about your organization and tools and fills them in for you. You can also copy them from here and replace each `{{placeholder}}` yourself.
+Two prompts take a funder from nothing to a working setup. The [setup walkthrough](https://copaceticsolutions.org/projects/open-source-grantmaking/) asks about your organization and tools and fills them in for you. You can also copy them from here and replace each `{{placeholder}}` yourself.
 
 | Recipe | Paste it into | You get |
 | --- | --- | --- |

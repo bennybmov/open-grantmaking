@@ -114,7 +114,7 @@ BUILD = [
 STEPS = [("Your current stuff", "Tell us your tools and set up an AI building tool", "Your recipe prompts"),
          ("Pull down and run", "Get the code, open it, paste recipe 1", "Your interface and database"),
          ("Send in your data", "Export from your current system, paste recipe 2", "Your working setup")]
-WALKTHROUGH = "https://bennybmov.github.io/open-grantmaking/docs/start.html"
+WALKTHROUGH = "https://copaceticsolutions.org/projects/open-source-grantmaking/"
 PROMISE = "A better grantmaking system than you have ever had."
 
 
