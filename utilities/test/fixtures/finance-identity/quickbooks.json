@@ -1,0 +1,58 @@
+{
+  "vendorCreate": {
+    "Vendor": {
+      "Id": "58",
+      "DisplayName": "(first vendor created)"
+    }
+  },
+  "billCreate": {
+    "Bill": {
+      "Id": "145"
+    }
+  },
+  "bills": {
+    "145": {
+      "Bill": {
+        "Id": "145",
+        "Balance": 0,
+        "TotalAmt": 30000,
+        "LinkedTxn": [
+          {
+            "TxnId": "900",
+            "TxnType": "BillPaymentCheck"
+          }
+        ]
+      }
+    },
+    "146": null,
+    "147": {
+      "Bill": {
+        "Id": "147",
+        "Balance": 0,
+        "TotalAmt": 80000,
+        "LinkedTxn": [
+          {
+            "TxnId": "901",
+            "TxnType": "BillPaymentCheck"
+          }
+        ]
+      }
+    }
+  },
+  "billPayments": {
+    "900": {
+      "BillPayment": {
+        "Id": "900",
+        "TxnDate": "2026-12-01",
+        "TotalAmt": 30000
+      }
+    },
+    "901": {
+      "BillPayment": {
+        "Id": "901",
+        "TxnDate": "2026-12-02",
+        "TotalAmt": 80000
+      }
+    }
+  }
+}

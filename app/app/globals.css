@@ -1,0 +1,35 @@
+/* App-only layout on top of the Copacetic design system. Every colour and size comes from its --cds-* tokens;
+   anything the design system already draws (shell, page head, tags, tables, stats, facts, chevron, tabs) is not restyled here. */
+.cds-muted, .muted { color: var(--cds-colour-ink-secondary); }
+.app-surfaces { display: flex; gap: var(--cds-space-1); flex-wrap: wrap; }
+.app-surfaces a { font-size: var(--cds-font-size-s); color: var(--cds-colour-link); text-decoration: none; padding: 2px 10px; border: var(--cds-line-width) solid var(--cds-colour-line); border-radius: var(--cds-radius-pill); }
+.app-surfaces a[aria-current="page"] { background: var(--cds-colour-ink); border-color: var(--cds-colour-ink); color: var(--cds-colour-white); }
+.app-switch { margin-left: var(--cds-space-2); font-size: var(--cds-font-size-s); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--cds-space-5); }
+.grid-even { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-space-4); }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: var(--cds-space-3); overflow-x: auto; padding-bottom: var(--cds-space-2); }
+.board-col { background: var(--cds-colour-surface); border-radius: var(--cds-radius); padding: var(--cds-space-2); min-height: 120px; }
+.board-col h3 { font-size: var(--cds-font-size-s); margin: 4px 4px 10px; display: flex; justify-content: space-between; }
+.card { display: block; background: var(--cds-colour-white); border: var(--cds-line-width) solid var(--cds-colour-line); border-radius: var(--cds-radius); padding: 10px 12px; margin-bottom: var(--cds-space-2); text-decoration: none; color: var(--cds-colour-ink); font-size: var(--cds-font-size-s); }
+.card:hover { border-color: var(--cds-colour-brand); }
+.card strong { display: block; }
+.card small { color: var(--cds-colour-ink-secondary); display: block; margin-top: 2px; }
+.inline-form { display: flex; gap: var(--cds-space-2); align-items: flex-end; flex-wrap: wrap; }
+.inline-form .govuk-form-group, .inline-form .govuk-button { margin-bottom: 0; }
+.cds-page-head__actions form { display: inline; }
+.cds-page-head__actions .govuk-button, .cds-block__head .govuk-button { margin-bottom: 0; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { border-left: 3px solid var(--cds-colour-line); padding: 4px 0 12px 14px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--cds-colour-brand); }
+.timeline .when { color: var(--cds-colour-ink-secondary); font-size: var(--cds-font-size-s); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters { display: flex; gap: var(--cds-space-3); flex-wrap: wrap; align-items: flex-end; margin-bottom: var(--cds-space-3); }
+.filters .govuk-form-group { margin-bottom: 0; }
+.gate { background: var(--cds-colour-warning-tint); padding: 2px 8px; border-radius: 4px; font-size: var(--cds-font-size-s); }
+.signin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.signin-list button { text-align: left; width: 100%; background: var(--cds-colour-white); border: var(--cds-line-width) solid var(--cds-colour-line); border-radius: var(--cds-radius); padding: 12px; cursor: pointer; font: inherit; color: var(--cds-colour-ink); }
+.signin-list button:hover { border-color: var(--cds-colour-brand); background: var(--cds-colour-brand-tint); }
+.signin-list small { display: block; color: var(--cds-colour-ink-secondary); }
+.cds-tag { white-space: nowrap; }
+.section { margin: var(--cds-space-5) 0; }

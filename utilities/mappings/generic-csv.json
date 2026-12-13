@@ -1,0 +1,42 @@
+{
+  "source": "generic-csv",
+  "description": "A one-row-per-grant spreadsheet export, as most grants systems and spreadsheets produce. Copy and edit the column names and value maps to match your export.",
+  "reader": { "type": "csv" },
+  "dateFormat": "MDY",
+  "defaults": { "country": "US", "budgetCategory": "general_operating" },
+  "organizations": {
+    "id": "Organization",
+    "fields": {
+      "name": "Organization", "ein": "EIN", "website": "Website", "city": "City", "state_or_region": "State",
+      "country": { "column": "Country", "default": "US" },
+      "type": { "column": "Org Type", "default": "nonprofit", "values": { "501(c)(3)": "nonprofit", "Nonprofit": "nonprofit", "University": "university", "Foundation": "foundation", "Government": "government", "Company": "company" } }
+    }
+  },
+  "contacts": {
+    "when": "Contact Name", "id": "Contact Email", "role": "primary_contact",
+    "fields": { "name": "Contact Name", "email": "Contact Email", "title": "Contact Title" }
+  },
+  "engagements": {
+    "id": "Grant ID",
+    "fields": {
+      "project_title": "Project Title", "purpose": "Purpose", "program": "Program",
+      "stage": { "column": "Status", "values": { "Inquiry": "idea", "Invited": "invited", "In Review": "under_review", "Pending Decision": "decision_pending",
+                 "Approved": "approved", "Funded": "active", "Active": "active", "On Hold": "paused", "Declined": "declined", "Withdrawn": "withdrawn", "Closed": "complete", "Complete": "complete" } },
+      "stage_date": { "column": "Status Date", "type": "date" },
+      "grant_type": { "column": "Grant Type", "values": { "General Operating": "general_operating", "GOS": "general_operating", "Project": "project", "Program": "project", "Capital": "capital", "Capacity": "capacity_building", "Endowment": "endowment" } },
+      "requested_amount": { "column": "Requested", "type": "money" }, "awarded_amount": { "column": "Awarded", "type": "money" },
+      "approved_date": { "column": "Approved Date", "type": "date" },
+      "start_date": { "column": "Start Date", "type": "date" }, "end_date": { "column": "End Date", "type": "date" }
+    }
+  },
+  "disbursements": [
+    { "when": "Paid Amount", "id": "Grant ID", "fields": { "amount": { "column": "Paid Amount", "type": "money" }, "paid_date": { "column": "Paid Date", "type": "date" }, "status": { "default": "paid" } } },
+    { "when": "Scheduled Amount", "id": "Grant ID", "fields": { "amount": { "column": "Scheduled Amount", "type": "money" }, "scheduled_date": { "column": "Scheduled Date", "type": "date" }, "status": { "default": "planned" } } }
+  ],
+  "reports": [
+    { "when": "Report Due", "id": "Grant ID",
+      "fields": { "type": { "default": "final" }, "due_date": { "column": "Report Due", "type": "date" },
+                  "period_start_date": { "column": "Start Date", "type": "date" }, "period_end_date": { "column": "End Date", "type": "date" },
+                  "status": { "column": "Report Status", "default": "Due", "values": { "Due": "upcoming", "Received": "received", "Accepted": "accepted", "Waived": "waived" } } } }
+  ]
+}

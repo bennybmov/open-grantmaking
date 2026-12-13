@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Return xmlns="http://www.irs.gov/efile" returnVersion="2024v5.0">
+  <ReturnHeader><TaxYr>2025</TaxYr><Filer><EIN>009000022</EIN><BusinessName><BusinessNameLine1Txt>HALE FAMILY FOUNDATION</BusinessNameLine1Txt></BusinessName></Filer></ReturnHeader>
+  <ReturnData><IRS990PF><SupplementaryInformationGrp>
+    <GrantOrContributionPdDurYrGrp><RecipientBusinessName><BusinessNameLine1Txt>RIVERBEND HEALTH CLINIC</BusinessNameLine1Txt></RecipientBusinessName>
+      <RecipientUSAddress><AddressLine1Txt>1 MAIN ST</AddressLine1Txt><CityNm>SALIDA</CityNm><StateAbbreviationCd>CO</StateAbbreviationCd><ZIPCd>81201</ZIPCd></RecipientUSAddress>
+      <RecipientFoundationStatusTxt>PC</RecipientFoundationStatusTxt><GrantOrContributionPurposeTxt>RURAL PRIMARY CARE</GrantOrContributionPurposeTxt><Amt>25000</Amt></GrantOrContributionPdDurYrGrp>
+    <GrantOrContributionPdDurYrGrp><RecipientBusinessName><BusinessNameLine1Txt>SUNRISE FOOD BANK INC</BusinessNameLine1Txt></RecipientBusinessName>
+      <RecipientUSAddress><CityNm>AMARILLO</CityNm><StateAbbreviationCd>TX</StateAbbreviationCd></RecipientUSAddress>
+      <GrantOrContributionPurposeTxt>GENERAL SUPPORT</GrantOrContributionPurposeTxt><Amt>10000</Amt></GrantOrContributionPdDurYrGrp>
+    <GrantOrContributionPdDurYrGrp><RecipientBusinessName><BusinessNameLine1Txt>TAOS ARTS &amp; LETTERS</BusinessNameLine1Txt></RecipientBusinessName>
+      <RecipientUSAddress><CityNm>TAOS</CityNm><StateAbbreviationCd>NM</StateAbbreviationCd></RecipientUSAddress>
+      <GrantOrContributionPurposeTxt>YOUTH WRITING</GrantOrContributionPurposeTxt><Amt>5000</Amt></GrantOrContributionPdDurYrGrp>
+    <TotalGrantOrContriPdDurYrAmt>40000</TotalGrantOrContriPdDurYrAmt>
+  </SupplementaryInformationGrp></IRS990PF></ReturnData>
+</Return>

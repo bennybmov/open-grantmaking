@@ -1,0 +1,30 @@
+{
+  "total_count": 3,
+  "entries": [
+    {
+      "type": "file",
+      "id": "987654321001",
+      "etag": "0",
+      "name": "HPC insurance certificate.pdf",
+      "modified_at": "2026-08-05T09:12:40-07:00",
+      "sha1": "85136c79cbf9fe36bb9d05d0639c70c265c18d37"
+    },
+    {
+      "type": "file",
+      "id": "987654321002",
+      "etag": "0",
+      "name": "HPC Form 990 2024.pdf",
+      "modified_at": "2026-08-05T09:12:40-07:00",
+      "sha1": "7c4a8d09ca3762af61e59520943dc26494f8941b"
+    },
+    {
+      "type": "folder",
+      "id": "1234567891",
+      "etag": "0",
+      "name": "copies",
+      "modified_at": "2026-08-05T09:12:40-07:00"
+    }
+  ],
+  "offset": 0,
+  "limit": 1000
+}

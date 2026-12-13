@@ -1,0 +1,21 @@
+{
+  "contacts": {},
+  "invoiceIds": [
+    "8f3c3f63-6f5c-4f0a-9a41-0c9e6b1e2a10"
+  ],
+  "invoices": {
+    "Invoices": [
+      {
+        "InvoiceID": "8f3c3f63-6f5c-4f0a-9a41-0c9e6b1e2a10",
+        "Type": "ACCPAY",
+        "Status": "PAID",
+        "FullyPaidOnDate": "/Date(1796342400000+0000)/",
+        "Payments": [
+          {
+            "Date": "/Date(1796342400000+0000)/"
+          }
+        ]
+      }
+    ]
+  }
+}

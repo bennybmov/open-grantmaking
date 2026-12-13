@@ -1,0 +1,16 @@
+{
+  "signature_request": {
+    "signature_request_id": "fa5c8a0b0f492d768749333ad6fcc214c111e967",
+    "title": "Please sign: Mesa Solar Schools grant agreement",
+    "is_complete": false,
+    "is_declined": false,
+    "test_mode": true,
+    "signatures": [
+      {
+        "signature_id": "78caf2a1d01cd39cea2bc1cbb340dac3",
+        "signer_email_address": "luis@mesasolar.example",
+        "status_code": "awaiting_signature"
+      }
+    ]
+  }
+}

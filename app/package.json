@@ -1,0 +1,9 @@
+{
+  "name": "grantmaking-instance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One working grantmaking instance on the v1.5 database: staff workspace, applicant and grantee portal, reviewer, approver and advisor surfaces.",
+  "scripts": { "dev": "next dev -p 3110", "build": "next build", "start": "next start -p 3110", "typecheck": "tsc --noEmit" },
+  "dependencies": { "next": "^16.4.6", "pg": "^8.16.0", "react": "^19.2.9", "react-dom": "^19.2.9" },
+  "devDependencies": { "@types/node": "^24", "@types/pg": "^8.15.0", "@types/react": "^19", "@types/react-dom": "^19", "typescript": "5.7.3" }
+}

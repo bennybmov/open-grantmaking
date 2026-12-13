@@ -1,0 +1,7 @@
+employee_id,first_name,last_name,email,title,department,manager_email,start_date,end_date
+E-0001,Maya,Okafor,maya@example.org,President,Leadership,,2020-01-06,
+E-0002,Sam,Ortiz,sam@example.org,"Program Director, Health",Program,maya@example.org,2020-01-06,
+E-0003,Priya,Nair,priya@example.org,"Program Officer, Climate",Program,sam@example.org,2020-01-06,
+E-0042,Lena,Brooks,lena@example.org,Grants Manager,Operations,maya@example.org,2020-01-06,
+E-0005,Tom,Reyes,tom@example.org,Finance Director,Finance,maya@example.org,2020-01-06,2026-10-31
+E-0007,Jordan,Kim,jordan.kim@example.org,Program Associate,Program,sam@example.org,2026-11-16,

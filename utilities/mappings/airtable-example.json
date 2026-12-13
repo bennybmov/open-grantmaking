@@ -1,0 +1,202 @@
+{
+  "source": "airtable-example",
+  "description": "An Airtable base laid out like the Open Grantmaking model: Organizations, Contacts, Strategic Areas, Engagements, Disbursements and Reports, with the model's field names and stage labels. Copy it and change the table and field names to match your base.",
+  "reader": {
+    "type": "airtable",
+    "base": "appYOURBASEID000",
+    "connection": "airtable"
+  },
+  "dateFormat": "ISO",
+  "defaults": {
+    "country": "US",
+    "budgetCategory": "general_operating"
+  },
+  "organizations": {
+    "table": "Organizations",
+    "fields": {
+      "name": "Name",
+      "legal_name": "Legal Name",
+      "ein": "EIN",
+      "website": "Website",
+      "city": "City",
+      "state_or_region": "State or Region",
+      "country": "Country",
+      "type": {
+        "column": "Type",
+        "default": "nonprofit",
+        "values": {
+          "Nonprofit": "nonprofit",
+          "Foundation": "foundation",
+          "University": "university",
+          "School": "school",
+          "Hospital": "hospital",
+          "Government": "government",
+          "Company": "company",
+          "Fiscally Sponsored Project": "fiscally_sponsored_project",
+          "Religious Institution": "religious_institution",
+          "Other": "other"
+        }
+      }
+    }
+  },
+  "contacts": {
+    "table": "Contacts",
+    "role": "primary_contact",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "title": "Title",
+      "organization": {
+        "link": "Organization"
+      }
+    }
+  },
+  "engagements": {
+    "table": "Engagements",
+    "fields": {
+      "project_title": "Project Title",
+      "purpose": "Purpose",
+      "organization": {
+        "link": "Organization"
+      },
+      "program": {
+        "link": "Strategic Area",
+        "lookup": {
+          "table": "Strategic Areas",
+          "field": "Name"
+        }
+      },
+      "stage": {
+        "column": "Stage",
+        "values": {
+          "Idea": "idea",
+          "Invited": "invited",
+          "Under Review": "under_review",
+          "Decision Pending": "decision_pending",
+          "Approved": "approved",
+          "Active": "active",
+          "Paused": "paused",
+          "Declined": "declined",
+          "Withdrawn": "withdrawn",
+          "Complete": "complete"
+        }
+      },
+      "stage_date": {
+        "column": "Stage Date",
+        "type": "date"
+      },
+      "grant_type": {
+        "column": "Grant Type",
+        "values": {
+          "General Operating": "general_operating",
+          "Project": "project",
+          "Capital": "capital",
+          "Capacity Building": "capacity_building",
+          "Endowment": "endowment"
+        }
+      },
+      "awarded_amount": {
+        "column": "Awarded Amount",
+        "type": "money"
+      },
+      "approved_date": {
+        "column": "Approved Date",
+        "type": "date"
+      },
+      "start_date": {
+        "column": "Start Date",
+        "type": "date"
+      },
+      "end_date": {
+        "column": "End Date",
+        "type": "date"
+      }
+    }
+  },
+  "disbursements": [
+    {
+      "table": "Disbursements",
+      "fields": {
+        "name": "Name",
+        "engagement": {
+          "link": "Engagement"
+        },
+        "amount": {
+          "column": "Amount",
+          "type": "money"
+        },
+        "status": {
+          "column": "Status",
+          "values": {
+            "Planned": "planned",
+            "Due": "due",
+            "Pending Approval": "pending_approval",
+            "Approved": "approved",
+            "Processing": "processing",
+            "Paid": "paid",
+            "On Hold": "on_hold",
+            "Returned": "returned",
+            "Failed": "failed",
+            "Canceled": "canceled",
+            "Voided": "voided"
+          }
+        },
+        "scheduled_date": {
+          "column": "Scheduled Date",
+          "type": "date"
+        },
+        "paid_date": {
+          "column": "Paid Date",
+          "type": "date"
+        }
+      }
+    }
+  ],
+  "reports": [
+    {
+      "table": "Reports",
+      "fields": {
+        "name": "Name",
+        "engagement": {
+          "link": "Engagement"
+        },
+        "type": {
+          "column": "Type",
+          "values": {
+            "Interim": "interim",
+            "Annual": "annual",
+            "Final": "final",
+            "Financial": "financial",
+            "Document": "document"
+          }
+        },
+        "status": {
+          "column": "Status",
+          "values": {
+            "Upcoming": "upcoming",
+            "Received": "received",
+            "Changes Requested": "changes_requested",
+            "Accepted": "accepted",
+            "Waived": "waived"
+          }
+        },
+        "period_start_date": {
+          "column": "Period Start Date",
+          "type": "date"
+        },
+        "period_end_date": {
+          "column": "Period End Date",
+          "type": "date"
+        },
+        "due_date": {
+          "column": "Due Date",
+          "type": "date"
+        },
+        "accepted_date": {
+          "column": "Accepted Date",
+          "type": "date"
+        }
+      }
+    }
+  ]
+}

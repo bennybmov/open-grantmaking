@@ -1,0 +1,14 @@
+{
+  "total_count": 1,
+  "entries": [
+    {
+      "type": "folder",
+      "id": "1234567890",
+      "etag": "0",
+      "name": "EXF-00102 High Plains Community Health",
+      "modified_at": "2026-08-05T09:12:40-07:00"
+    }
+  ],
+  "offset": 0,
+  "limit": 1000
+}

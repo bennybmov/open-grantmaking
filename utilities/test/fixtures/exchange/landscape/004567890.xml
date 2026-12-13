@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Return xmlns="http://www.irs.gov/efile" returnVersion="2024v5.0">
+  <ReturnHeader><TaxYr>2025</TaxYr><Filer><EIN>004567890</EIN><BusinessName><BusinessNameLine1Txt>COMMONFIELD FISCAL PARTNERS</BusinessNameLine1Txt></BusinessName></Filer></ReturnHeader>
+  <ReturnData><IRS990ScheduleI>
+    <RecipientTable><RecipientEIN>002345678</RecipientEIN><RecipientBusinessName><BusinessNameLine1Txt>DELTA CLINIC NETWORK</BusinessNameLine1Txt></RecipientBusinessName>
+      <USAddress><CityNm>CLARKSDALE</CityNm><StateAbbreviationCd>MS</StateAbbreviationCd></USAddress><IRCSectionDesc>501(C)(3)</IRCSectionDesc>
+      <CashGrantAmt>15000</CashGrantAmt><NonCashAssistanceAmt>0</NonCashAssistanceAmt><PurposeOfGrantTxt>MOBILE CLINIC PILOT</PurposeOfGrantTxt></RecipientTable>
+    <RecipientTable><RecipientEIN>009999999</RecipientEIN><RecipientBusinessName><BusinessNameLine1Txt>SAN LUIS VALLEY ARTS</BusinessNameLine1Txt></RecipientBusinessName>
+      <USAddress><CityNm>ALAMOSA</CityNm><StateAbbreviationCd>CO</StateAbbreviationCd></USAddress><CashGrantAmt>7500</CashGrantAmt><PurposeOfGrantTxt>MURALS</PurposeOfGrantTxt></RecipientTable>
+  </IRS990ScheduleI></ReturnData>
+</Return>

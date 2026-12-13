@@ -1,0 +1,115 @@
+scheme,code,label
+irs_affiliation,1,Central (no group exemption)
+irs_affiliation,2,Intermediate (no group exemption)
+irs_affiliation,3,Independent
+irs_affiliation,6,Central (group ruling parent; not a church or 501(c)(1))
+irs_affiliation,7,Intermediate (group exemption)
+irs_affiliation,8,Central (group ruling parent; church or 501(c)(1))
+irs_affiliation,9,Subordinate in a group ruling
+irs_deductibility,1,Contributions are deductible
+irs_deductibility,2,Contributions are not deductible
+irs_deductibility,4,Contributions are deductible by treaty (foreign organizations)
+irs_foundation,00,All organizations except 501(c)(3)
+irs_foundation,02,Private operating foundation exempt from paying excise taxes on investment income
+irs_foundation,03,Private operating foundation (other)
+irs_foundation,04,Private non-operating foundation
+irs_foundation,09,Suspense
+irs_foundation,10,Church 170(b)(1)(A)(i)
+irs_foundation,11,School 170(b)(1)(A)(ii)
+irs_foundation,12,Hospital or medical research organization 170(b)(1)(A)(iii)
+irs_foundation,13,Organization operated for the benefit of a governmentally owned college or university 170(b)(1)(A)(iv)
+irs_foundation,14,Governmental unit 170(b)(1)(A)(v)
+irs_foundation,15,Organization receiving a substantial part of its support from a governmental unit or the general public 170(b)(1)(A)(vi)
+irs_foundation,16,Organization meeting the 509(a)(2) support test
+irs_foundation,17,Organization operated for the benefit of organizations in codes 10 through 16 509(a)(3)
+irs_foundation,18,Organization organized and operated to test for public safety 509(a)(4)
+irs_foundation,21,509(a)(3) Type I
+irs_foundation,22,509(a)(3) Type II
+irs_foundation,23,509(a)(3) Type III functionally integrated
+irs_foundation,24,509(a)(3) Type III not functionally integrated
+irs_foundation,25,Agricultural research organization 170(b)(1)(A)(ix)
+irs_organization,1,Corporation
+irs_organization,2,Trust
+irs_organization,3,Co-operative
+irs_organization,4,Partnership
+irs_organization,5,Association
+irs_status,01,Unconditional exemption
+irs_status,02,Conditional exemption
+irs_status,12,Trust described in section 4947(a)(2)
+irs_status,25,Organization terminating its private foundation status under section 507(b)(1)(B)
+irs_filing_requirement,01,990 (all other) or 990-EZ
+irs_filing_requirement,02,990-N required (income less than $50,000 per year)
+irs_filing_requirement,03,990 group return
+irs_filing_requirement,04,990-BL (black lung trusts)
+irs_filing_requirement,06,Not required to file (church)
+irs_filing_requirement,07,Government 501(c)(1)
+irs_filing_requirement,13,Not required to file (religious organization)
+irs_filing_requirement,14,Not required to file (instrumentality of a state or political subdivision)
+irs_filing_requirement,00,Not required to file (all other)
+irs_pf_filing_requirement,1,990-PF return
+irs_pf_filing_requirement,0,No 990-PF return
+irs_size,0,$0
+irs_size,1,$1 to $9999
+irs_size,2,$10000 to $24999
+irs_size,3,$25000 to $99999
+irs_size,4,$100000 to $499999
+irs_size,5,$500000 to $999999
+irs_size,6,$1000000 to $4999999
+irs_size,7,$5000000 to $9999999
+irs_size,8,$10000000 to $49999999
+irs_size,9,$50000000 and over
+irs_subsection_classification,011,Government Instrumentality
+irs_subsection_classification,021,Title-Holding Corporation
+irs_subsection_classification,031,Charitable Organization
+irs_subsection_classification,032,Educational Organization
+irs_subsection_classification,033,Literary Organization
+irs_subsection_classification,034,Organization to Prevent Cruelty to Animals
+irs_subsection_classification,035,Organization to Prevent Cruelty to Children
+irs_subsection_classification,036,Organization for Public Safety Testing
+irs_subsection_classification,037,Religious Organization
+irs_subsection_classification,038,Scientific Organization
+irs_subsection_classification,041,Civic League
+irs_subsection_classification,042,Local Association of Employees
+irs_subsection_classification,043,Social Welfare Organization
+irs_subsection_classification,051,Agricultural Organization
+irs_subsection_classification,052,Horticultural Organization
+irs_subsection_classification,053,Labor Organization
+irs_subsection_classification,061,Board of Trade
+irs_subsection_classification,062,Business League
+irs_subsection_classification,063,Chamber of Commerce
+irs_subsection_classification,064,Real Estate Board
+irs_subsection_classification,071,"Pleasure, Recreational, or Social Club"
+irs_subsection_classification,081,"Fraternal Beneficiary Society, Order or Association"
+irs_subsection_classification,091,Voluntary Employees' Beneficiary Association (Non-Govt. Emps.)
+irs_subsection_classification,092,Voluntary Employees' Beneficiary Association (Govt. Emps.)
+irs_subsection_classification,101,Domestic Fraternal Societies and Associations
+irs_subsection_classification,111,Teachers Retirement Fund Assoc.
+irs_subsection_classification,121,Benevolent Life Insurance Assoc.
+irs_subsection_classification,122,Mutual Ditch or Irrigation Co.
+irs_subsection_classification,123,Mutual Cooperative Telephone Co.
+irs_subsection_classification,124,Organization Like Those on Three Preceding Lines
+irs_subsection_classification,131,Burial Association
+irs_subsection_classification,132,Cemetery Company
+irs_subsection_classification,141,Credit Union
+irs_subsection_classification,142,Other Mutual Corp. or Assoc.
+irs_subsection_classification,151,Mutual Insurance Company or Assoc. Other Than Life or Marine
+irs_subsection_classification,161,Corp. Financing Crop Operations
+irs_subsection_classification,171,Supplemental Unemployment Compensation Trust or Plan
+irs_subsection_classification,181,Employee Funded Pension Trust (Created Before 6/25/59)
+irs_subsection_classification,191,Post or Organization of War Veterans
+irs_subsection_classification,201,Legal Service Organization
+irs_subsection_classification,211,Black Lung Trust
+irs_subsection_classification,221,Multiemployer Pension Plan
+irs_subsection_classification,231,Veterans Assoc. Formed Prior to 1880
+irs_subsection_classification,241,Trust Described in Sect. 4049 of ERISA
+irs_subsection_classification,251,"Title Holding Co. for Pensions, etc."
+irs_subsection_classification,261,State-Sponsored High Risk Health Insurance Organizations
+irs_subsection_classification,271,State-Sponsored Workers' Compensation Reinsurance
+irs_subsection_classification,291,ACA 1322 Qualified Nonprofit Health Insurance Issuers
+irs_subsection_classification,401,Apostolic and Religious Org. (501(d))
+irs_subsection_classification,501,Cooperative Hospital Service Organization (501(e))
+irs_subsection_classification,601,Cooperative Service Organization of Operating Educational Organization (501(f))
+irs_subsection_classification,701,Child Care Organization (501(k))
+irs_subsection_classification,711,Charitable Risk Pool
+irs_subsection_classification,811,Qualified State-Sponsored Tuition Program
+irs_subsection_classification,921,4947(a)(1) - Private Foundation (Form 990PF Filer)
