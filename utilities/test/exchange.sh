@@ -4,7 +4,6 @@
 #   utilities/test/exchange.sh --live    also reads a real foundation's return from the IRS e-file batches
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-export PATH="$HOME/.nvm/versions/node/v24.13.1/bin:$PATH"
 DB=gm_exchange_example
 export DATABASE_URL="postgres:///$DB"
 out="$(mktemp -d)"
@@ -37,6 +36,16 @@ check "approval date from the imported approval" "$(q "select approved_date from
 check "accepted report dated from the source" "$(q "select accepted_date from report_tracker r join reports x on x.id = r.id where x.external_key = 'import:generic-csv:reports:G-1001'")" "2026-01-28"
 crm import run --mapping "$here/mappings/generic-csv.json" --file "$CSV" --apply >/dev/null
 check "rerun adds nothing" "$(q "select count(*) from engagements where external_key like 'import:generic-csv:%'")" 3
+
+echo "Import from related Salesforce files (one per object, linked by ids)"
+SF="$here/test/fixtures/exchange/salesforce"
+crm import run --mapping "$here/mappings/salesforce-csv.json" --file "$SF" --apply >/dev/null
+check "accounts, contacts and opportunities from separate files" "$(q "select (select count(*) from organizations where external_key like 'import:salesforce-csv:%') || '/' || (select count(*) from contacts where external_key like 'import:salesforce-csv:%') || '/' || (select count(*) from engagements where external_key like 'import:salesforce-csv:%')")" "5/6/6"
+check "first and last name columns joined" "$(q "select count(*) from contacts where external_key like 'import:salesforce-csv:%' and name = first_name || ' ' || last_name")" 6
+check "payments linked to their opportunities by id" "$(q "select sum(amount) from disbursements where external_reference like 'import:salesforce-csv:%' and status = 'paid'")" "150000.00"
+check "a closed grant with an unpaid payment is held for a person" "$(q "select count(*) from findings where source = 'import' and name like '%complete but has unpaid payments'")" 1
+crm import run --mapping "$here/mappings/salesforce-csv.json" --file "$SF" --apply >/dev/null
+check "rerun of related files adds nothing" "$(q "select count(*) from engagements where external_key like 'import:salesforce-csv:%'")" 6
 
 echo "Import from Airtable (recorded pages)"
 FIXTURES="$here/test/fixtures/exchange" crm import run --mapping "$here/mappings/airtable-example.json" --apply >/dev/null

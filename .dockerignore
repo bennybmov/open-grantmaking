@@ -1,0 +1,14 @@
+# Upload only what the container build needs.
+*
+!Dockerfile
+!app/
+!utilities/
+!reference/
+reference/*
+!reference/source/
+**/node_modules/
+**/.next/
+**/.cache/
+**/*.tsbuildinfo
+**/.env
+**/.env.*

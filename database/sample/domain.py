@@ -53,8 +53,9 @@ class Funder:
 
     def user(self, key, name, contact=None, kind="person", provider="google", roles=(), status="active", last=None):
         uid = self.id("user", key)
+        # provider=None is a real person invited by email: no provider or subject until their first sign-in links them.
         self.w.ins("users", {"id": uid, "name": name, "contact_id": contact, "kind": kind, "identity_provider": provider if kind == "person" else None,
-            "sign_in_subject": f"{provider}|{key}" if kind == "person" else f"service|{key}", "status": status, "last_sign_in_date": last})
+            "sign_in_subject": (f"{provider}|{key}" if provider else None) if kind == "person" else f"service|{key}", "status": status, "last_sign_in_date": last})
         for r in roles:
             if isinstance(r, tuple):
                 ar, scope_col, scope = r

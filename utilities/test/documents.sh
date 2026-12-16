@@ -4,7 +4,6 @@
 #   utilities/test/documents.sh
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-export PATH="$HOME/.nvm/versions/node/v24.13.1/bin:$PATH"
 export DB=gm_docs_example DATABASE_URL=postgres:///gm_docs_example FIXTURES="$here/test/fixtures/documents"
 out="$(mktemp -d)"
 dropdb --if-exists "$DB" >/dev/null 2>&1 || true

@@ -266,6 +266,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
     );
   } else if (tab === "settings") {
     const st = Object.fromEntries((await rows(f, "select key, value #>> '{}' as v from setting")).map((r) => [r.key, r.v]));
+    const own = await rows(f, "select id, name, city from organizations where is_own_entity order by name");
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     body = (
       <form action={saveSettings}>
@@ -274,6 +275,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
         <div className="govuk-form-group"><label className="govuk-label" htmlFor="sc">Base currency</label><input className="govuk-input govuk-input--width-3" id="sc" name="currency" defaultValue={st.base_currency} maxLength={3} /></div>
         <div className="govuk-form-group"><label className="govuk-label" htmlFor="sp">Grant code prefix</label><input className="govuk-input govuk-input--width-5" id="sp" name="prefix" defaultValue={st.grant_code_prefix} /></div>
         <Submit>Save settings</Submit>
+        <h2 className="govuk-heading-s" style={{ marginTop: 32 }}>Your own records</h2>
+        <p className="govuk-body">Letters and agreements use your name, place and website from these.</p>
+        <ul className="govuk-list">{own.map((o) => <li key={o.id}><Link className="govuk-link" href={`/staff/organizations/${o.id}`}>{o.name}</Link>{o.city ? "" : <span className="muted"> (no city yet)</span>}</li>)}</ul>
       </form>
     );
   } else if (tab === "changes") {

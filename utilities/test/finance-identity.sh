@@ -4,7 +4,6 @@
 #   utilities/test/finance-identity.sh
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-export PATH="$HOME/.nvm/versions/node/v24.13.1/bin:$PATH"
 export DB=gm_finance_example DATABASE_URL=postgres:///gm_finance_example FIXTURES="$here/test/fixtures/finance-identity"
 dropdb --if-exists "$DB" >/dev/null 2>&1
 createdb -T grantmaking_example "$DB"

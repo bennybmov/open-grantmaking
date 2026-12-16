@@ -1,3 +1,4 @@
+// Copacetic design system 1.0.1 (a15532c6df46).
 // Copacetic design system: the pieces of the list, record, process, action and user management templates.
 // https://github.com/bennybmov/copacetic-design-system (MIT). If this file sits inside an app, it is a synced copy: change the source instead.
 import type { ReactNode } from "react";

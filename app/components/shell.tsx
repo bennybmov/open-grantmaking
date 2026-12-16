@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { ShellFooter, ShellHeader, ShellMain } from "@/components/design-system";
 import { type Session, type Surface, SURFACE_HOME, SURFACE_LABEL, surfacesFor } from "@/lib/session";
 import { words } from "@/lib/words";
+import { oidcOn } from "@/lib/auth";
 
 export async function Shell({ session, surface, children }: { session: Session; surface: Surface; children: ReactNode }) {
   const w = await words(session.funder);
@@ -29,7 +30,7 @@ export async function Shell({ session, surface, children }: { session: Session; 
           <nav className="app-surfaces" aria-label="Surfaces">
             {surfaces.map((s) => <Link key={s} href={SURFACE_HOME[s]} aria-current={s === surface ? "page" : undefined}>{SURFACE_LABEL[s]}</Link>)}
           </nav>) : undefined}
-        user={session.user ? { name: session.user.name, extra: <Link className="app-switch" href="/signin">Switch</Link> } : undefined} />
+        user={session.user ? { name: session.user.name, extra: oidcOn() ? <a className="app-switch" href="/auth/signout">Sign out</a> : <Link className="app-switch" href="/signin">Switch</Link> } : undefined} />
       <ShellMain>{children}</ShellMain>
       <ShellFooter left="Open Grantmaking" right={session.funderName} />
     </>

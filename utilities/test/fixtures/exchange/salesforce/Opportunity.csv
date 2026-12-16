@@ -1,0 +1,7 @@
+Id,Name,AccountId,ContactId,StageName,Amount,CloseDate,Program__c,Grant_Start__c,Grant_End__c,Description
+006G1,Harbor Literacy 2024 general support,001A1,003C1,Closed Won,50000,2024-03-15,Health Access,2024-04-01,2025-03-31,General operating support
+006G2,Mesa Youth Orchestra summer program,001A2,003C2,Closed Won,25000,2024-05-01,Health Access,2024-06-01,2024-12-31,Summer program for 120 students
+006G3,Clearwater river monitoring,001A3,003C3,Closed,40000,2025-01-20,Health Access,2025-02-01,2026-01-31,Volunteer water-quality monitoring
+006G4,Northside Food Collective expansion,001A4,003C4,Proposal,60000,2026-11-30,Health Access,,,Second distribution site
+006G5,Prairie Health inquiry,001A5,003C5,Prospecting,,2027-02-01,Health Access,,,Rural telehealth pilot
+006G6,Harbor Literacy 2025 renewal,001A1,003C6,Closed Won,55000,2025-03-10,Health Access,2025-04-01,2026-03-31,Renewal of general support

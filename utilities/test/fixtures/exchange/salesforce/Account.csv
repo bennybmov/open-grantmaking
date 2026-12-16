@@ -1,0 +1,6 @@
+Id,Name,Type,BillingCity,BillingState,Website,EIN__c
+001A1,Harbor Literacy Project,Grantee,Portland,ME,https://harborliteracy.example.org,
+001A2,Mesa Youth Orchestra,Grantee,Tucson,AZ,https://mesayouth.example.org,
+001A3,Clearwater Watershed Alliance,Grantee,Boise,ID,,
+001A4,Northside Food Collective,Grantee,Milwaukee,WI,https://northsidefood.example.org,
+001A5,Prairie Health Clinic,Applicant,Topeka,KS,,

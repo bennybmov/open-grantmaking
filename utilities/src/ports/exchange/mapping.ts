@@ -7,6 +7,8 @@
 //   "program": {"link": "Strategic Areas", "lookup": {"table": "Strategic Areas", "field": "Name"}}   resolve a link to a name
 //   "country": {"default": "US"}                                    a constant
 // For a flat CSV every object reads the same row, so links are implicit: the row's organization, contact and grant belong together.
+// For related CSV files, each object names its file in "table" and its own id column in "id", and links name the column
+// holding the other object's id, such as "organization": {"link": "AccountId"}. See mappings/salesforce-csv.json.
 import { readFileSync } from "node:fs";
 
 export type ValueSpec = string | {
@@ -15,7 +17,7 @@ export type ValueSpec = string | {
 };
 
 export type ObjectSpec = {
-  table?: string;            // Airtable table name (Airtable sources only)
+  table?: string;            // Airtable: the table name. CSV: the file in the --file folder holding this object, such as "Account.csv"
   id?: ValueSpec;            // the source's own id for the row; Airtable uses the record id when omitted
   when?: string;             // only rows where this column has a value produce this object
   fields: Record<string, ValueSpec>;

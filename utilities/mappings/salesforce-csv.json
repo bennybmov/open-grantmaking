@@ -1,0 +1,127 @@
+{
+  "source": "salesforce-csv",
+  "description": "Salesforce's related CSV exports (Setup > Data Export, or a report per object), one file per object, in one folder. Run with --file imports/. Copy it, then match the file names, custom field names (ending __c) and stage names to your org. Payments are often a custom object or Nonprofit Success Pack's npe01__OppPayment__c; point the disbursements file and columns at yours.",
+  "reader": {
+    "type": "csv"
+  },
+  "dateFormat": "ISO",
+  "defaults": {
+    "country": "US",
+    "budgetCategory": "general_operating"
+  },
+  "organizations": {
+    "table": "Account.csv",
+    "id": "Id",
+    "fields": {
+      "name": "Name",
+      "ein": "EIN__c",
+      "website": "Website",
+      "city": "BillingCity",
+      "state_or_region": "BillingState",
+      "country": {
+        "column": "BillingCountry",
+        "default": "US"
+      },
+      "type": {
+        "default": "nonprofit"
+      }
+    }
+  },
+  "contacts": {
+    "table": "Contact.csv",
+    "id": "Id",
+    "role": "primary_contact",
+    "fields": {
+      "organization": {
+        "link": "AccountId"
+      },
+      "first_name": "FirstName",
+      "last_name": "LastName",
+      "title": "Title",
+      "email": "Email",
+      "phone": "Phone"
+    }
+  },
+  "engagements": {
+    "table": "Opportunity.csv",
+    "id": "Id",
+    "fields": {
+      "organization": {
+        "link": "AccountId"
+      },
+      "contact": {
+        "link": "ContactId"
+      },
+      "project_title": "Name",
+      "purpose": "Description",
+      "program": "Program__c",
+      "stage": {
+        "column": "StageName",
+        "values": {
+          "Prospecting": "idea",
+          "Qualification": "idea",
+          "Invited": "invited",
+          "Proposal": "under_review",
+          "Needs Analysis": "under_review",
+          "Pending": "decision_pending",
+          "Closed Won": "active",
+          "Closed Lost": "declined",
+          "Withdrawn": "withdrawn",
+          "Closed": "complete"
+        }
+      },
+      "stage_date": {
+        "column": "CloseDate",
+        "type": "date"
+      },
+      "awarded_amount": {
+        "column": "Amount",
+        "type": "money"
+      },
+      "approved_date": {
+        "column": "CloseDate",
+        "type": "date"
+      },
+      "start_date": {
+        "column": "Grant_Start__c",
+        "type": "date"
+      },
+      "end_date": {
+        "column": "Grant_End__c",
+        "type": "date"
+      }
+    }
+  },
+  "disbursements": [
+    {
+      "table": "Disbursement.csv",
+      "id": "Id",
+      "fields": {
+        "engagement": {
+          "link": "Opportunity__c"
+        },
+        "amount": {
+          "column": "Amount__c",
+          "type": "money"
+        },
+        "scheduled_date": {
+          "column": "Scheduled_Date__c",
+          "type": "date"
+        },
+        "paid_date": {
+          "column": "Paid_Date__c",
+          "type": "date"
+        },
+        "status": {
+          "column": "Status__c",
+          "values": {
+            "Paid": "paid",
+            "Scheduled": "planned",
+            "Pending": "pending_approval",
+            "Cancelled": "canceled"
+          }
+        }
+      }
+    }
+  ]
+}

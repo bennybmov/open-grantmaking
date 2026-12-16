@@ -4,7 +4,6 @@
 #   utilities/test/communications.sh
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-export PATH="$HOME/.nvm/versions/node/v24.13.1/bin:$PATH"
 export FIXTURES="$here/test/fixtures/communications"
 DB=gm_comms_example
 export DATABASE_URL="postgres:///$DB"

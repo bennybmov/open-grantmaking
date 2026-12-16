@@ -215,7 +215,8 @@ for t in spec["objects"]:
         if f.get("description"): post.append(f"comment on column {tn}.{cn} is {q(f['description'])};")
     cols += ["  custom jsonb not null default '{}'", "  created_at timestamptz not null default now()", "  updated_at timestamptz not null default now()"]
     cols += [f"  check ({c})" for c in CHECKS.get(tn, [])]
-    cols += [f"  unique nulls not distinct ({u})" for u in UNIQUE.get(tn, [])]
+    # A single-column key is unique when set (many invited Users have no sign-in subject yet); composite keys treat nulls as equal.
+    cols += [f"  unique ({u})" if "," not in u else f"  unique nulls not distinct ({u})" for u in UNIQUE.get(tn, [])]
     out.append(f"create table {tn} (\n" + ",\n".join(cols) + "\n);")
     out.append(f"comment on table {tn} is {q(t['row'] + '. ' + t['why'])};")
     if any(snake(f["name"]) == "external_key" for f in t["fields"]):

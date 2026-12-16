@@ -6,7 +6,38 @@ import { row, rows } from "@/lib/db";
 import { day, money } from "@/lib/format";
 import { requireSurface } from "@/lib/session";
 import { lists, words } from "@/lib/words";
-import { addReview, buildSchedule, closeGrant, completeTask, generateDocument, logActivity, moveStage } from "../_lib/actions";
+import type { ReactNode } from "react";
+import { addAgreement, addDocument, addGrantPerson, addMilestone, addPayment, addReport, addReview, assignReviewer, buildSchedule, closeGrant, completeTask,
+  generateDocument, logActivity, moveStage, signAgreement, updateGrant } from "../_lib/actions";
+
+// A small form folded under a section: hidden code and return path, then the fields.
+function Add({ label, action, code, back, children }: { label: string; action: (f: FormData) => Promise<void>; code: string; back: string; children: ReactNode }) {
+  return (
+    <details className="govuk-details" style={{ marginTop: 12 }}>
+      <summary className="govuk-details__summary"><span className="govuk-details__summary-text">{label}</span></summary>
+      <div className="govuk-details__text">
+        <form action={action}>
+          <input type="hidden" name="code" value={code} /><input type="hidden" name="back" value={back} />
+          {children}
+        </form>
+      </div>
+    </details>
+  );
+}
+let seq = 0;
+function In({ label, name, type = "text", value, width, required }: { label: string; name: string; type?: string; value?: string | number | null; width?: string; required?: boolean }) {
+  const id = `g-${name}-${++seq}`;
+  return <div className="govuk-form-group"><label className="govuk-label" htmlFor={id}>{label}</label>
+    <input className={`govuk-input${width ? ` govuk-input--width-${width}` : ""}`} id={id} name={name} type={type} defaultValue={value ?? undefined} required={required} /></div>;
+}
+function Pick({ label, name, options, value, blank }: { label: string; name: string; options: [string, string][]; value?: string | null; blank?: string }) {
+  const id = `g-${name}-${++seq}`;
+  return <div className="govuk-form-group"><label className="govuk-label" htmlFor={id}>{label}</label>
+    <select className="govuk-select" id={id} name={name} defaultValue={value ?? ""}>
+      {blank !== undefined && <option value="">{blank}</option>}
+      {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+    </select></div>;
+}
 import { PaymentActions, ReportActions } from "../_components/row-actions";
 
 export default async function Grant({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<Record<string, string>> }) {
@@ -14,7 +45,9 @@ export default async function Grant({ params, searchParams }: { params: Promise<
   const { code } = await params;
   const sp = await searchParams;
   const f = s.funder, w = await words(f);
-  const g = await row(f, `select s.*, e.stage as stage_value, e.purpose, e.close_reason as close_value from engagement_summary s join engagements e on e.id = s.id where s.grant_code = $1`, [code]);
+  const g = await row(f, `select s.*, e.stage as stage_value, e.purpose, e.close_reason as close_value, e.grant_type as grant_type_value, e.reporting_cadence as cadence_value,
+                                 e.start_date as start_value, e.end_date as end_value
+                          from engagement_summary s join engagements e on e.id = s.id where s.grant_code = $1`, [code]);
   if (!g) notFound();
   const id = g.id, cur = g.currency, back = `/staff/grants/${code}`;
 
@@ -32,7 +65,7 @@ export default async function Grant({ params, searchParams }: { params: Promise<
   const reviews = await rows(f, "select * from review_facts where engagement_id = $1 order by requested_date nulls last, type", [id]);
   const scores = await rows(f, `select sc.review_id, label('review_scores.criterion', sc.criterion) as criterion, sc.score, sc.max_score from review_scores sc
                                 join reviews v on v.id = sc.review_id where v.engagement_id = $1`, [id]);
-  const agreements = await rows(f, `select a.name, label('agreements.type', a.type) as type, a.status, label('agreements.status', a.status) as status_label,
+  const agreements = await rows(f, `select a.id, a.name, label('agreements.type', a.type) as type, a.status, label('agreements.status', a.status) as status_label,
                                     a.effective_date, a.executed_date, a.expiration_date, label('agreements.amendment_type', a.amendment_type) as amendment
                                     from agreements a where a.engagement_id = $1 order by a.effective_date nulls last`, [id]);
   const payments = await rows(f, `select d.*, x.status as status_value from disbursement_facts d join disbursements x on x.id = d.id
@@ -72,7 +105,12 @@ export default async function Grant({ params, searchParams }: { params: Promise<
   }));
   if (!onPath) chevron.splice(reached + 1, g.stage_value === "paused" ? 0 : chevron.length, { name: g.stage, state: "blocked" });
   const staff = await rows(f, "select id, name from contact_summary where relationship = 'Staff' order by name");
-  const l = await lists(f, "reviews.outcome", "reviews.step", "engagements.close_reason");
+  const l = await lists(f, "reviews.outcome", "reviews.step", "engagements.close_reason", "engagements.grant_type", "engagements.reporting_cadence", "roles.role",
+    "agreements.type", "disbursements.type", "reports.type", "milestones.type", "documents.type");
+  const contacts = await rows(f, "select id, name, coalesce(email, '') as email from contacts order by name");
+  const reviewers = await rows(f, `select distinct u.id, u.name from users u join user_access_roles a on a.user_id = u.id
+                                   where a.access_role = 'reviewer' and (a.end_date is null or a.end_date >= current_date) and u.status in ('active', 'invited') order by u.name`);
+  const payOptions: [string, string][] = payments.filter((p) => !["paid", "canceled", "voided"].includes(p.status_value)).map((p) => [p.id, `${p.name} (${money(p.amount, cur)})`]);
   const outcomes = (keep: string[]) => (l["reviews.outcome"] ?? []).filter(([v]) => keep.includes(v));
 
   return (
@@ -110,6 +148,20 @@ export default async function Grant({ params, searchParams }: { params: Promise<
             ["Closed", g.closed_date ? `${day(g.closed_date)}${g.close_reason ? `, ${g.close_reason}` : ""}` : null],
             ["Owners", g.owners],
           ]} />
+          <Add label="Edit details" action={updateGrant} code={code} back={back}>
+            <In label="Title" name="title" value={g.project_title} required />
+            <div className="govuk-form-group"><label className="govuk-label" htmlFor="g-purpose">Purpose</label>
+              <textarea className="govuk-textarea" id="g-purpose" name="purpose" rows={2} defaultValue={g.purpose ?? ""} /></div>
+            <div className="inline-form">
+              <In label="Starts" name="start_date" type="date" value={g.start_value} />
+              <In label="Ends" name="end_date" type="date" value={g.end_value} />
+            </div>
+            <div className="inline-form">
+              <Pick label="Grant type" name="grant_type" options={l["engagements.grant_type"] ?? []} value={g.grant_type_value} blank="Not set" />
+              <Pick label="Reporting" name="reporting_cadence" options={l["engagements.reporting_cadence"] ?? []} value={g.cadence_value} blank="Not set" />
+            </div>
+            <Submit>Save details</Submit>
+          </Add>
         </div>
         <aside className="cds-record__rail">
           {g.next_step && <NextStep title="Next step"><p className="govuk-body">{g.next_step}</p></NextStep>}
@@ -197,6 +249,20 @@ export default async function Grant({ params, searchParams }: { params: Promise<
           <Table head={[w.organization.one, "Part", "Amount", "Notes"]} numeric={[2]}
             rows={parties.map((p) => [p.name, p.role, money(p.amount, cur), p.notes ?? ""])} />
         </>}
+        <Add label="Add someone to this grant" action={addGrantPerson} code={code} back={`${back}#people`}>
+          <Pick label="Someone already here" name="contact" options={contacts.map((c) => [c.id, c.email ? `${c.name} (${c.email})` : c.name])} blank="No, a new person" />
+          <div className="inline-form">
+            <In label="Or a new person: name" name="name" />
+            <In label="Email" name="email" type="email" />
+          </div>
+          <div className="inline-form">
+            <Pick label="Role on the grant" name="role" options={l["roles.role"] ?? []} value="signatory" />
+            <In label="Title" name="title" width="10" />
+          </div>
+          <div className="govuk-checkboxes__item" style={{ marginBottom: 16 }}><input className="govuk-checkboxes__input" id="g-primary" name="primary" type="checkbox" />
+            <label className="govuk-label govuk-checkboxes__label" htmlFor="g-primary">Primary contact for this role</label></div>
+          <Submit>Add</Submit>
+        </Add>
       </Section>
 
       <Section title="Budget" id="budget">
@@ -215,12 +281,42 @@ export default async function Grant({ params, searchParams }: { params: Promise<
               v.outcome ? <Tag key="o" value={v.outcome.toLowerCase().replace(/ /g, "_")} label={v.outcome} /> : v.is_outstanding ? <Tag key="o" value="pending" label="Outstanding" /> : "",
               v.total_score !== null ? `${v.total_score}/${v.max_score}` : "", money(v.recommended_amount, cur), day(v.completed_date)];
           })} />
+        {reviewers.length ? (
+          <Add label="Ask a reviewer for an expert review" action={assignReviewer} code={code} back={`${back}#reviews`}>
+            <div className="inline-form">
+              <Pick label="Reviewer" name="reviewer" options={reviewers.map((r) => [r.id, r.name])} />
+              <In label="Due" name="due_date" type="date" />
+            </div>
+            <Submit>Assign</Submit>
+          </Add>
+        ) : <p className="govuk-body muted">To ask for expert reviews, give someone Reviewer access from their page under People.</p>}
       </Section>
 
       <Section title="Agreements" id="agreements">
-        <Table head={["Agreement", "Type", "Status", "Effective", "Executed", "Expires"]} empty="No agreements yet."
+        <Table head={["Agreement", "Type", "Status", "Effective", "Executed", "Expires", ""]} empty="No agreements yet. Draft one above, or add one signed elsewhere."
           rows={agreements.map((a) => [a.name, a.amendment ? `${a.type} (${a.amendment})` : a.type, <Tag key="s" value={a.status} label={a.status_label} />,
-            day(a.effective_date), day(a.executed_date), day(a.expiration_date)])} />
+            day(a.effective_date), day(a.executed_date), day(a.expiration_date),
+            ["drafting", "sent"].includes(a.status) ? (
+              <details key="sign" className="govuk-details" style={{ marginBottom: 0 }}>
+                <summary className="govuk-details__summary"><span className="govuk-details__summary-text">Record signed</span></summary>
+                <div className="govuk-details__text">
+                  <form action={signAgreement}>
+                    <input type="hidden" name="id" value={a.id} /><input type="hidden" name="back" value={`${back}#agreements`} />
+                    <In label="Signed on" name="executed_date" type="date" value={new Date().toISOString().slice(0, 10)} />
+                    <In label="Link to the signed copy (optional)" name="link" type="url" />
+                    <Submit>Record signed</Submit>
+                  </form>
+                </div>
+              </details>) : ""])} />
+        <Add label="Add an agreement" action={addAgreement} code={code} back={`${back}#agreements`}>
+          <In label="Name" name="name" value={`${g.project_title} agreement`} />
+          <div className="inline-form">
+            <Pick label="Type" name="type" options={l["agreements.type"] ?? []} value="grant_agreement" />
+            <In label="Effective" name="effective_date" type="date" value={g.start_value} />
+            <In label="Expires" name="expiration_date" type="date" value={g.end_value} />
+          </div>
+          <Submit>Add agreement</Submit>
+        </Add>
       </Section>
 
       <Section title={w.disbursement.many} id="payments">
@@ -228,6 +324,15 @@ export default async function Grant({ params, searchParams }: { params: Promise<
           rows={payments.map((p) => [p.name, p.type, money(p.amount, cur), day(p.scheduled_date), day(p.paid_date),
             p.waiting_on_reports ? <span key="s" className="gate">{`Waiting on ${p.waiting_on_reports}`}</span> : <Tag key="s" value={p.status_value} label={p.status} />,
             <PaymentActions key="a" id={p.id} status={p.status_value} back={`${back}#payments`} />])} />
+        <Add label={`Add a ${w.disbursement.one.toLowerCase()} by hand`} action={addPayment} code={code} back={`${back}#payments`}>
+          <div className="inline-form">
+            <In label="Name" name="name" width="10" />
+            <In label="Amount" name="amount" width="10" required />
+            <In label="Scheduled" name="scheduled_date" type="date" />
+            <Pick label="Type" name="type" options={l["disbursements.type"] ?? []} value="cash" />
+          </div>
+          <Submit>Add</Submit>
+        </Add>
       </Section>
 
       <Section title={w.report.many} id="reports">
@@ -236,6 +341,19 @@ export default async function Grant({ params, searchParams }: { params: Promise<
             r.period_start_date ? `${day(r.period_start_date)} to ${day(r.period_end_date)}` : "", day(r.due_date), day(r.submitted_date),
             r.days_overdue > 0 ? <Tag key="s" value="overdue" label={`${r.days_overdue} days overdue`} /> : <Tag key="s" value={r.status_value} label={r.status} />,
             <ReportActions key="a" id={r.id} status={r.status_value} back={`${back}#reports`} />])} />
+        <Add label={`Add a ${w.report.one.toLowerCase()} by hand`} action={addReport} code={code} back={`${back}#reports`}>
+          <div className="inline-form">
+            <In label="Name" name="name" width="10" />
+            <Pick label="Type" name="type" options={l["reports.type"] ?? []} value="annual" />
+            <In label="Due" name="due_date" type="date" required />
+          </div>
+          <div className="inline-form">
+            <In label="Period from" name="period_start_date" type="date" />
+            <In label="Period to" name="period_end_date" type="date" />
+            <Pick label={`Releases ${w.disbursement.one.toLowerCase()}`} name="releases" options={payOptions} blank="None" />
+          </div>
+          <Submit>Add</Submit>
+        </Add>
       </Section>
 
       <Section title="Milestones" id="milestones">
@@ -245,6 +363,17 @@ export default async function Grant({ params, searchParams }: { params: Promise<
             m.latest_value !== null ? `${m.latest_value} ${m.unit ?? ""}` : "",
             m.is_achieved ? <Tag key="p" value="accepted" label="Achieved" /> : m.progress ? <Tag key="p" value="received" label={`${m.progress}${m.percent_complete !== null ? ` ${m.percent_complete}%` : ""}`} /> : m.status,
             day(m.target_date)])} />
+        <Add label="Add a milestone" action={addMilestone} code={code} back={`${back}#milestones`}>
+          <In label="Name" name="name" required />
+          <div className="inline-form">
+            <Pick label="Type" name="type" options={l["milestones.type"] ?? []} value="deliverable" />
+            <In label="Target date" name="target_date" type="date" />
+            <In label="Target value" name="target_value" width="5" />
+            <In label="Unit" name="unit" width="10" />
+          </div>
+          <Pick label={`Releases ${w.disbursement.one.toLowerCase()}`} name="releases" options={payOptions} blank="None" />
+          <Submit>Add</Submit>
+        </Add>
       </Section>
 
       <Section title="Activity" id="activity">
@@ -273,6 +402,16 @@ export default async function Grant({ params, searchParams }: { params: Promise<
         <Table head={["Document", "Type", "Status", "Dated", "Expires"]} empty="No documents."
           rows={documents.map((d) => [d.link ? <a key="l" className="govuk-link" href={d.link} target="_blank" rel="noreferrer">{d.name}</a> : d.name, d.type,
             <Tag key="s" value={d.status} label={d.status_label} />, day(d.document_date), day(d.expiration_date)])} />
+        <Add label="Add a document" action={addDocument} code={code} back={`${back}#documents`}>
+          <In label="Name" name="name" required />
+          <In label="Link to the file (Drive, SharePoint, Box or any address)" name="link" type="url" required />
+          <div className="inline-form">
+            <Pick label="Type" name="type" options={l["documents.type"] ?? []} value="other" />
+            <In label="Dated" name="document_date" type="date" />
+            <In label="Expires" name="expiration_date" type="date" />
+          </div>
+          <Submit>Add</Submit>
+        </Add>
       </Section>
 
       <Section title="Classification" id="codes">

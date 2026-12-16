@@ -1,14 +1,15 @@
 // One strategic area or application program: its terms, its grants, and for an area its budgets and indicators.
 import { notFound } from "next/navigation";
-import { A, PageHead, Section, Summary, Table, Tag } from "@/components/ui";
+import { A, Notice, PageHead, Section, Submit, Summary, Table, Tag } from "@/components/ui";
 import { row, rows } from "@/lib/db";
 import { day, money, tone } from "@/lib/format";
 import { requireSurface } from "@/lib/session";
-import { words } from "@/lib/words";
+import { lists, words } from "@/lib/words";
+import { text, write } from "../../admin/_lib/act";
 
-export default async function StrategyItem({ params }: { params: Promise<{ id: string }> }) {
+export default async function StrategyItem({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string>> }) {
   const s = await requireSurface("staff");
-  const { id } = await params, f = s.funder, w = await words(f);
+  const { id } = await params, sp = await searchParams, f = s.funder, w = await words(f);
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const area = await row(f,
     `select a.*, label('strategic_areas.type', a.type) as type_label, label('strategic_areas.status', a.status) as status_label, c.name as owner, pa.id as parent_id, pa.name as parent
@@ -31,14 +32,30 @@ export default async function StrategyItem({ params }: { params: Promise<{ id: s
   );
 
   if (program) {
+    const st = await lists(f, "application_programs.status");
+    async function saveProgram(form: FormData) {
+      "use server";
+      await write(`/staff/strategy/${id}`, "Saved.", (c) => c.query(
+        "update application_programs set status = $2, opens_date = $3, closes_date = $4, decision_date = $5 where id = $1",
+        [id, text(form, "status"), text(form, "opens"), text(form, "closes"), text(form, "decision")]));
+    }
     const stages = await rows(f, `select r.stage_order, r.stage_name, r.mode, r.reviewers_per_application, r.is_blind from review_process r where r.key = $1 order by r.stage_order`, [program.review_process]);
     return (
       <>
         <PageHead title={program.name} caption={w.application_program.one} />
+        <Notice sp={sp} />
         <Summary items={[[w.strategic_area.one, <A key="a" href={`/staff/strategy/${program.area_id}`}>{program.area}</A>],
           ["Status", program.status_label], ["Opens", day(program.opens_date)], ["Closes", day(program.closes_date)], ["Decision", day(program.decision_date)],
           ["Award range", `${money(program.minimum_award_amount)} to ${money(program.maximum_award_amount)}`], ["Application form", program.application_form],
           ["Application link", program.application_link ? <a className="govuk-link" href={program.application_link}>{program.application_link}</a> : null]]} />
+        <form action={saveProgram} className="inline-form" style={{ margin: "16px 0" }}>
+          <div className="govuk-form-group"><label className="govuk-label" htmlFor="p-status">Status</label>
+            <select className="govuk-select" id="p-status" name="status" defaultValue={program.status}>{(st["application_programs.status"] ?? []).map(([v, lab]) => <option key={v} value={v}>{lab}</option>)}</select></div>
+          <div className="govuk-form-group"><label className="govuk-label" htmlFor="p-opens">Opens</label><input className="govuk-input" type="date" id="p-opens" name="opens" defaultValue={program.opens_date ?? ""} /></div>
+          <div className="govuk-form-group"><label className="govuk-label" htmlFor="p-closes">Closes</label><input className="govuk-input" type="date" id="p-closes" name="closes" defaultValue={program.closes_date ?? ""} /></div>
+          <div className="govuk-form-group"><label className="govuk-label" htmlFor="p-decision">Decisions by</label><input className="govuk-input" type="date" id="p-decision" name="decision" defaultValue={program.decision_date ?? ""} /></div>
+          <Submit secondary>Save</Submit>
+        </form>
         <Section title="Review process">
           <Table head={["Order", "Stage", "Mode", "Reviewers each", "Blind"]} empty="No review process set."
             rows={stages.map((r) => [r.stage_order, r.stage_name, r.mode, r.reviewers_per_application ?? "", r.is_blind ? "Yes" : "No"])} />

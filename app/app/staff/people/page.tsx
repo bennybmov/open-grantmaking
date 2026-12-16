@@ -17,7 +17,7 @@ export default async function People({ searchParams }: { searchParams: Promise<R
        and ($2 = '' or relationship = $2) order by name`, [q, sp.rel ?? ""]);
   return (
     <>
-      <PageHead title={w.contact.many} />
+      <PageHead title={w.contact.many} actions={<A href="/staff/people/new">{`Add ${w.contact.one.toLowerCase()}`}</A>} />
       <form className="filters" method="get">
         <div className="govuk-form-group"><label className="govuk-label" htmlFor="q">Name, email or employer</label>
           <input className="govuk-input govuk-input--width-20" id="q" name="q" defaultValue={q} /></div>

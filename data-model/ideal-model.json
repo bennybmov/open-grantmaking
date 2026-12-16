@@ -2965,22 +2965,22 @@
     {
       "name": "Funder team",
       "contributes": "Judgment",
-      "text": "The only full users. They decide stages, rationale, ownership, approvals and money; everything below judgment is captured or derived for them."
+      "text": "The only full users. They decide stages, approvals and money, and record why. The system captures or works out the rest."
     },
     {
       "name": "Applicants and grantees",
       "contributes": "Evidence",
-      "text": "They meet the system only through the portal and contribute evidence: applications, budgets, reports and milestone updates. Never stage moves, never money."
+      "text": "They use the portal only. They send applications, budgets, reports and milestone updates. They can't move a stage or touch money."
     },
     {
       "name": "Reviewers, advisors and referrers",
       "contributes": "Sourcing and counsel",
-      "text": "The network that opens the funder's doors. Their scores, counsel and referrals are credited whether or not they ever sign in."
+      "text": "The people who bring the funder opportunities and advice. Their scores, counsel and referrals are credited whether or not they sign in."
     },
     {
       "name": "Machines",
       "contributes": "Proposals",
-      "text": "AI and connections read and act only under an identified principal and the application's permissions. They propose; people accept."
+      "text": "AI and connections act as a named user, within that user's permissions. They propose changes and people accept them."
     }
   ],
   "userTypes": [
@@ -2997,43 +2997,43 @@
       ],
       "stories": [
         {
-          "want": "turn an inquiry, referral or forwarded thread into an organization and an Idea-stage grant in one step",
-          "soThat": "intake costs one deliberate act instead of an evening of data entry",
+          "want": "to turn an inquiry, referral or forwarded thread into an organization and an Idea-stage grant in one step",
+          "soThat": "intake is one step",
           "stream": "Grantmaking"
         },
         {
           "want": "email threads with a grantee filed to the grant automatically",
-          "soThat": "meeting prep is reading a timeline, not rebuilding one",
+          "soThat": "I can prep for a meeting from the grant's history",
           "stream": "Grantmaking"
         },
         {
           "want": "stalled grants and overdue work surfaced to me",
-          "soThat": "nothing I own goes quiet because I was busy",
+          "soThat": "I follow up on time",
           "stream": "Grantmaking"
         },
         {
           "want": "each stage move gated by visible checks and recorded with who moved it and why",
-          "soThat": "the reasoning behind any grant, made, paused or declined, is still on the record a year from now",
+          "soThat": "the reason for any decision is on record later",
           "stream": "Grantmaking"
         },
         {
           "want": "a submitted report shown beside the milestones and budget agreed at award",
-          "soThat": "accepting it is a comparison, not an archaeology project",
+          "soThat": "I can check it against what was agreed",
           "stream": "Report submission"
         },
         {
           "want": "the payment and report schedule built from the grant's terms when it is approved",
-          "soThat": "obligations on both sides exist from day one instead of from memory",
+          "soThat": "both sides know what's owed from day one",
           "stream": "Payment release"
         },
         {
           "want": "to take a program idea from a thesis to a budgeted strategic area with an open call, form and review process",
-          "soThat": "everything about a new program lives on one record when it opens",
+          "soThat": "a new program opens with everything it needs",
           "stream": "Program strategizing"
         },
         {
           "want": "the full history of who referred whom, what was promised, and what changed and why kept in the system",
-          "soThat": "turnover costs the funder nothing it can't recover",
+          "soThat": "nothing is lost when staff leave",
           "stream": "Grantmaking"
         }
       ]
@@ -3056,7 +3056,7 @@
         },
         {
           "want": "a payment held until the report it depends on is accepted",
-          "soThat": "money never goes out ahead of the evidence it was promised against",
+          "soThat": "no payment goes out before the report it depends on",
           "stream": "Payment release"
         },
         {
@@ -3107,7 +3107,7 @@
     {
       "name": "Administrator",
       "group": "Funder team",
-      "who": "The person who sets up and runs the funder's instance, working with Claude Code or Codex",
+      "who": "The person who sets up and runs the funder's instance, working with an AI coding tool",
       "work": "Configure words, lists, stages, forms, messages, access, connections and deployment",
       "boundary": "Administrative access is explicit; being listed as a contact grants no access",
       "surface": "Staff workspace, Admin",
@@ -3132,7 +3132,7 @@
         },
         {
           "want": "to switch on connections to our Google or Microsoft, accounting and e-signature tools, with secrets kept out of the database",
-          "soThat": "our tools work together without exposing credentials",
+          "soThat": "our tools work together and credentials stay safe",
           "stream": "Running the system"
         },
         {
@@ -3198,7 +3198,7 @@
         },
         {
           "want": "every report on my grant, past, open and expected, each with its due date, in one place",
-          "soThat": "I'm never surprised by a deadline or unsure what is owed",
+          "soThat": "I always know what's owed and when",
           "stream": "Report submission"
         },
         {
@@ -3208,12 +3208,12 @@
         },
         {
           "want": "to report against the milestones as they were agreed",
-          "soThat": "my update starts from shared truth, not a negotiation about what was promised",
+          "soThat": "we both work from what was agreed",
           "stream": "Report submission"
         },
         {
           "want": "accepted submissions locked, with corrections as new versions",
-          "soThat": "what I reported, and when, is protected for me as much as for the funder",
+          "soThat": "what I reported, and when, can't change later",
           "stream": "Report submission"
         },
         {
@@ -3233,7 +3233,7 @@
       "group": "Reviewers, advisors and referrers",
       "who": "Staff, peers or outside experts asked to assess a proposal",
       "work": "Read an assigned proposal and submit a review",
-      "boundary": "Assignment, confidentiality acceptance and conflict disposition govern access",
+      "boundary": "Sees a proposal only once assigned, after accepting confidentiality and declaring conflicts",
       "surface": "Reviews",
       "accessRoles": [
         "Reviewer"
@@ -3246,7 +3246,7 @@
         },
         {
           "want": "to see only the proposals assigned to me, after I declare any conflict",
-          "soThat": "my access is clean and defensible",
+          "soThat": "I only see what I should",
           "stream": "Grantee application"
         },
         {
@@ -3256,7 +3256,7 @@
         },
         {
           "want": "my reviews kept as scored records",
-          "soThat": "my contribution is remembered when I'm asked again",
+          "soThat": "my work is on record",
           "stream": "Grantmaking"
         }
       ]
@@ -3264,7 +3264,7 @@
     {
       "name": "Ongoing advisor",
       "group": "Reviewers, advisors and referrers",
-      "who": "A trustee, donor advisor or expert who stays close to grants already in flight",
+      "who": "A trustee, donor advisor or expert who follows grants that are already running",
       "work": "Follow approved progress and give counsel",
       "boundary": "Separate from proposal review; no automatic access to grantee narratives or money",
       "surface": "Advisors",
@@ -3274,17 +3274,17 @@
       "stories": [
         {
           "want": "to be invited to a specific grant",
-          "soThat": "my access is always an explicit act, never a side effect of a link in the database",
+          "soThat": "I only see grants I was invited to",
           "stream": "Grantmaking"
         },
         {
           "want": "to see milestone status, the reporting calendar and whether reports were accepted for the grants I support",
-          "soThat": "I can stay useful without emailing for updates",
+          "soThat": "I can keep up without asking for updates",
           "stream": "Report submission"
         },
         {
           "want": "my counsel logged as activities on the grant",
-          "soThat": "the relationship is kept up, not rediscovered when I'm needed",
+          "soThat": "staff know what I've advised",
           "stream": "Grantmaking"
         }
       ]
@@ -3300,7 +3300,7 @@
       "stories": [
         {
           "want": "the opportunities I send credited to me automatically",
-          "soThat": "my sourcing record exists without my filing anything",
+          "soThat": "I don't have to log anything",
           "stream": "Grantmaking"
         },
         {
@@ -3313,9 +3313,9 @@
     {
       "name": "AI or integration client",
       "group": "Machines",
-      "who": "Claude working for a signed-in person, and each switched-on connection",
+      "who": "An AI assistant working for a signed-in person, and each switched-on connection",
       "work": "Read or perform explicitly allowed actions",
-      "boundary": "Acts under an identified principal; never bypasses the application's permissions, never creates organizations or moves stages or money on its own",
+      "boundary": "Acts as a named user, within that user's permissions. Never creates organizations or moves stages or money on its own",
       "surface": "Every surface, through the person's permissions",
       "accessRoles": [
         "The person's own role",
@@ -3324,12 +3324,12 @@
       "stories": [
         {
           "want": "to answer questions and update records for the person I work for, within their permissions, with every change audited",
-          "soThat": "nobody needs a technical intermediary",
+          "soThat": "people can work through their AI assistant",
           "stream": "Grantmaking"
         },
         {
           "want": "to bring outside data in as findings for a person to accept",
-          "soThat": "machines propose and people decide",
+          "soThat": "a person decides what changes",
           "stream": "Grantmaking"
         },
         {

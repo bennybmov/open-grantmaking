@@ -4,7 +4,7 @@
 #   utilities/test/run.sh --live     also live IRS, ProPublica and OFAC data (profiles, checks, funding landscape)
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-export PATH="$HOME/.nvm/versions/node/v24.13.1/bin:$PATH"
+[ "$(node -p 'process.versions.node.split(".")[0]')" -ge 24 ] || { echo "The utilities need Node 24 or newer (see .nvmrc); this is $(node -v)."; exit 1; }
 [ "$("$here/../database/build.sh" 2>&1 | grep -c "ALL CHECKS PASSED")" = 2 ] || { echo "database tests failed"; exit 1; }
 crm() { (cd "$here" && node src/cli.ts "$@"); }
 q() { psql -X -Atq -d "$DB" -c "set search_path = crm" -c "$1" | tail -1; }

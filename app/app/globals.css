@@ -27,9 +27,16 @@
 .filters { display: flex; gap: var(--cds-space-3); flex-wrap: wrap; align-items: flex-end; margin-bottom: var(--cds-space-3); }
 .filters .govuk-form-group { margin-bottom: 0; }
 .gate { background: var(--cds-colour-warning-tint); padding: 2px 8px; border-radius: 4px; font-size: var(--cds-font-size-s); }
-.signin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-.signin-list button { text-align: left; width: 100%; background: var(--cds-colour-white); border: var(--cds-line-width) solid var(--cds-colour-line); border-radius: var(--cds-radius); padding: 12px; cursor: pointer; font: inherit; color: var(--cds-colour-ink); }
-.signin-list button:hover { border-color: var(--cds-colour-brand); background: var(--cds-colour-brand-tint); }
-.signin-list small { display: block; color: var(--cds-colour-ink-secondary); }
 .cds-tag { white-space: nowrap; }
 .section { margin: var(--cds-space-5) 0; }
+
+/* Local sign-in: one row per sample person. */
+.signin-people { list-style: none; margin: 0; padding: 0; border-top: var(--cds-line-width) solid var(--cds-colour-line); }
+.signin-people button { display: grid; grid-template-columns: 40px minmax(160px, 1fr) minmax(160px, 1fr) 2fr; align-items: center; gap: 12px;
+  width: 100%; padding: 10px 8px; border: 0; border-bottom: var(--cds-line-width) solid var(--cds-colour-line); background: none;
+  text-align: left; font: inherit; color: var(--cds-colour-ink); cursor: pointer; }
+.signin-people button:hover, .signin-people button:focus-visible { background: var(--cds-colour-brand-tint); }
+.signin-people__face { font-size: 1.6rem; line-height: 1; }
+.signin-people__type { color: var(--cds-colour-brand); font-weight: var(--cds-font-weight-bold); font-size: var(--cds-font-size-s); }
+.signin-people small { color: var(--cds-colour-ink-secondary); font-size: var(--cds-font-size-s); }
+@media (max-width: 640px) { .signin-people button { grid-template-columns: 40px 1fr; } .signin-people__type, .signin-people small { grid-column: 2; } }

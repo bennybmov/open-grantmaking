@@ -164,7 +164,7 @@ create table engagements (
   updated_at timestamptz not null default now(),
   check (num_nonnulls(organization_id, recipient_contact_id) = 1),
   check (end_date is null or start_date is null or end_date >= start_date),
-  unique nulls not distinct (grant_code)
+  unique (grant_code)
 );
 comment on table engagements is 'One funding opportunity, from first idea to close. The single record the whole system turns around. A request, an application and an award are stages of one Engagement, not separate objects.';
 create unique index on engagements (external_key) where external_key is not null;
@@ -683,7 +683,7 @@ create table users (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   check ((kind = 'person') = (contact_id is not null)),
-  unique nulls not distinct (sign_in_subject)
+  unique (sign_in_subject)
 );
 comment on table users is 'One sign-in identity: a person or a service account. A Contact is who someone is in the funder''s world; a User is how they get in. Access, the audit trail and notifications all hang on the User.';
 create trigger touch before update on users for each row execute function touch();

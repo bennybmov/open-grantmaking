@@ -1,5 +1,5 @@
-// Data Exchange, import: brings organizations, contacts, grants, payments and reports in from a spreadsheet export or
-// an Airtable base through a mapping file. Acts as the "Data Exchange" service account.
+// Data Exchange, import: brings organizations, contacts, grants, payments and reports in from a spreadsheet export (one flat
+// file, or a folder of related files, one per object) or an Airtable base through a mapping file. Acts as the "Data Exchange" service account.
 //  - Matches before it creates: an earlier import's External Key, then EIN, then domain or email, then the exact name.
 //  - Anything ambiguous (a near-identical name, a list value the mapping does not cover, an unknown program, a row that
 //    fails a rule) becomes a pending Finding for a person, and that row is skipped. It never guesses.
@@ -11,6 +11,8 @@ import { type Actor, type Db, all, one } from "../lib/db.ts";
 import { record } from "../lib/findings.ts";
 import { type Mapping, type ObjectSpec, type SourceRow, type ValueSpec, convert, domainOf, normalizeName } from "../ports/exchange/mapping.ts";
 import { readAirtable, readCsv } from "../ports/exchange/readers.ts";
+import { statSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 type Counts = { created: number; matched: number; skipped: number };
 type Plan = { source: string; applied: boolean; organizations: Counts; contacts: Counts; engagements: Counts; disbursements: Counts; reports: Counts;
@@ -31,7 +33,15 @@ export async function runImport(c: Db, svc: Actor, m: Mapping, file: string | un
   const rowsFor = async (spec?: ObjectSpec): Promise<SourceRow[]> => {
     if (!spec) return [];
     if (m.reader.type === "csv") {
-      if (!file) throw new Error("A CSV mapping needs --file");
+      if (!file) throw new Error("A CSV mapping needs --file: one flat CSV, or the folder holding one CSV per object");
+      // Related exports (Salesforce, Fluxx, most systems): each object names its file, and --file is their folder.
+      // Links then work as they do for Airtable: {"link": "AccountId"} finds the organization whose "id" column held that value.
+      if (spec.table) {
+        const path = statSync(file).isDirectory() ? join(file, spec.table) : join(dirname(file), spec.table);
+        if (!tables.has(spec.table)) tables.set(spec.table, readCsv(path));
+        return tables.get(spec.table)!;
+      }
+      if (statSync(file).isDirectory()) throw new Error("This mapping reads one flat CSV: pass the file, not a folder, or name each object's file with \"table\"");
       if (!tables.has("_csv")) tables.set("_csv", readCsv(file));
       return tables.get("_csv")!;
     }
@@ -165,7 +175,9 @@ export async function runImport(c: Db, svc: Actor, m: Mapping, file: string | un
       const orgId = linked(cs, "organization", row, landed.organizations, byRow.organizations);
       if (orgId === null) { plan.contacts.skipped++; landed.contacts.set(sid, null); byRow.contacts.set(row.index, null); continue; }
       await guarded("contact", row, key("contacts", `${sid}:error`), async () => {
-        const name = val(cs, "name", row), email = val(cs, "email", row)?.toLowerCase();
+        // One name column, or first and last name columns, as Salesforce and most CRMs export them.
+        const name = val(cs, "name", row) ?? ([val(cs, "first_name", row), val(cs, "last_name", row)].filter(Boolean).join(" ") || undefined);
+        const email = val(cs, "email", row)?.toLowerCase();
         if (!name) return;
         const match = await one(c, `
           select id from contacts where external_key = $1
@@ -175,7 +187,8 @@ export async function runImport(c: Db, svc: Actor, m: Mapping, file: string | un
         let id = match?.id as string | undefined;
         if (id) plan.contacts.matched++;
         else {
-          const [first, ...last] = String(name).split(" ");
+          const [split1, ...splitRest] = String(name).split(" ");
+          const first = val(cs, "first_name", row) ?? split1, last = val(cs, "last_name", row) ? [val(cs, "last_name", row)] : splitRest;
           id = (await one<{ id: string }>(c,
             `insert into contacts (name, first_name, last_name, email, phone, source, external_key) values ($1, $2, $3, $4, $5, 'import', $6) returning id`,
             [name, first, last.join(" ") || null, email ?? null, val(cs, "phone", row) ?? null, key("contacts", sid)]))!.id;
@@ -284,6 +297,21 @@ export async function runImport(c: Db, svc: Actor, m: Mapping, file: string | un
         });
         if (!ok) plan.reports.skipped++;
       }
+    }
+
+    // A grant imported as complete can't still owe money. The app checks this when a person closes a grant; an import
+    // brings closed grants in as they were, so a mismatch becomes a Finding for a person instead of passing silently.
+    const imported = [...landed.engagements.values()].filter(Boolean) as string[];
+    if (imported.length) {
+      const open = await all<{ id: string; grant_code: string; organization_id: string | null; unpaid: number }>(c,
+        `select e.id, e.grant_code, e.organization_id, count(d.id)::int as unpaid from engagements e
+         join option o on o.list = 'engagements.stage' and o.value = e.stage and o.anchor = 'complete'
+         join disbursements d on d.engagement_id = e.id and d.status not in ('paid', 'canceled', 'voided', 'returned', 'failed')
+         where e.id = any($1::uuid[]) group by e.id`, [imported]);
+      for (const g of open)
+        await flag(key("engagements", `${g.id}:unpaid`), `Imported grant ${g.grant_code} is complete but has unpaid payments`, "import_problem",
+          `${g.unpaid} payment(s) on ${g.grant_code} are not paid, but the grant came in as complete. Mark them paid or cancelled, or reopen the grant.`,
+          g.organization_id, { id: g.grant_code, index: -1, values: {} });
     }
 
     await c.query(apply ? "commit" : "rollback");

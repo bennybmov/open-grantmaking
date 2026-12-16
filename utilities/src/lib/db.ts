@@ -19,9 +19,9 @@ export async function connect(url = process.env.DATABASE_URL ?? "postgres:///gra
 export async function actor(c: Db, who: string): Promise<Actor> {
   const r = await c.query(
     `select u.id, u.name from users u left join contacts ct on ct.id = u.contact_id
-     where u.status = 'active' and (lower(ct.email) = lower($1) or (u.kind = 'service_account' and lower(u.name) = lower($1)))
+     where (u.status = 'active' or (u.status = 'invited' and u.kind = 'person')) and (lower(ct.email) = lower($1) or (u.kind = 'service_account' and lower(u.name) = lower($1)))
      limit 1`, [who]);
-  if (!r.rowCount) throw new Error(`No active user "${who}". Use a person's email or a service account's name.`);
+  if (!r.rowCount) throw new Error(`No active or invited user "${who}". Use a person's email or a service account's name.`);
   return { userId: r.rows[0].id, name: r.rows[0].name };
 }
 

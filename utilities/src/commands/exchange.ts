@@ -5,7 +5,7 @@ import { loadMapping } from "../ports/exchange/mapping.ts";
 import type { Area } from "./types.ts";
 
 export const areas: Area[] = [
-  { name: "import", help: ["import run --mapping <file> [--file <csv>] [--apply]   Dry run unless --apply"],
+  { name: "import", help: ["import run --mapping <file> [--file <csv or folder>] [--apply]   Dry run unless --apply"],
     commands: {
       run: async ({ c, opt, need }) => (await import("../utilities/data-import.ts"))
         .runImport(c, await actor(c, "Data Exchange"), loadMapping(need("mapping")), opt.file, opt.apply === "true") } },

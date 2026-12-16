@@ -7,6 +7,7 @@ import { requireSurface } from "@/lib/session";
 import { lists, words } from "@/lib/words";
 import { text, write } from "../../admin/_lib/act";
 import { Timeline } from "../../admin/_lib/timeline";
+import { giveAccess } from "../../admin/_lib/access";
 
 export default async function Person({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string>> }) {
   const s = await requireSurface("staff");
@@ -43,6 +44,12 @@ export default async function Person({ params, searchParams }: { params: Promise
       if (!due && me.user.contactId) await c.query("insert into activity_links (activity_id, contact_id, party_role) values ($1, $2, 'attendee')", [a.rows[0].id, me.user.contactId]);
     });
   }
+  async function grantAccess(form: FormData) {
+    "use server";
+    const me = await requireSurface("staff");
+    if (!me.user.roles.includes("admin")) notFound();
+    await write(path, "Access given. They sign in with their email.", (c) => giveAccess(c, id, String(text(form, "access")), text(form, "scope")));
+  }
   async function addRole(form: FormData) {
     "use server";
     const target = String(form.get("target") ?? "");
@@ -53,6 +60,12 @@ export default async function Person({ params, searchParams }: { params: Promise
   }
 
   const user = access[0];
+  const isAdmin = s.user.roles.includes("admin");
+  const [accessRoles, areas, programs] = isAdmin ? await Promise.all([
+    rows(f, "select key, label from access_role where key <> 'service' order by label"),
+    rows(f, "select id, name from strategic_areas order by name"),
+    rows(f, "select id, name from application_programs order by name"),
+  ]) : [[], [], []];
   return (
     <>
       <PageHead title={p.name} caption={[p.title, p.employer].filter(Boolean).join(", ") || undefined} />
@@ -71,6 +84,22 @@ export default async function Person({ params, searchParams }: { params: Promise
               ["Last sign-in", day(user.last_sign_in_date)],
               ["Access", access.filter((a) => a.access_role_label).map((a) => [a.access_role_label, a.limited_to_grant ?? a.limited_to_application_program ?? a.limited_to_strategic_area].filter(Boolean).join(": ")).join("; ") || "No access roles"]]} />
           ) : <p className="govuk-body muted">No sign-in.</p>}
+          {isAdmin && (
+            <form action={grantAccess}>
+              <div className="inline-form">
+                <div className="govuk-form-group"><label className="govuk-label" htmlFor="access">Give access as</label>
+                  <select className="govuk-select" id="access" name="access">{accessRoles.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</select></div>
+                <div className="govuk-form-group"><label className="govuk-label" htmlFor="scope">Limited to</label>
+                  <select className="govuk-select" id="scope" name="scope" defaultValue="">
+                    <option value="">Everything</option>
+                    <optgroup label={w.strategic_area.many}>{areas.map((a) => <option key={a.id} value={`a:${a.id}`}>{a.name}</option>)}</optgroup>
+                    <optgroup label={w.application_program.many}>{programs.map((a) => <option key={a.id} value={`p:${a.id}`}>{a.name}</option>)}</optgroup>
+                    <optgroup label={w.engagement.many}>{engs.map((e) => <option key={e.id} value={`e:${e.id}`}>{`${e.grant_code} ${e.project_title}`}</option>)}</optgroup>
+                  </select></div>
+              </div>
+              <Submit secondary>Give access</Submit>
+            </form>
+          )}
         </div>
       </div>
 

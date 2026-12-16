@@ -1,9 +1,10 @@
-// Who is signed in, for which funder, and which surfaces they may use. This local instance signs people in by picking
-// a User (the "act as" page); a deployed instance resolves the same User from Google, Entra or Okta through the Sign-In
-// utility's resolveSignIn. Either way, access comes only from the User's access roles.
+// Who is signed in, for which funder, and which surfaces they may use. Run locally, people pick a User (the "act as" page).
+// With AUTH_MODE=oidc, people sign in with Google, Microsoft or Okta (lib/auth.ts, app/auth/*) and a signed session
+// cookie names their funder and User; the act-as cookies are ignored. Either way, access comes only from the User's access roles.
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEFAULT_FUNDER, FUNDERS, type FunderKey, row, rows } from "./db";
+import { oidcOn, unseal } from "./auth";
 
 export type Scope = { access_role: string; strategic_area_id: string | null; application_program_id: string | null; engagement_id: string | null };
 export type User = { id: string; name: string; contactId: string | null; email: string | null; roles: string[]; scopes: Scope[] };
@@ -27,14 +28,17 @@ export const SURFACE_LABEL: Record<Surface, string> = { staff: "Workspace", deci
 
 export async function getSession(): Promise<Session> {
   const jar = await cookies();
-  const f = jar.get("funder")?.value;
+  let f = jar.get("funder")?.value, uid = jar.get("user")?.value;
+  if (oidcOn()) {
+    const s = await unseal<{ f: string; u: string }>(jar.get("session")?.value);
+    f = s?.f; uid = s?.u;
+  }
   const funder: FunderKey = f && f in FUNDERS ? (f as FunderKey) : DEFAULT_FUNDER;
-  const uid = jar.get("user")?.value;
   let user: User | null = null;
   if (uid && /^[0-9a-f-]{36}$/.test(uid)) {
     const u = await row(funder,
       `select u.id, u.name, u.contact_id, c.email from users u left join contacts c on c.id = u.contact_id
-       where u.id = $1 and u.status = 'active' and u.kind = 'person'`, [uid]);
+       where u.id = $1 and u.status in ('active', 'invited') and u.kind = 'person'`, [uid]);
     if (u) {
       const scopes = await rows<Scope>(funder,
         `select access_role, strategic_area_id, application_program_id, engagement_id from user_access_roles

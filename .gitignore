@@ -16,6 +16,9 @@
 !/reference/
 !/utilities/
 !/imports/
+!/Dockerfile
+!/.dockerignore
+!/.gcloudignore
 
 /data-model/*
 !/data-model/ideal-model.json
